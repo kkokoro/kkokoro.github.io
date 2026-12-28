@@ -1,169 +1,295 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2eee5">
-  <meta name="description" content="The Daily Spill — a personal journal of fashion, coffee, art and everyday life in Tokyo.">
-  <title>The Daily Spill — A collection of little things</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Spill — Digital Kissaten</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;600;700&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2eadc;--espresso:#21120c;--latte:#c89b6d;--ink:#0e0e14;
+  --red:#e5482f;--acid:#d4ff00;--sky:#8ea7c4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 "Instrument Sans",sans-serif;background:var(--espresso);color:var(--ink);overflow-x:hidden}
+h1,h2,h3{font-family:"Instrument Serif",serif;font-weight:400;line-height:.85}
+h2{font-size:clamp(4rem,14vw,12rem)}
+.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+.note{font:600 1.4rem/1.1 Caveat,cursive}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+
+/* Global Risograph Paper Grain Overlay */
+body::after{
+  content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scene{position:relative;min-height:100vh;overflow:hidden}
+.js .scene{position:fixed;inset:0;min-height:0}
+.abs,.drag,.cat,.scene>*{position:absolute}
+
+/* Swiss Grid Crosshairs */
+.grid-bg{
+  background-image:linear-gradient(to right,#0e0e1412 1px,transparent 1px),linear-gradient(to bottom,#0e0e1412 1px,transparent 1px);
+  background-size:80px 80px;
+}
+
+nav{
+  position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;justify-content:center;
+  gap:clamp(.8rem,4vw,3rem);padding:.75rem;background:var(--ink);color:var(--paper);
+  border-top:2px solid var(--acid);font-family:"JetBrains Mono",monospace;font-size:.75rem;text-transform:uppercase;
+}
+nav button:hover{color:var(--acid)}
+
+/* SCENE 1: STREET */
+#street{background:var(--sky);transform-origin:64% 78%}
+#street h1{top:4vh;left:3vw;font-size:clamp(4.5rem,17vw,16rem);max-width:6em;z-index:4;color:var(--ink)}
+#street h1 i{display:block;margin-left:.65em;color:var(--espresso)}
+.tower{
+  bottom:0;background:
+    repeating-linear-gradient(90deg,transparent 0 22px,#ffffff18 22px 26px),
+    repeating-linear-gradient(0deg,#2d364d 0 28px,#3d4966 28px 46px);
+  border-top:4px solid var(--ink);
+}
+.neon-sign{
+  right:15%;top:18%;z-index:3;writing-mode:vertical-rl;background:var(--ink);color:var(--acid);
+  border:3px solid var(--acid);padding:.6rem .35rem;font-family:"JetBrains Mono",monospace;
+  font-weight:700;letter-spacing:.2em;box-shadow:0 0 18px #d4ff0066;
+}
+.cafe{left:28%;right:8%;bottom:0;height:52%;background:var(--espresso);color:var(--paper);border:4px solid var(--ink)}
+.awning{
+  left:-3%;right:-3%;top:-8%;height:20%;border:3px solid var(--ink);
+  background:repeating-linear-gradient(90deg,var(--red) 0 5.5vw,var(--paper) 5.5vw 11vw);
+  border-radius:0 0 2.5vw 2.5vw;box-shadow:0 10px 0 #0e0e1444;
+}
+.pane{
+  left:6%;top:24%;width:42%;bottom:16%;background:#f7c56b;border:8px solid var(--latte);
+  overflow:hidden;box-shadow:inset 0 0 40px #21120c66;
+}
+.steam{
+  position:absolute;bottom:-10px;width:24px;height:80px;border-radius:50%;
+  background:#fff5;filter:blur(8px);animation:rise 4s ease-in-out infinite;
+}
+@keyframes rise{0%{transform:translateY(0) scaleX(1);opacity:0}50%{opacity:.7}100%{transform:translateY(-140px) scaleX(1.8);opacity:0}}
+.door{left:54%;width:20%;top:22%;bottom:0;background:#f7c56b;perspective:700px;border-left:4px solid var(--ink);border-right:4px solid var(--ink)}
+.door span{
+  position:absolute;inset:0;background:#5e311c;border:8px solid var(--latte);
+  transform-origin:left;transition:transform .45s;display:grid;place-content:center;color:var(--acid);
+}
+.door:hover span,.door:focus-visible span{transform:rotateY(-68deg)}
+
+/* SCENE 2: JOURNAL (Interactive Zine Desk) */
+#journal{background:var(--paper)}
+#journal h2{left:2vw;top:2vh;color:#21120c18;pointer-events:none}
+.drag{
+  cursor:grab;touch-action:none;user-select:none;padding:1.25rem;
+  border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
+}
+.drag:active{cursor:grabbing;box-shadow:10px 10px 0 var(--red)}
+.badge{
+  display:inline-block;background:var(--acid);color:var(--ink);border:1.5px solid var(--ink);
+  font-size:.7rem;padding:.15rem .45rem;margin-bottom:.5rem;
+}
+.ring{width:38vmin;height:38vmin;border-radius:50%;border:1.4vmin solid #6e3d1e44;border-left-color:#6e3d1e18;pointer-events:none}
+
+/* SCENE 3: AI LAB (Vibe-to-Brew & Fit) */
+#look{background:var(--ink);color:var(--paper)}
+#look h2{right:3vw;top:2vh;font-style:italic;color:var(--acid)}
+.lab-wrap{
+  left:4vw;right:4vw;top:22vh;bottom:14vh;display:grid;
+  grid-template-columns:1fr 1.2fr;gap:2rem;align-items:center;
+}
+.lab-controls{display:flex;flex-direction:column;gap:.8rem}
+.lab-btn{
+  border:2px solid var(--paper);padding:.8rem 1rem;text-align:left;
+  font-family:"JetBrains Mono",monospace;font-size:.85rem;transition:.2s;
+}
+.lab-btn:hover,.lab-btn.active{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+.lab-out{
+  background:var(--paper);color:var(--ink);border:3px solid var(--acid);
+  padding:1.5rem;box-shadow:10px 10px 0 var(--red);display:flex;flex-direction:column;gap:1rem;
+}
+.swatches{display:flex;gap:.5rem;height:38px}
+.swatch{flex:1;border:2px solid var(--ink)}
+
+/* SCENE 4: ABOUT / RECEIPT MENU */
+#about{background:var(--red)}
+#about h2{left:3vw;top:4vh;color:var(--paper)}
+.receipt{
+  right:6vw;top:10vh;width:min(380px,88vw);background:#fffdf7;color:var(--ink);
+  padding:1.6rem 1.4rem;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);
+  font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.6;transform:rotate(-2deg);
+}
+.receipt hr{border:0;border-top:2px dashed var(--ink);margin:.7rem 0}
+.row{display:flex;justify-content:space-between}
+
+/* CATS */
+.cat{z-index:10;width:clamp(72px,9vw,130px);fill:var(--ink)}
+.walk{bottom:44px;left:-160px;animation:walk 24s linear infinite;pointer-events:auto}
+@keyframes walk{to{transform:translateX(calc(100vw + 320px))}}
+.sleep{right:10vw;bottom:52%}
+.say{display:none;font:600 22px Caveat,cursive;fill:var(--red)}
+.cat.on .say{display:block}
+#stain{position:fixed;z-index:25;left:50%;top:50%;margin:-19vmin;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+#stain.on{opacity:1;transform:scale(1.6)}
+
+@media(max-width:768px){
+  .lab-wrap{grid-template-columns:1fr;top:18vh;overflow-y:auto}
+  .cafe{left:4%;right:4%}
+  .receipt{left:6vw;right:auto;top:24vh}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.walk{left:4vw}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="intro" id="intro" aria-label="The Daily Spill café entrance">
-    <div class="intro-top">
-      <span>AN INDEPENDENT PERSONAL JOURNAL</span>
-      <span>TOKYO, JAPAN · EST. 2026</span>
+<main>
+<!-- 1. THE COUNTER / STREET -->
+<section class="scene" id="street">
+  <h1>the daily <i>spill.</i></h1>
+  <div class="neon-sign">珈琲・AI・街</div>
+  <div class="tower" style="left:0;width:16%;height:58%"></div>
+  <div class="tower" style="left:14%;width:18%;height:40%"></div>
+  <div class="tower" style="right:0;width:14%;height:68%"></div>
+  <div class="cafe abs">
+    <div class="awning abs"></div>
+    <div class="pane abs">
+      <div class="steam" style="left:25%"></div>
+      <div class="steam" style="left:55%;animation-delay:1.5s"></div>
     </div>
-    <div class="storefront">
-      <div class="store-sign">the daily spill<span>COFFEE · CULTURE · EVERYTHING IN BETWEEN</span></div>
-      <div class="window window-left">
-        <span class="window-note">OPEN<br>WHENEVER</span>
-        <div class="plant plant-one"></div>
-      </div>
-      <button class="door" id="enterButton" type="button" aria-label="Open the café door and enter the journal">
-        <span class="door-glass"></span>
-        <span class="door-handle"></span>
-        <span class="door-label">COME ON IN</span>
-      </button>
-      <div class="window window-right">
-        <div class="cat cat-window" aria-hidden="true"><i></i><b></b></div>
-        <span class="window-note">A LITTLE<br>ROOM TO WANDER</span>
-      </div>
-      <div class="store-awning"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="store-step"></div>
-    </div>
-    <div class="intro-bottom">
-      <p>A small corner of the internet for things worth keeping.</p>
-      <button class="text-button" id="skipIntro" type="button">SKIP INTRO ↗</button>
-    </div>
-    <span class="intro-coffee-mark" aria-hidden="true"></span>
+    <button class="door abs" data-go="1" aria-label="Enter the zine"><span class="mono">PUSH<br>↗</span></button>
   </div>
+  <p class="note" style="left:3vw;bottom:13vh;max-width:14ch;color:var(--ink);background:var(--acid);padding:.3rem .6rem;border:2px solid var(--ink);transform:rotate(-4deg)">Tokyo, vol. 001. Scroll or push the door.</p>
+  <svg class="cat sleep" viewBox="0 0 100 60" role="button" tabindex="0" aria-label="Sleeping cat">
+    <path d="M8 55Q10 22 48 24Q62 25 68 32L70 16L77 25Q82 23 85 25L93 16L93 38Q95 55 75 56Z"/>
+    <text class="say" x="4" y="14">Koda, zzz</text>
+  </svg>
+</section>
 
-  <main id="main" class="site-shell" hidden>
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="The Daily Spill home">the daily spill<span>AN ONGOING PERSONAL JOURNAL</span></a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#journal">JOURNAL</a>
-        <a href="#lookbook">LOOKBOOK</a>
-        <a href="#tokyo">AROUND THE CORNER</a>
-        <a href="#about">ABOUT</a>
-      </nav>
-      <span class="header-location">TOKYO, JP <span class="status-dot"></span></span>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">MENU +</button>
-    </header>
+<!-- 2. JOURNAL / DRAGGABLE ZINE -->
+<section class="scene grid-bg" id="journal">
+  <h2>journal</h2>
+  <div class="ring abs" style="right:8%;top:6%"></div>
+  <article class="drag" style="left:6%;top:28%;width:min(360px,74%);background:#fff;rotate:-2.5deg">
+    <span class="badge mono">Drop 001 // Shibuya</span>
+    <h3 style="font-size:2rem;margin-bottom:.4rem">A slow morning in Tokyo</h3>
+    <p>First entry brewing. Pour-over notes, brutalist concrete, and creative coding experiments.</p>
+  </article>
+  <article class="drag" style="right:6%;top:48%;width:min(330px,72%);background:var(--espresso);color:var(--paper);rotate:3deg">
+    <span class="badge mono">Uniform // FW26</span>
+    <h3 style="font-size:2rem;margin-bottom:.4rem">Things I’ve been wearing</h3>
+    <p>Oversized silhouettes, utility nylon, and espresso-stained canvas totes.</p>
+  </article>
+  <p class="drag note" style="left:42%;top:15%;background:var(--acid);rotate:5deg">drag the scraps around ↗</p>
+</section>
 
-    <section class="hero" id="top">
-      <div class="hero-meta"><span>ISSUE NO. 001</span><span>DECEMBER 2026 — ONGOING</span></div>
-      <div class="hero-copy">
-        <p class="eyebrow">A PERSONAL JOURNAL BY MARI</p>
-        <h1>A collection of<br><em>little things.</em></h1>
-        <p class="hero-description">Fashion, coffee, art, places and everything in between.<br>A little record of figuring it all out.</p>
-        <a class="underlined-link" href="#journal">TAKE A LOOK AROUND <span>↘</span></a>
-      </div>
-      <div class="hero-image image-placeholder hero-photo" role="img" aria-label="Editorial still life of coffee and an open magazine">
-        <span class="photo-caption">FIG. 01 — A TABLE FOR ONE, OR TWO.</span>
-        <span class="hero-stamp">NOTES<br>FROM<br>TOKYO</span>
-      </div>
-      <div class="hero-footer"><span>COFFEE GETS COLD. IDEAS DON'T HAVE TO.</span><span>35° 42' N / 139° 42' E</span></div>
-    </section>
+<!-- 3. INTERACTIVE AI LAB -->
+<section class="scene" id="look">
+  <h2>ai lab.</h2>
+  <div class="lab-wrap abs">
+    <div class="lab-controls">
+      <p class="mono" style="font-size:.75rem;color:var(--acid)">// Select a Tokyo vibe to generate brew + fit</p>
+      <button class="lab-btn active" data-vibe="shimokita">01. Shimokitazawa Vintage Rain</button>
+      <button class="lab-btn" data-vibe="shibuya">02. Midnight Shibuya Neon</button>
+      <button class="lab-btn" data-vibe="nakameguro">03. Nakameguro Sunlit Walk</button>
+    </div>
+    <div class="lab-out" id="labOut">
+      <div class="mono" style="font-size:.7rem;border-bottom:2px solid var(--ink);padding-bottom:.4rem" id="outTag">ORDER #042 // GENERATED</div>
+      <h3 style="font-size:2rem" id="outDrink">Iced Hojicha Oat Tonic</h3>
+      <p id="outFit" style="font-size:.95rem"><strong>Fit:</strong> Faded charcoal work jacket, pleated wide wool trousers, scuffed suede loafers.</p>
+      <div class="swatches" id="outSwatches"></div>
+      <p class="mono" style="font-size:.7rem;background:#eee4d3;padding:.5rem;border:1px solid var(--ink)" id="outPrompt">PROMPT: risograph print, rainy Shimokitazawa alley, vintage denim, halftone texture</p>
+    </div>
+  </div>
+</section>
 
-    <section class="latest section-wrap" id="journal">
-      <div class="section-heading">
-        <div><p class="eyebrow">01 / THE JOURNAL</p><h2>Recently, <em>on my mind.</em></h2></div>
-        <a class="underlined-link" href="#archive">VIEW THE ARCHIVE ↗</a>
-      </div>
-      <div class="entry-grid">
-        <article class="entry-card reveal">
-          <a href="#archive" class="entry-image image-placeholder image-coffee" aria-label="Read A slow morning in Tokyo"><span class="image-index">01</span><span class="photo-caption">SOMEWHERE IN KICHIJOJI</span></a>
-          <p class="entry-meta">TOKYO NOTES <span>·</span> 4 MIN READ</p>
-          <h3><a href="#archive">A slow morning in Tokyo</a></h3>
-          <p class="entry-excerpt">A coffee, a long walk, and nowhere in particular to be.</p>
-        </article>
-        <article class="entry-card reveal">
-          <a href="#archive" class="entry-image image-placeholder image-fashion" aria-label="Read Things I've been wearing"><span class="image-index">02</span><span class="photo-caption">A STUDY IN EVERYDAY UNIFORMS</span></a>
-          <p class="entry-meta">PERSONAL STYLE <span>·</span> 3 MIN READ</p>
-          <h3><a href="#archive">Things I've been wearing</a></h3>
-          <p class="entry-excerpt">Pieces on repeat, secondhand finds and getting dressed just for me.</p>
-        </article>
-        <article class="entry-card reveal">
-          <a href="#archive" class="entry-image image-placeholder image-notes" aria-label="Read Notes from the in-between"><span class="image-index">03</span><span class="photo-caption">NOTES, UNSENT</span></a>
-          <p class="entry-meta">LIFE LATELY <span>·</span> 5 MIN READ</p>
-          <h3><a href="#archive">Notes from the in-between</a></h3>
-          <p class="entry-excerpt">On being new somewhere, making things and changing your mind.</p>
-        </article>
-      </div>
-      <p class="draft-note">These are placeholders — the good stuff comes later.</p>
-    </section>
+<!-- 4. ABOUT / THERMAL RECEIPT -->
+<section class="scene" id="about">
+  <h2>hello.</h2>
+  <aside class="receipt abs">
+    <div style="text-align:center;font-weight:700;font-size:1rem">THE DAILY SPILL</div>
+    <div style="text-align:center">TOKYO // CREATIVE TECH</div>
+    <hr>
+    <div class="row"><span>CREATOR:</span><span>YOUR NAME</span></div>
+    <div class="row"><span>BASE:</span><span>JAPAN (US ROOTS)</span></div>
+    <div class="row"><span>PITCH TO:</span><span>ULTRASUPERNEW</span></div>
+    <hr>
+    <div class="row"><span>01. CREATIVE CODING</span><span>100%</span></div>
+    <div class="row"><span>02. AI EXPERIMENTS</span><span>100%</span></div>
+    <div class="row"><span>03. STREET CULTURE</span><span>100%</span></div>
+    <div class="row"><span>04. VIDEO / SOCIAL</span><span>100%</span></div>
+    <hr>
+    <div style="text-align:center;margin-top:.5rem">
+      <a href="https://x.com/" style="color:var(--red);font-weight:700;text-decoration:none">[ SAY HI ON X / IG ↗ ]</a>
+    </div>
+  </aside>
+</section>
+</main>
 
-    <section class="lookbook section-wrap" id="lookbook">
-      <div class="section-heading">
-        <div><p class="eyebrow">02 / THE LOOKBOOK</p><h2>Collected <em>inspiration.</em></h2></div>
-        <p class="section-aside">A visual scrapbook of things I like, things I notice, and things I want to remember.</p>
-      </div>
-      <div class="lookbook-layout">
-        <div class="lookbook-main image-placeholder reveal"><span class="photo-caption">FORM / TEXTURE / COLOUR</span><span class="lookbook-vertical">PERSONAL MOODBOARD — 001</span></div>
-        <div class="lookbook-side">
-          <p class="pull-quote">“Pay attention to what<br>you pay attention to.”</p>
-          <div class="lookbook-small image-placeholder reveal"><span class="photo-caption">THE DETAILS MATTER</span></div>
-          <p class="small-note">A running collection. Updated whenever something catches my eye.</p>
-        </div>
-      </div>
-    </section>
+<svg class="cat walk" viewBox="0 0 120 70" role="button" tabindex="0" aria-label="Walking cat">
+  <path d="M18 40Q2 35 8 12Q14 14 14 22Q14 32 28 32H72L76 14L84 23H92L100 14V36Q98 48 88 48L90 68H82L76 50H44L36 68H28L30 48Q20 48 18 40Z"/>
+  <text class="say" x="35" y="14">Salem!</text>
+</svg>
+<div class="ring" id="stain"></div>
+<nav aria-label="Main">
+  <button data-go="0">01 Street</button>
+  <button data-go="1">02 Journal</button>
+  <button data-go="2">03 AI Lab</button>
+  <button data-go="3">04 Receipt</button>
+</nav>
 
-    <section class="tokyo section-wrap" id="tokyo">
-      <div class="section-heading">
-        <div><p class="eyebrow">03 / AROUND THE CORNER</p><h2>Out and <em>about.</em></h2></div>
-        <p class="section-aside">Little places, good coffee and neighbourhoods that make you want to take the long way home.</p>
-      </div>
-      <div class="tokyo-feature reveal">
-        <div class="tokyo-image image-placeholder"><span class="photo-caption">TOKYO, BETWEEN STOPS</span></div>
-        <div class="tokyo-copy">
-          <span class="issue-label">FIELD NOTES / 001</span>
-          <h3>Not a guide.<br><em>Just my kind of places.</em></h3>
-          <p>Cafés, bookshops, tiny galleries, vintage stores and streets worth revisiting. A growing map of the city, one afternoon at a time.</p>
-          <a class="underlined-link" href="#archive">EXPLORE THE NOTES ↗</a>
-        </div>
-      </div>
-    </section>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const scenes=all(".scene"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const clamp=v=>Math.max(0,Math.min(1,v));
+if(!calm)document.documentElement.classList.add("js");
 
-    <section class="frequency section-wrap" id="frequency">
-      <div class="frequency-inner">
-        <p class="eyebrow">04 / THE FREQUENCY</p>
-        <h2>Things to listen to<br><em>while the coffee brews.</em></h2>
-        <p>Occasional conversations, video diaries and thoughts that were too long for a caption. Coming soon-ish.</p>
-        <a class="underlined-link" href="#about">MORE ABOUT THE PROJECT ↗</a>
-        <span class="coffee-ring" aria-hidden="true"></span>
-      </div>
-    </section>
+function draw(){
+  if(calm)return;
+  const t=scrollY/innerHeight,now=Math.round(t);
+  scenes.forEach((s,i)=>{
+    const o=i?clamp((t-i+.6)/.35):1;
+    s.style.opacity=o;s.style.visibility=o?"visible":"hidden";s.inert=i!==now;
+  });
+  scenes[0].style.transform=`scale(${1+clamp(t)*3})`;
+}
+function size(){document.body.style.height=calm?"":innerHeight*4+"px";draw()}
+addEventListener("resize",size);addEventListener("scroll",draw,{passive:true});size();
 
-    <section class="about section-wrap" id="about">
-      <div class="about-label"><p class="eyebrow">05 / THE PERSON BEHIND THE PAGES</p><span>HELLO, I'M MARI.</span></div>
-      <div class="about-copy">
-        <h2>A curious person<br>with <em>too many tabs open.</em></h2>
-        <p>I'm Mari — a creative-minded technologist based in Tokyo. Interested in the overlap between design, culture, technology and everyday life.</p>
-        <p>This is my little place to collect the things I'm making, seeing, learning and loving along the way.</p>
-        <a class="underlined-link" href="mailto:hello@example.com">SAY HELLO ↗</a>
-      </div>
-      <div class="about-cat" aria-hidden="true"><div class="cat cat-sleep"><i></i><b></b></div><span>STAFF MEMBER, MOSTLY ASLEEP.</span></div>
-    </section>
+all("[data-go]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.go;
+  if(calm)return scenes[i].scrollIntoView();
+  $("#stain").classList.add("on");
+  setTimeout(()=>{scrollTo(0,i*innerHeight);$("#stain").classList.remove("on")},320);
+});
 
-    <section class="archive section-wrap" id="archive">
-      <div class="archive-top"><p class="eyebrow">THE ARCHIVE</p><span>MORE TO COME, ALWAYS.</span></div>
-      <p class="archive-line">A work in progress, <em>just like me.</em></p>
-    </section>
+all(".drag").forEach(el=>{
+  let x=0,y=0,px,py;
+  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);px=e.clientX-x;py=e.clientY-y};
+  el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return;x=e.clientX-px;y=e.clientY-py;el.style.translate=x+"px "+y+"px"};
+});
+all(".cat").forEach(c=>c.onclick=c.onkeydown=()=>c.classList.toggle("on"));
 
-    <footer class="site-footer">
-      <a class="wordmark" href="#top">the daily spill<span>MADE SLOWLY, IN TOKYO.</span></a>
-      <div class="footer-links"><a href="#journal">JOURNAL</a><a href="#lookbook">LOOKBOOK</a><a href="#about">ABOUT</a><a href="mailto:morganmalger@icloud.com">CONTACT</a></div>
-      <span class="copyright">© 2026 THE DAILY SPILL</span>
-    </footer>
-  </main>
-  <div class="coffee-transition" id="coffeeTransition" aria-hidden="true"><span></span></div>
-  <script src="script.js"></script>
+// Vibe-to-Brew & Fit Generator Data
+const vibes={
+  shimokita:{tag:"ORDER #042 // SHIMOKITA",drink:"Iced Hojicha Oat Tonic",fit:"Faded charcoal work jacket, pleated wide wool trousers, scuffed suede loafers.",colors:["#2c2e33","#6b5b4e","#c8b79f","#d4ff00"],prompt:"PROMPT: risograph print, rainy Shimokitazawa alley, vintage denim, halftone texture"},
+  shibuya:{tag:"ORDER #108 // SHIBUYA",drink:"Double Espresso Yuzu Soda",fit:"Cropped nylon shell, heavyweight box tee, silver chain, chunky trail runners.",colors:["#0e0e14","#e5482f","#d4ff00","#8ea7c4"],prompt:"PROMPT: high-contrast flash photography, Shibuya crosswalk at 2am, acid green neon"},
+  nakameguro:{tag:"ORDER #215 // NAKAMEGURO",drink:"Single-Origin Hand Drip (Washed)",fit:"Crisp striped poplin shirt, ecru carpenter pants, canvas tote stacked with zines.",colors:["#f2eadc","#2b4570","#c89b6d","#21120c"],prompt:"PROMPT: sun-drenched canal walk, architectural concrete shadows, warm film grain"}
+};
+const renderSwatches=arr=>arr.map(c=>`<div class="swatch" style="background:${c}"></div>`).join("");
+$("#outSwatches").innerHTML=renderSwatches(vibes.shimokita.colors);
+
+all(".lab-btn").forEach(btn=>btn.onclick=()=>{
+  all(".lab-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  const v=vibes[btn.dataset.vibe];
+  $("#outTag").textContent=v.tag;
+  $("#outDrink").textContent=v.drink;
+  $("#outFit").innerHTML=`<strong>Fit:</strong> ${v.fit}`;
+  $("#outSwatches").innerHTML=renderSwatches(v.colors);
+  $("#outPrompt").textContent=v.prompt;
+});
+</script>
 </body>
 </html>
