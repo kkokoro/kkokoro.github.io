@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2eee5">
+  <meta name="description" content="The Daily Spill — a personal journal of fashion, coffee, art and everyday life in Tokyo.">
+  <title>The Daily Spill — A collection of little things</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="intro" id="intro" aria-label="The Daily Spill café entrance">
+    <div class="intro-top">
+      <span>AN INDEPENDENT PERSONAL JOURNAL</span>
+      <span>TOKYO, JAPAN · EST. 2026</span>
+    </div>
+    <div class="storefront">
+      <div class="store-sign">the daily spill<span>COFFEE · CULTURE · EVERYTHING IN BETWEEN</span></div>
+      <div class="window window-left">
+        <span class="window-note">OPEN<br>WHENEVER</span>
+        <div class="plant plant-one"></div>
+      </div>
+      <button class="door" id="enterButton" type="button" aria-label="Open the café door and enter the journal">
+        <span class="door-glass"></span>
+        <span class="door-handle"></span>
+        <span class="door-label">COME ON IN</span>
+      </button>
+      <div class="window window-right">
+        <div class="cat cat-window" aria-hidden="true"><i></i><b></b></div>
+        <span class="window-note">A LITTLE<br>ROOM TO WANDER</span>
+      </div>
+      <div class="store-awning"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="store-step"></div>
+    </div>
+    <div class="intro-bottom">
+      <p>A small corner of the internet for things worth keeping.</p>
+      <button class="text-button" id="skipIntro" type="button">SKIP INTRO ↗</button>
+    </div>
+    <span class="intro-coffee-mark" aria-hidden="true"></span>
+  </div>
+
+  <main id="main" class="site-shell" hidden>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="The Daily Spill home">the daily spill<span>AN ONGOING PERSONAL JOURNAL</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#journal">JOURNAL</a>
+        <a href="#lookbook">LOOKBOOK</a>
+        <a href="#tokyo">AROUND THE CORNER</a>
+        <a href="#about">ABOUT</a>
+      </nav>
+      <span class="header-location">TOKYO, JP <span class="status-dot"></span></span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">MENU +</button>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-meta"><span>ISSUE NO. 001</span><span>DECEMBER 2026 — ONGOING</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">A PERSONAL JOURNAL BY MARI</p>
+        <h1>A collection of<br><em>little things.</em></h1>
+        <p class="hero-description">Fashion, coffee, art, places and everything in between.<br>A little record of figuring it all out.</p>
+        <a class="underlined-link" href="#journal">TAKE A LOOK AROUND <span>↘</span></a>
+      </div>
+      <div class="hero-image image-placeholder hero-photo" role="img" aria-label="Editorial still life of coffee and an open magazine">
+        <span class="photo-caption">FIG. 01 — A TABLE FOR ONE, OR TWO.</span>
+        <span class="hero-stamp">NOTES<br>FROM<br>TOKYO</span>
+      </div>
+      <div class="hero-footer"><span>COFFEE GETS COLD. IDEAS DON'T HAVE TO.</span><span>35° 42' N / 139° 42' E</span></div>
+    </section>
+
+    <section class="latest section-wrap" id="journal">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / THE JOURNAL</p><h2>Recently, <em>on my mind.</em></h2></div>
+        <a class="underlined-link" href="#archive">VIEW THE ARCHIVE ↗</a>
+      </div>
+      <div class="entry-grid">
+        <article class="entry-card reveal">
+          <a href="#archive" class="entry-image image-placeholder image-coffee" aria-label="Read A slow morning in Tokyo"><span class="image-index">01</span><span class="photo-caption">SOMEWHERE IN KICHIJOJI</span></a>
+          <p class="entry-meta">TOKYO NOTES <span>·</span> 4 MIN READ</p>
+          <h3><a href="#archive">A slow morning in Tokyo</a></h3>
+          <p class="entry-excerpt">A coffee, a long walk, and nowhere in particular to be.</p>
+        </article>
+        <article class="entry-card reveal">
+          <a href="#archive" class="entry-image image-placeholder image-fashion" aria-label="Read Things I've been wearing"><span class="image-index">02</span><span class="photo-caption">A STUDY IN EVERYDAY UNIFORMS</span></a>
+          <p class="entry-meta">PERSONAL STYLE <span>·</span> 3 MIN READ</p>
+          <h3><a href="#archive">Things I've been wearing</a></h3>
+          <p class="entry-excerpt">Pieces on repeat, secondhand finds and getting dressed just for me.</p>
+        </article>
+        <article class="entry-card reveal">
+          <a href="#archive" class="entry-image image-placeholder image-notes" aria-label="Read Notes from the in-between"><span class="image-index">03</span><span class="photo-caption">NOTES, UNSENT</span></a>
+          <p class="entry-meta">LIFE LATELY <span>·</span> 5 MIN READ</p>
+          <h3><a href="#archive">Notes from the in-between</a></h3>
+          <p class="entry-excerpt">On being new somewhere, making things and changing your mind.</p>
+        </article>
+      </div>
+      <p class="draft-note">These are placeholders for your first entries — the good stuff comes from you.</p>
+    </section>
+
+    <section class="lookbook section-wrap" id="lookbook">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / THE LOOKBOOK</p><h2>Collected <em>inspiration.</em></h2></div>
+        <p class="section-aside">A visual scrapbook of things I like, things I notice, and things I want to remember.</p>
+      </div>
+      <div class="lookbook-layout">
+        <div class="lookbook-main image-placeholder reveal"><span class="photo-caption">FORM / TEXTURE / COLOUR</span><span class="lookbook-vertical">PERSONAL MOODBOARD — 001</span></div>
+        <div class="lookbook-side">
+          <p class="pull-quote">“Pay attention to what<br>you pay attention to.”</p>
+          <div class="lookbook-small image-placeholder reveal"><span class="photo-caption">THE DETAILS MATTER</span></div>
+          <p class="small-note">A running collection. Updated whenever something catches my eye.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tokyo section-wrap" id="tokyo">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / AROUND THE CORNER</p><h2>Out and <em>about.</em></h2></div>
+        <p class="section-aside">Little places, good coffee and neighbourhoods that make you want to take the long way home.</p>
+      </div>
+      <div class="tokyo-feature reveal">
+        <div class="tokyo-image image-placeholder"><span class="photo-caption">TOKYO, BETWEEN STOPS</span></div>
+        <div class="tokyo-copy">
+          <span class="issue-label">FIELD NOTES / 001</span>
+          <h3>Not a guide.<br><em>Just my kind of places.</em></h3>
+          <p>Cafés, bookshops, tiny galleries, vintage stores and streets worth revisiting. A growing map of the city, one afternoon at a time.</p>
+          <a class="underlined-link" href="#archive">EXPLORE THE NOTES ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="frequency section-wrap" id="frequency">
+      <div class="frequency-inner">
+        <p class="eyebrow">04 / THE FREQUENCY</p>
+        <h2>Things to listen to<br><em>while the coffee brews.</em></h2>
+        <p>Occasional conversations, video diaries and thoughts that were too long for a caption. Coming soon-ish.</p>
+        <a class="underlined-link" href="#about">MORE ABOUT THE PROJECT ↗</a>
+        <span class="coffee-ring" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="about section-wrap" id="about">
+      <div class="about-label"><p class="eyebrow">05 / THE PERSON BEHIND THE PAGES</p><span>HELLO, I'M MARI.</span></div>
+      <div class="about-copy">
+        <h2>A curious person<br>with <em>too many tabs open.</em></h2>
+        <p>I'm Mari — a creative-minded technologist based in Tokyo. Interested in the overlap between design, culture, technology and everyday life.</p>
+        <p>This is my little place to collect the things I'm making, seeing, learning and loving along the way.</p>
+        <a class="underlined-link" href="mailto:hello@example.com">SAY HELLO ↗</a>
+      </div>
+      <div class="about-cat" aria-hidden="true"><div class="cat cat-sleep"><i></i><b></b></div><span>STAFF MEMBER, MOSTLY ASLEEP.</span></div>
+    </section>
+
+    <section class="archive section-wrap" id="archive">
+      <div class="archive-top"><p class="eyebrow">THE ARCHIVE</p><span>MORE TO COME, ALWAYS.</span></div>
+      <p class="archive-line">A work in progress, <em>just like me.</em></p>
+    </section>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="#top">the daily spill<span>MADE SLOWLY, IN TOKYO.</span></a>
+      <div class="footer-links"><a href="#journal">JOURNAL</a><a href="#lookbook">LOOKBOOK</a><a href="#about">ABOUT</a><a href="mailto:hello@example.com">CONTACT</a></div>
+      <span class="copyright">© 2026 THE DAILY SPILL</span>
+    </footer>
+  </main>
+  <div class="coffee-transition" id="coffeeTransition" aria-hidden="true"><span></span></div>
+  <script src="script.js"></script>
+</body>
+</html>
