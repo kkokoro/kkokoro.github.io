@@ -71,8 +71,8 @@ let last = performance.now();
 function frame(t) {
   const dt = Math.min((t - last) / 1000, 0.05);
   last = t;
-  world.update(t);
-  cats.update(dt);
+  try { world.update(t); } catch (err) { console.error(err); }
+  try { cats.update(dt); } catch (err) { console.error(err); }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
