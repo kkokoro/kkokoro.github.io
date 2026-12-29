@@ -27,7 +27,7 @@ body::after{
 
 .scene{position:relative;min-height:100vh;overflow:hidden}
 .js .scene{position:fixed;inset:0;min-height:0}
-.abs,.drag,.cat,.scene>*{position:absolute}
+.abs,.drag,.scene>*{position:absolute}
 
 /* Swiss Grid Crosshairs */
 .grid-bg{
@@ -165,13 +165,121 @@ nav button:hover{color:var(--acid)}
 .receipt hr{border:0;border-top:2px dashed var(--ink);margin:.7rem 0}
 .row{display:flex;justify-content:space-between;min-height:1.4em}
 
-/* ORIGINAL CAT CODE */
-.cat{z-index:20;width:clamp(72px,9vw,130px);fill:var(--ink);pointer-events:auto}
-.walk{bottom:44px;left:-160px;animation:walk 24s linear infinite}
-@keyframes walk{to{transform:translateX(calc(100vw + 320px))}}
-.sleep{right:10vw;bottom:52%}
-.say{display:none;font:600 22px Caveat,cursive;fill:var(--red)}
-.cat.on .say{display:block}
+/* ANIMATED CATS */
+.cat-actor{
+  position:fixed;
+  bottom:42px;
+  left:0;
+  z-index:35;
+  width:116px;
+  height:84px;
+  cursor:pointer;
+  pointer-events:auto;
+  user-select:none;
+  will-change:transform;
+}
+.cat-actor:focus-visible{outline:3px solid var(--acid);border-radius:12px}
+.cat-flip{width:100%;height:100%;transition:transform .25s ease}
+.cat-actor.face-left .cat-flip{transform:scaleX(-1)}
+
+.cat-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 0 rgba(14,14,20,.25))}
+.cat-walk-group,.cat-sleep-group{transition:opacity .35s ease}
+.cat-sleep-group{opacity:0;pointer-events:none}
+.cat-actor.sleeping .cat-walk-group{opacity:0}
+.cat-actor.sleeping .cat-sleep-group{opacity:1}
+
+/* Walking animations */
+.cat-actor:not(.sleeping) .cat-body-bob{
+  animation:catBob .46s ease-in-out infinite;
+}
+.cat-actor:not(.sleeping) .leg-a{
+  transform-box:fill-box;
+  transform-origin:50% 10%;
+  animation:legSwingA .46s ease-in-out infinite;
+}
+.cat-actor:not(.sleeping) .leg-b{
+  transform-box:fill-box;
+  transform-origin:50% 10%;
+  animation:legSwingB .46s ease-in-out infinite;
+}
+.cat-actor:not(.sleeping) .cat-tail{
+  transform-box:fill-box;
+  transform-origin:85% 90%;
+  animation:tailWag 1.8s ease-in-out infinite;
+}
+.cat-actor:not(.sleeping) .cat-ear-l{
+  transform-box:fill-box;
+  transform-origin:50% 90%;
+  animation:earTwitch 4.5s ease-in-out infinite;
+}
+
+/* Sleeping animations */
+.cat-actor.sleeping .sleep-breathe{
+  transform-box:fill-box;
+  transform-origin:50% 95%;
+  animation:breathe 2.6s ease-in-out infinite;
+}
+.cat-actor.sleeping .sleep-tail{
+  transform-box:fill-box;
+  transform-origin:20% 50%;
+  animation:sleepTail 3.6s ease-in-out infinite;
+}
+
+/* Speech & Zzz bubbles */
+.cat-bubble{
+  position:absolute;
+  top:-22px;
+  left:50%;
+  transform:translateX(-50%) scale(.85);
+  background:var(--paper);
+  color:var(--ink);
+  border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+  padding:1px 8px;
+  border-radius:999px;
+  font:600 18px/1.1 Caveat,cursive;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s,transform .2s;
+}
+.cat-actor.say .cat-bubble{
+  opacity:1;
+  transform:translateX(-50%) scale(1);
+}
+
+.zzz-wrap{
+  position:absolute;
+  top:-8px;
+  right:14px;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .35s;
+}
+.cat-actor.sleeping .zzz-wrap{opacity:1}
+.zzz{
+  position:absolute;
+  font:700 16px/1 Caveat,cursive;
+  color:var(--acid);
+  text-shadow:1px 1px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);
+  opacity:0;
+}
+.cat-actor.sleeping .zzz-1{animation:floatZ 2.6s ease-in-out infinite}
+.cat-actor.sleeping .zzz-2{animation:floatZ 2.6s ease-in-out .85s infinite;left:8px;font-size:20px}
+.cat-actor.sleeping .zzz-3{animation:floatZ 2.6s ease-in-out 1.7s infinite;left:18px;font-size:24px}
+
+@keyframes catBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes legSwingA{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+@keyframes legSwingB{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes tailWag{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
+@keyframes earTwitch{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(-14deg)}97%{transform:rotate(6deg)}}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.95)}}
+@keyframes sleepTail{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+@keyframes floatZ{
+  0%{transform:translate(0,6px) scale(.7);opacity:0}
+  25%{opacity:1}
+  100%{transform:translate(10px,-34px) scale(1.15);opacity:0}
+}
 
 #stain{position:fixed;z-index:25;left:50%;top:50%;margin:-19vmin;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
 #stain.on{opacity:1;transform:scale(1.6)}
@@ -182,8 +290,9 @@ nav button:hover{color:var(--acid)}
   .boutique{display:none}
   .receipt{left:6vw;right:auto;top:24vh}
   .cup{right:6%;width:72px;height:96px}
+  .cat-actor{width:92px;height:66px;bottom:44px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.walk{left:4vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -208,10 +317,6 @@ nav button:hover{color:var(--acid)}
     </div>
     <button class="door abs" data-go="1" aria-label="Enter"><span class="mono">PUSH<br>↗</span></button>
   </div>
-  <svg class="cat sleep" viewBox="0 0 100 60" role="button" tabindex="0" aria-label="Sleeping cat">
-    <path d="M8 55Q10 22 48 24Q62 25 68 32L70 16L77 25Q82 23 85 25L93 16L93 38Q95 55 75 56Z"/>
-    <text class="say" x="4" y="14">zzz</text>
-  </svg>
 </section>
 
 <!-- 2. JOURNAL / PODCAST TABLE (CUP APPEARS HERE) -->
@@ -259,10 +364,131 @@ nav button:hover{color:var(--acid)}
 </section>
 </main>
 
-<svg class="cat walk" viewBox="0 0 120 70" role="button" tabindex="0" aria-label="Walking cat">
-  <path d="M18 40Q2 35 8 12Q14 14 14 22Q14 32 28 32H72L76 14L84 23H92L100 14V36Q98 48 88 48L90 68H82L76 50H44L36 68H28L30 48Q20 48 18 40Z"/>
-  <text class="say" x="35" y="14">meow</text>
-</svg>
+<!-- 1. BLACK CAT -->
+<div class="cat-actor" id="catBlack" role="button" tabindex="0" aria-label="Black cat">
+  <div class="cat-bubble">meow!</div>
+  <div class="zzz-wrap"><span class="zzz zzz-1">z</span><span class="zzz zzz-2">z</span><span class="zzz zzz-3">Z</span></div>
+  <div class="cat-flip">
+    <svg class="cat-svg" viewBox="0 0 120 84">
+      <!-- WALKING POSE -->
+      <g class="cat-walk-group">
+        <!-- Back legs -->
+        <rect class="leg-b" x="34" y="54" width="9" height="22" rx="4.5" fill="#0d0d13"/>
+        <rect class="leg-a" x="72" y="54" width="9" height="22" rx="4.5" fill="#0d0d13"/>
+        <!-- Tail -->
+        <path class="cat-tail" d="M29 44 Q12 36 15 16 Q16 11 21 13 Q24 15 22 20 Q20 32 34 39 Z" fill="#181820"/>
+        <!-- Body + Head -->
+        <g class="cat-body-bob">
+          <ellipse cx="58" cy="48" rx="28" ry="15" fill="#181820"/>
+          <!-- Front legs -->
+          <rect class="leg-a" x="42" y="56" width="9" height="22" rx="4.5" fill="#1f1f2a"/>
+          <rect class="leg-b" x="66" y="56" width="9" height="22" rx="4.5" fill="#1f1f2a"/>
+          <!-- Head -->
+          <circle cx="86" cy="36" r="15" fill="#181820"/>
+          <!-- Ears -->
+          <path class="cat-ear-l" d="M74 26 L75 11 L85 22 Z" fill="#181820"/>
+          <path d="M87 22 L95 10 L98 25 Z" fill="#181820"/>
+          <path d="M76 24 L77 15 L83 22 Z" fill="#3a2f35"/>
+          <path d="M89 22 L94 14 L96 23 Z" fill="#3a2f35"/>
+          <!-- Eyes -->
+          <circle cx="91" cy="34" r="3" fill="#d4ff00"/>
+          <circle cx="92" cy="34" r="1.4" fill="#0e0e14"/>
+          <circle cx="91.2" cy="32.8" r=".7" fill="#fff"/>
+          <!-- Nose -->
+          <path d="M98 37 L101 38.5 L98 40 Z" fill="#e58c8a"/>
+        </g>
+      </g>
+      <!-- SLEEPING POSE -->
+      <g class="cat-sleep-group">
+        <g class="sleep-breathe">
+          <!-- Curled tail -->
+          <path class="sleep-tail" d="M32 72 Q18 68 20 56 Q23 48 34 52" fill="none" stroke="#181820" stroke-width="8" stroke-linecap="round"/>
+          <!-- Curled body -->
+          <ellipse cx="62" cy="63" rx="34" ry="17" fill="#181820"/>
+          <!-- Head tucked -->
+          <circle cx="82" cy="57" r="14" fill="#1f1f2a"/>
+          <!-- Ears -->
+          <path d="M72 47 L73 36 L82 45 Z" fill="#1f1f2a"/>
+          <path d="M85 45 L93 36 L95 48 Z" fill="#1f1f2a"/>
+          <!-- Closed eye -->
+          <path d="M81 58 Q85 61 89 58" fill="none" stroke="#d4ff00" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Front paw tucked -->
+          <ellipse cx="77" cy="74" rx="10" ry="5" fill="#181820"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- 2. GRAY FLUFFY CAT -->
+<div class="cat-actor" id="catGray" role="button" tabindex="0" aria-label="Gray fluffy cat">
+  <div class="cat-bubble">purr~</div>
+  <div class="zzz-wrap"><span class="zzz zzz-1">z</span><span class="zzz zzz-2">z</span><span class="zzz zzz-3">Z</span></div>
+  <div class="cat-flip">
+    <svg class="cat-svg" viewBox="0 0 120 84">
+      <!-- WALKING POSE -->
+      <g class="cat-walk-group">
+        <!-- Back legs -->
+        <rect class="leg-b" x="34" y="54" width="11" height="22" rx="5.5" fill="#6f747e"/>
+        <rect class="leg-a" x="72" y="54" width="11" height="22" rx="5.5" fill="#6f747e"/>
+        <!-- Big fluffy tail -->
+        <path class="cat-tail" d="M30 46 Q8 38 10 18 Q13 10 22 14 Q29 18 25 27 Q23 36 35 41 Z" fill="#8f95a0"/>
+        <circle cx="17" cy="18" r="8" fill="#a9afb9"/>
+        <circle cx="20" cy="28" r="7.5" fill="#8f95a0"/>
+        <!-- Body + Head -->
+        <g class="cat-body-bob">
+          <!-- Fluffy cloud body -->
+          <ellipse cx="57" cy="48" rx="29" ry="18" fill="#8f95a0"/>
+          <circle cx="40" cy="52" r="10" fill="#8f95a0"/>
+          <circle cx="52" cy="56" r="11" fill="#9ea4ae"/>
+          <circle cx="65" cy="56" r="11" fill="#8f95a0"/>
+          <circle cx="75" cy="50" r="11" fill="#b7bdc7"/>
+          <!-- Front legs -->
+          <rect class="leg-a" x="42" y="56" width="11" height="22" rx="5.5" fill="#9ea4ae"/>
+          <rect class="leg-b" x="65" y="56" width="11" height="22" rx="5.5" fill="#9ea4ae"/>
+          <!-- Fluffy neck ruff -->
+          <circle cx="78" cy="42" r="12" fill="#d3d7de"/>
+          <!-- Fluffy head -->
+          <circle cx="86" cy="34" r="16" fill="#9ea4ae"/>
+          <circle cx="76" cy="39" r="7" fill="#d3d7de"/>
+          <circle cx="95" cy="39" r="6" fill="#d3d7de"/>
+          <!-- Ears -->
+          <path class="cat-ear-l" d="M73 24 L75 9 L85 20 Z" fill="#8f95a0"/>
+          <path d="M87 20 L95 8 L99 24 Z" fill="#8f95a0"/>
+          <path d="M76 22 L77 14 L83 20 Z" fill="#f0c8cf"/>
+          <path d="M89 20 L94 13 L96 22 Z" fill="#f0c8cf"/>
+          <!-- Eyes -->
+          <circle cx="91" cy="33" r="3" fill="#21120c"/>
+          <circle cx="90.2" cy="31.8" r="1" fill="#fff"/>
+          <!-- Nose -->
+          <path d="M98 36 L101 37.5 L98 39 Z" fill="#e58c8a"/>
+        </g>
+      </g>
+      <!-- SLEEPING POSE -->
+      <g class="cat-sleep-group">
+        <g class="sleep-breathe">
+          <!-- Fluffy curled tail -->
+          <path class="sleep-tail" d="M34 70 Q14 68 18 52 Q24 44 38 50" fill="none" stroke="#9ea4ae" stroke-width="13" stroke-linecap="round"/>
+          <!-- Fluffy curled body -->
+          <ellipse cx="62" cy="61" rx="35" ry="19" fill="#8f95a0"/>
+          <circle cx="44" cy="58" r="13" fill="#9ea4ae"/>
+          <circle cx="62" cy="55" r="15" fill="#a9afb9"/>
+          <!-- Tucked head -->
+          <circle cx="82" cy="56" r="15" fill="#9ea4ae"/>
+          <circle cx="77" cy="61" r="8" fill="#d3d7de"/>
+          <!-- Ears -->
+          <path d="M71 45 L72 34 L82 43 Z" fill="#8f95a0"/>
+          <path d="M85 43 L93 34 L96 46 Z" fill="#8f95a0"/>
+          <!-- Closed eye -->
+          <path d="M81 57 Q85 60 89 57" fill="none" stroke="#21120c" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Fluffy paw -->
+          <ellipse cx="77" cy="74" rx="11" ry="6" fill="#d3d7de"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+
 <div class="ring" id="stain"></div>
 <nav aria-label="Main">
   <button data-go="0">01 Street</button>
@@ -306,11 +532,87 @@ all(".drag").forEach(el=>{
   el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);px=e.clientX-x;py=e.clientY-y};
   el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return;x=e.clientX-px;y=e.clientY-py;el.style.translate=x+"px "+y+"px"};
 });
-all(".cat").forEach(c=>c.onclick=c.onkeydown=()=>c.classList.toggle("on"));
+
 all(".lab-btn").forEach(btn=>btn.onclick=()=>{
   all(".lab-btn").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
 });
+
+/* ANIMATED CATS: WALKING + IDLE TO SLEEP */
+const IDLE_MS = 8000; // Fall asleep after 8 seconds of no interaction
+let lastActivity = Date.now();
+let catsSleeping = false;
+
+const cats = [
+  { el: $("#catBlack"), x: Math.min(180, innerWidth * 0.18), dir: 1, speed: 62, pause: 0, msg: "meow!", sleepMsg: "purr..." },
+  { el: $("#catGray"),  x: Math.max(80, innerWidth * 0.72), dir: -1, speed: 46, pause: 0, msg: "mrrp!", sleepMsg: "zzz..." }
+];
+
+function setCatsSleeping(sleep){
+  if(catsSleeping === sleep) return;
+  catsSleeping = sleep;
+  cats.forEach(c => {
+    c.el.classList.toggle("sleeping", sleep);
+    c.el.setAttribute("aria-label", `${c.el.id === "catBlack" ? "Black" : "Gray fluffy"} cat (${sleep ? "sleeping" : "walking"})`);
+  });
+}
+
+function wakeCats(){
+  lastActivity = Date.now();
+  if(catsSleeping) setCatsSleeping(false);
+}
+
+["pointermove","pointerdown","keydown","scroll","touchstart","wheel"].forEach(evt=>{
+  addEventListener(evt, wakeCats, {passive:true});
+});
+
+cats.forEach(c=>{
+  const bubble = c.el.querySelector(".cat-bubble");
+  let sayTimer;
+  const speak = () => {
+    wakeCats();
+    bubble.textContent = catsSleeping ? c.sleepMsg : c.msg;
+    c.el.classList.add("say");
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(()=>c.el.classList.remove("say"), 1400);
+  };
+  c.el.addEventListener("click", speak);
+  c.el.addEventListener("keydown", e => {
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); speak(); }
+  });
+});
+
+let lastFrame = performance.now();
+function tickCats(now){
+  const dt = Math.min((now - lastFrame) / 1000, 0.05);
+  lastFrame = now;
+
+  if(!calm){
+    if(Date.now() - lastActivity > IDLE_MS){
+      setCatsSleeping(true);
+    }
+
+    const minX = 16;
+    const maxX = Math.max(minX + 40, innerWidth - 130);
+
+    cats.forEach(c=>{
+      if(!catsSleeping){
+        c.x += c.dir * c.speed * dt;
+        if(c.x >= maxX){ c.x = maxX; c.dir = -1; }
+        if(c.x <= minX){ c.x = minX; c.dir = 1; }
+      }
+      c.el.classList.toggle("face-left", c.dir < 0);
+      c.el.style.transform = `translateX(${c.x}px)`;
+    });
+  } else {
+    // Reduced motion: place calmly
+    cats[0].el.style.transform = `translateX(24px)`;
+    cats[1].el.style.transform = `translateX(${Math.max(120, innerWidth - 140)}px)`;
+    cats[1].el.classList.add("face-left");
+  }
+
+  requestAnimationFrame(tickCats);
+}
 
 /* Spillable coffee cup + liquid blobs on journal table */
 const canvas=$("#spillCanvas"),ctx=canvas.getContext("2d");
@@ -374,6 +676,7 @@ function tickSpill(){
 }
 size();
 tickSpill();
+requestAnimationFrame(tickCats);
 </script>
 </body>
 </html>
