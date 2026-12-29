@@ -34,7 +34,6 @@ function makeSignTexture(title, sub, bg, fg, glow) {
   g.fillStyle = panel;
   g.fillRect(0, 0, 1024, 256);
 
-  // Weathered border & subtle paint grain
   g.strokeStyle = "rgba(255, 224, 190, 0.28)";
   g.lineWidth = 10;
   g.strokeRect(14, 14, 996, 228);
@@ -72,7 +71,6 @@ function makeWindowTexture(accent = "#ff9d5c") {
   g.fillStyle = bg;
   g.fillRect(0, 0, 512, 512);
 
-  // Interior shelves, counter silhouette & posters
   g.fillStyle = "rgba(25, 19, 24, 0.45)";
   g.fillRect(0, 385, 512, 127);
   g.fillRect(42, 150, 86, 118);
@@ -84,7 +82,6 @@ function makeWindowTexture(accent = "#ff9d5c") {
   g.fillRect(356, 134, 84, 54);
   g.globalAlpha = 1;
 
-  // Diagonal dusk glass sheen
   g.fillStyle = "rgba(255, 236, 210, 0.14)";
   g.beginPath();
   g.moveTo(80, 0);
@@ -188,7 +185,6 @@ export function createWorld(canvas) {
   const currentTarget = desiredTarget.clone();
   camera.position.copy(desiredPos);
 
-  // Bloom pass for warm dusk signage & bulbs
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.42, 0.65, 0.72);
@@ -203,7 +199,6 @@ export function createWorld(canvas) {
   signGlow.position.set(1.6, 3.5, 2.5);
   scene.add(signGlow);
 
-  // Wet asphalt + raised curb
   const road = new THREE.Mesh(
     new THREE.PlaneGeometry(140, 80),
     new THREE.MeshStandardMaterial({ map: makeAsphaltTexture(), roughness: 0.26, metalness: 0.25 })
@@ -252,10 +247,8 @@ export function createWorld(canvas) {
     wall.receiveShadow = true;
     g.add(wall);
 
-    // Curved roof-tile course
     addTileCourse(g, spec.w + 0.5, 1.35, spec.h + 0.12, 1.55, 0.28);
 
-    // Upper illuminated signboard (hero reference focal point)
     const signTex = makeSignTexture(spec.title, spec.sub, spec.bg, spec.fg, spec.glow);
     const sign = new THREE.Mesh(
       new THREE.PlaneGeometry(spec.w * 0.68, 1.25),
@@ -266,7 +259,6 @@ export function createWorld(canvas) {
     g.add(sign);
     interactables.push(sign);
 
-    // Side light-box & recessed windows
     const sideBox = new THREE.Mesh(
       new THREE.PlaneGeometry(2.5, 0.88),
       new THREE.MeshBasicMaterial({ map: makeSignTexture("DAILY", "OPEN LATE", ["#f5e3c8", "#c88d55"], "#2c1812", "#ffbe73") })
@@ -283,7 +275,6 @@ export function createWorld(canvas) {
     g.add(win);
     interactables.push(win);
 
-    // Street-level A-frame chalkboard & utility box
     const board = new THREE.Mesh(
       new THREE.BoxGeometry(0.72, 0.92, 0.12),
       new THREE.MeshStandardMaterial({ color: 0x22242d, roughness: 0.7 })
@@ -307,7 +298,6 @@ export function createWorld(canvas) {
     scene.add(g);
   }
 
-  // Curb weeds / grass tufts along the sidewalk seam
   const grassGeo = new THREE.ConeGeometry(0.08, 0.38, 5);
   const grassMat = new THREE.MeshStandardMaterial({ color: 0x5c6b48, roughness: 0.9 });
   const grassInst = new THREE.InstancedMesh(grassGeo, grassMat, 140);
@@ -321,7 +311,6 @@ export function createWorld(canvas) {
   }
   scene.add(grassInst);
 
-  // Utility pole on the right edge like the reference
   const pole = new THREE.Mesh(
     new THREE.CylinderGeometry(0.14, 0.18, 12, 10),
     new THREE.MeshStandardMaterial({ color: 0x585c6e, roughness: 0.7 })
