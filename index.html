@@ -27,7 +27,7 @@ body::after{
 
 .scene{position:relative;min-height:100vh;overflow:hidden}
 .js .scene{position:fixed;inset:0;min-height:0}
-.abs,.drag,.cat,.scene>*{position:absolute}
+.abs,.drag,.scene>*{position:absolute}
 
 /* Swiss Grid Crosshairs */
 .grid-bg{
@@ -79,21 +79,17 @@ nav button:hover{color:var(--acid)}
 }
 .door:hover span,.door:focus-visible span{transform:rotateY(-68deg)}
 
-/* SCENE 2: JOURNAL (Interactive Zine Desk) */
+/* SCENE 2: JOURNAL */
 #journal{background:var(--paper)}
 #journal h2{left:2vw;top:2vh;color:#21120c18;pointer-events:none}
 .drag{
   cursor:grab;touch-action:none;user-select:none;padding:1.25rem;
-  border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
+  border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);min-height:130px;
 }
 .drag:active{cursor:grabbing;box-shadow:10px 10px 0 var(--red)}
-.badge{
-  display:inline-block;background:var(--acid);color:var(--ink);border:1.5px solid var(--ink);
-  font-size:.7rem;padding:.15rem .45rem;margin-bottom:.5rem;
-}
 .ring{width:38vmin;height:38vmin;border-radius:50%;border:1.4vmin solid #6e3d1e44;border-left-color:#6e3d1e18;pointer-events:none}
 
-/* SCENE 3: AI LAB (Vibe-to-Brew & Fit) */
+/* SCENE 3: LOOK / LAB */
 #look{background:var(--ink);color:var(--paper)}
 #look h2{right:3vw;top:2vh;font-style:italic;color:var(--acid)}
 .lab-wrap{
@@ -102,35 +98,50 @@ nav button:hover{color:var(--acid)}
 }
 .lab-controls{display:flex;flex-direction:column;gap:.8rem}
 .lab-btn{
-  border:2px solid var(--paper);padding:.8rem 1rem;text-align:left;
+  border:2px solid var(--paper);padding:.8rem 1rem;text-align:left;min-height:48px;
   font-family:"JetBrains Mono",monospace;font-size:.85rem;transition:.2s;
 }
 .lab-btn:hover,.lab-btn.active{background:var(--acid);color:var(--ink);border-color:var(--acid)}
 .lab-out{
   background:var(--paper);color:var(--ink);border:3px solid var(--acid);
-  padding:1.5rem;box-shadow:10px 10px 0 var(--red);display:flex;flex-direction:column;gap:1rem;
+  padding:1.5rem;box-shadow:10px 10px 0 var(--red);min-height:240px;
 }
-.swatches{display:flex;gap:.5rem;height:38px}
-.swatch{flex:1;border:2px solid var(--ink)}
 
-/* SCENE 4: ABOUT / RECEIPT MENU */
+/* SCENE 4: ABOUT / RECEIPT */
 #about{background:var(--red)}
 #about h2{left:3vw;top:4vh;color:var(--paper)}
 .receipt{
-  right:6vw;top:10vh;width:min(380px,88vw);background:#fffdf7;color:var(--ink);
+  right:6vw;top:10vh;width:min(380px,88vw);min-height:320px;background:#fffdf7;color:var(--ink);
   padding:1.6rem 1.4rem;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);
   font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.6;transform:rotate(-2deg);
 }
 .receipt hr{border:0;border-top:2px dashed var(--ink);margin:.7rem 0}
-.row{display:flex;justify-content:space-between}
+.row{display:flex;justify-content:space-between;min-height:1.4em}
 
-/* CATS */
-.cat{z-index:10;width:clamp(72px,9vw,130px);fill:var(--ink)}
-.walk{bottom:44px;left:-160px;animation:walk 24s linear infinite;pointer-events:auto}
-@keyframes walk{to{transform:translateX(calc(100vw + 320px))}}
-.sleep{right:10vw;bottom:52%}
-.say{display:none;font:600 22px Caveat,cursive;fill:var(--red)}
-.cat.on .say{display:block}
+/* ANIMATED WALKING CATS */
+.pet{
+  position:fixed;bottom:42px;left:0;z-index:20;width:110px;height:76px;
+  pointer-events:auto;cursor:pointer;transform-origin:center bottom;will-change:transform;
+}
+.pet svg{width:100%;height:100%;overflow:visible;display:block}
+.pet .body{animation:bob .45s ease-in-out infinite alternate}
+.pet .tail{transform-origin:24px 36px;animation:tailWag 1.2s ease-in-out infinite alternate}
+.pet .leg-a{transform-origin:center 46px;animation:stepA .45s ease-in-out infinite alternate}
+.pet .leg-b{transform-origin:center 46px;animation:stepB .45s ease-in-out infinite alternate}
+.pet .eye{animation:blink 4.2s infinite}
+.pet.fluffy .tail{animation-duration:1.45s}
+.pet.fluffy .body{animation-duration:.55s}
+.pet.fluffy .leg-a{animation-duration:.55s}
+.pet.fluffy .leg-b{animation-duration:.55s}
+.pet.hop .body{animation:hop .35s ease-out}
+
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+@keyframes stepA{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes stepB{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+@keyframes tailWag{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+@keyframes hop{0%{transform:translateY(0)}45%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+
 #stain{position:fixed;z-index:25;left:50%;top:50%;margin:-19vmin;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
 #stain.on{opacity:1;transform:scale(1.6)}
 
@@ -138,17 +149,18 @@ nav button:hover{color:var(--acid)}
   .lab-wrap{grid-template-columns:1fr;top:18vh;overflow-y:auto}
   .cafe{left:4%;right:4%}
   .receipt{left:6vw;right:auto;top:24vh}
+  .pet{width:88px;height:60px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.walk{left:4vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <main>
-<!-- 1. THE COUNTER / STREET -->
+<!-- 1. THE STREET -->
 <section class="scene" id="street">
   <h1>the daily <i>spill.</i></h1>
-  <div class="neon-sign">珈琲・AI・街</div>
+  <div class="neon-sign">珈琲・街</div>
   <div class="tower" style="left:0;width:16%;height:58%"></div>
   <div class="tower" style="left:14%;width:18%;height:40%"></div>
   <div class="tower" style="right:0;width:14%;height:68%"></div>
@@ -158,85 +170,102 @@ nav button:hover{color:var(--acid)}
       <div class="steam" style="left:25%"></div>
       <div class="steam" style="left:55%;animation-delay:1.5s"></div>
     </div>
-    <button class="door abs" data-go="1" aria-label="Enter the zine"><span class="mono">PUSH<br>↗</span></button>
+    <button class="door abs" data-go="1" aria-label="Enter"><span class="mono">PUSH<br>↗</span></button>
   </div>
-  <p class="note" style="left:3vw;bottom:13vh;max-width:14ch;color:var(--ink);background:var(--acid);padding:.3rem .6rem;border:2px solid var(--ink);transform:rotate(-4deg)">Tokyo, vol. 001. Scroll or push the door.</p>
-  <svg class="cat sleep" viewBox="0 0 100 60" role="button" tabindex="0" aria-label="Sleeping cat">
-    <path d="M8 55Q10 22 48 24Q62 25 68 32L70 16L77 25Q82 23 85 25L93 16L93 38Q95 55 75 56Z"/>
-    <text class="say" x="4" y="14">Koda, zzz</text>
-  </svg>
 </section>
 
-<!-- 2. JOURNAL / DRAGGABLE ZINE -->
+<!-- 2. JOURNAL -->
 <section class="scene grid-bg" id="journal">
   <h2>journal</h2>
   <div class="ring abs" style="right:8%;top:6%"></div>
-  <article class="drag" style="left:6%;top:28%;width:min(360px,74%);background:#fff;rotate:-2.5deg">
-    <span class="badge mono">Drop 001 // Shibuya</span>
-    <h3 style="font-size:2rem;margin-bottom:.4rem">A slow morning in Tokyo</h3>
-    <p>First entry brewing. Pour-over notes, brutalist concrete, and creative coding experiments.</p>
-  </article>
-  <article class="drag" style="right:6%;top:48%;width:min(330px,72%);background:var(--espresso);color:var(--paper);rotate:3deg">
-    <span class="badge mono">Uniform // FW26</span>
-    <h3 style="font-size:2rem;margin-bottom:.4rem">Things I’ve been wearing</h3>
-    <p>Oversized silhouettes, utility nylon, and espresso-stained canvas totes.</p>
-  </article>
-  <p class="drag note" style="left:42%;top:15%;background:var(--acid);rotate:5deg">drag the scraps around ↗</p>
+  <article class="drag" style="left:6%;top:28%;width:min(360px,74%);background:#fff;rotate:-2.5deg"></article>
+  <article class="drag" style="right:6%;top:48%;width:min(330px,72%);background:var(--espresso);color:var(--paper);rotate:3deg"></article>
 </section>
 
-<!-- 3. INTERACTIVE AI LAB -->
+<!-- 3. LOOK / LAB -->
 <section class="scene" id="look">
-  <h2>ai lab.</h2>
+  <h2>lookbook</h2>
   <div class="lab-wrap abs">
     <div class="lab-controls">
-      <p class="mono" style="font-size:.75rem;color:var(--acid)">// Select a Tokyo vibe to generate brew + fit</p>
-      <button class="lab-btn active" data-vibe="shimokita">01. Shimokitazawa Vintage Rain</button>
-      <button class="lab-btn" data-vibe="shibuya">02. Midnight Shibuya Neon</button>
-      <button class="lab-btn" data-vibe="nakameguro">03. Nakameguro Sunlit Walk</button>
+      <button class="lab-btn active" data-vibe="0">01</button>
+      <button class="lab-btn" data-vibe="1">02</button>
+      <button class="lab-btn" data-vibe="2">03</button>
     </div>
-    <div class="lab-out" id="labOut">
-      <div class="mono" style="font-size:.7rem;border-bottom:2px solid var(--ink);padding-bottom:.4rem" id="outTag">ORDER #042 // GENERATED</div>
-      <h3 style="font-size:2rem" id="outDrink">Iced Hojicha Oat Tonic</h3>
-      <p id="outFit" style="font-size:.95rem"><strong>Fit:</strong> Faded charcoal work jacket, pleated wide wool trousers, scuffed suede loafers.</p>
-      <div class="swatches" id="outSwatches"></div>
-      <p class="mono" style="font-size:.7rem;background:#eee4d3;padding:.5rem;border:1px solid var(--ink)" id="outPrompt">PROMPT: risograph print, rainy Shimokitazawa alley, vintage denim, halftone texture</p>
-    </div>
+    <div class="lab-out" id="labOut"></div>
   </div>
 </section>
 
-<!-- 4. ABOUT / THERMAL RECEIPT -->
+<!-- 4. ABOUT / RECEIPT -->
 <section class="scene" id="about">
   <h2>hello.</h2>
   <aside class="receipt abs">
     <div style="text-align:center;font-weight:700;font-size:1rem">THE DAILY SPILL</div>
-    <div style="text-align:center">TOKYO // CREATIVE TECH</div>
     <hr>
-    <div class="row"><span>CREATOR:</span><span>YOUR NAME</span></div>
-    <div class="row"><span>BASE:</span><span>JAPAN (US ROOTS)</span></div>
-    <div class="row"><span>PITCH TO:</span><span>ULTRASUPERNEW</span></div>
+    <div class="row"><span></span><span></span></div>
+    <div class="row"><span></span><span></span></div>
     <hr>
-    <div class="row"><span>01. CREATIVE CODING</span><span>100%</span></div>
-    <div class="row"><span>02. AI EXPERIMENTS</span><span>100%</span></div>
-    <div class="row"><span>03. STREET CULTURE</span><span>100%</span></div>
-    <div class="row"><span>04. VIDEO / SOCIAL</span><span>100%</span></div>
+    <div class="row"><span>01.</span><span></span></div>
+    <div class="row"><span>02.</span><span></span></div>
+    <div class="row"><span>03.</span><span></span></div>
     <hr>
-    <div style="text-align:center;margin-top:.5rem">
-      <a href="https://x.com/" style="color:var(--red);font-weight:700;text-decoration:none">[ SAY HI ON X / IG ↗ ]</a>
-    </div>
   </aside>
 </section>
 </main>
 
-<svg class="cat walk" viewBox="0 0 120 70" role="button" tabindex="0" aria-label="Walking cat">
-  <path d="M18 40Q2 35 8 12Q14 14 14 22Q14 32 28 32H72L76 14L84 23H92L100 14V36Q98 48 88 48L90 68H82L76 50H44L36 68H28L30 48Q20 48 18 40Z"/>
-  <text class="say" x="35" y="14">Salem!</text>
-</svg>
+<!-- SLEEK BLACK CAT -->
+<div class="pet" id="catBlack" role="button" tabindex="0" aria-label="Black cat">
+  <svg viewBox="0 0 120 80">
+    <g class="body">
+      <path class="tail" d="M24 38 C8 32, 6 12, 18 10" fill="none" stroke="#111116" stroke-width="6.5" stroke-linecap="round"/>
+      <rect class="leg-b" x="30" y="45" width="8" height="22" rx="4" fill="#09090d"/>
+      <rect class="leg-a" x="72" y="45" width="8" height="22" rx="4" fill="#09090d"/>
+      <ellipse cx="56" cy="40" rx="28" ry="13" fill="#111116"/>
+      <rect class="leg-a" x="36" y="45" width="8" height="24" rx="4" fill="#111116"/>
+      <rect class="leg-b" x="66" y="45" width="8" height="24" rx="4" fill="#111116"/>
+      <g transform="translate(84,26)">
+        <circle cx="0" cy="4" r="12.5" fill="#111116"/>
+        <polygon points="-9,-4 -11,-17 -1,-8" fill="#111116"/>
+        <polygon points="3,-7 10,-17 11,-2" fill="#111116"/>
+        <circle class="eye" cx="5" cy="2" r="2.3" fill="#f3c950"/>
+        <circle class="eye" cx="5" cy="2" r=".9" fill="#0e0e14"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<!-- FLUFFY GRAY CAT -->
+<div class="pet fluffy" id="catGray" role="button" tabindex="0" aria-label="Fluffy gray cat">
+  <svg viewBox="0 0 120 80">
+    <g class="body">
+      <path class="tail" d="M24 38 C6 34, 4 14, 16 8" fill="none" stroke="#7d828c" stroke-width="11" stroke-linecap="round"/>
+      <path class="tail" d="M24 38 C6 34, 4 14, 16 8" fill="none" stroke="#a4a9b2" stroke-width="5" stroke-linecap="round"/>
+      <rect class="leg-b" x="30" y="44" width="10" height="22" rx="5" fill="#676c75"/>
+      <rect class="leg-a" x="70" y="44" width="10" height="22" rx="5" fill="#676c75"/>
+      <path d="M25 41 C24 27, 42 22, 60 24 C78 26, 88 32, 86 44 C84 55, 68 57, 54 56 C38 56, 26 53, 25 41 Z" fill="#8b909a"/>
+      <path d="M72 34 C82 32, 89 40, 82 50 C76 52, 68 48, 70 40 Z" fill="#cfd3da"/>
+      <path d="M40 27 L43 38 M52 25 L54 36 M64 26 L64 37" stroke="#5e626a" stroke-width="2.5" stroke-linecap="round"/>
+      <rect class="leg-a" x="36" y="45" width="10" height="24" rx="5" fill="#8b909a"/>
+      <rect class="leg-b" x="64" y="45" width="10" height="24" rx="5" fill="#8b909a"/>
+      <g transform="translate(83,27)">
+        <ellipse cx="0" cy="4" rx="14.5" ry="12.5" fill="#8b909a"/>
+        <polygon points="-10,-4 -12,-18 -2,-8" fill="#8b909a"/>
+        <polygon points="3,-7 11,-18 12,-2" fill="#8b909a"/>
+        <polygon points="-8,-6 -9,-13 -4,-8" fill="#c9ccd3"/>
+        <polygon points="5,-8 9,-13 9,-5" fill="#c9ccd3"/>
+        <circle class="eye" cx="5" cy="2" r="2.5" fill="#2c2e33"/>
+        <circle cx="5.8" cy="1.2" r=".9" fill="#fff"/>
+        <polygon points="10,4 13,5 10,7" fill="#d98b8b"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
 <div class="ring" id="stain"></div>
 <nav aria-label="Main">
   <button data-go="0">01 Street</button>
   <button data-go="1">02 Journal</button>
-  <button data-go="2">03 AI Lab</button>
-  <button data-go="3">04 Receipt</button>
+  <button data-go="2">03 Lookbook</button>
+  <button data-go="3">04 About</button>
 </nav>
 
 <script>
@@ -269,27 +298,37 @@ all(".drag").forEach(el=>{
   el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);px=e.clientX-x;py=e.clientY-y};
   el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return;x=e.clientX-px;y=e.clientY-py;el.style.translate=x+"px "+y+"px"};
 });
-all(".cat").forEach(c=>c.onclick=c.onkeydown=()=>c.classList.toggle("on"));
-
-// Vibe-to-Brew & Fit Generator Data
-const vibes={
-  shimokita:{tag:"ORDER #042 // SHIMOKITA",drink:"Iced Hojicha Oat Tonic",fit:"Faded charcoal work jacket, pleated wide wool trousers, scuffed suede loafers.",colors:["#2c2e33","#6b5b4e","#c8b79f","#d4ff00"],prompt:"PROMPT: risograph print, rainy Shimokitazawa alley, vintage denim, halftone texture"},
-  shibuya:{tag:"ORDER #108 // SHIBUYA",drink:"Double Espresso Yuzu Soda",fit:"Cropped nylon shell, heavyweight box tee, silver chain, chunky trail runners.",colors:["#0e0e14","#e5482f","#d4ff00","#8ea7c4"],prompt:"PROMPT: high-contrast flash photography, Shibuya crosswalk at 2am, acid green neon"},
-  nakameguro:{tag:"ORDER #215 // NAKAMEGURO",drink:"Single-Origin Hand Drip (Washed)",fit:"Crisp striped poplin shirt, ecru carpenter pants, canvas tote stacked with zines.",colors:["#f2eadc","#2b4570","#c89b6d","#21120c"],prompt:"PROMPT: sun-drenched canal walk, architectural concrete shadows, warm film grain"}
-};
-const renderSwatches=arr=>arr.map(c=>`<div class="swatch" style="background:${c}"></div>`).join("");
-$("#outSwatches").innerHTML=renderSwatches(vibes.shimokita.colors);
 
 all(".lab-btn").forEach(btn=>btn.onclick=()=>{
   all(".lab-btn").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
-  const v=vibes[btn.dataset.vibe];
-  $("#outTag").textContent=v.tag;
-  $("#outDrink").textContent=v.drink;
-  $("#outFit").innerHTML=`<strong>Fit:</strong> ${v.fit}`;
-  $("#outSwatches").innerHTML=renderSwatches(v.colors);
-  $("#outPrompt").textContent=v.prompt;
 });
+
+/* Walking cats loop */
+if(!calm){
+  const cats=[
+    {el:$("#catBlack"),x:120,dir:1,speed:.55},
+    {el:$("#catGray"),x:Math.max(260,innerWidth-260),dir:-1,speed:.38}
+  ];
+  cats.forEach(c=>{
+    c.el.onclick=c.el.onkeydown=()=>{
+      c.el.classList.remove("hop");
+      void c.el.offsetWidth;
+      c.el.classList.add("hop");
+    };
+  });
+  function walk(){
+    const max=Math.max(120,innerWidth-120);
+    cats.forEach(c=>{
+      c.x+=c.dir*c.speed;
+      if(c.x>max){c.x=max;c.dir=-1}
+      if(c.x<12){c.x=12;c.dir=1}
+      c.el.style.transform=`translateX(${c.x}px) scaleX(${c.dir})`;
+    });
+    requestAnimationFrame(walk);
+  }
+  walk();
+}
 </script>
 </body>
 </html>
