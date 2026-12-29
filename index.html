@@ -3,801 +3,808 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Daily Spill - Mari</title>
+<title>The Daily Spill</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;600;700&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f2eadc;--espresso:#21120c;--latte:#c89b6d;--ink:#0e0e14;
-  --red:#e5482f;--acid:#d4ff00;--sky:#8ea7c4;
+  --paper:#f4ecdf;
+  --espresso:#1e120d;
+  --walnut:#3a2318;
+  --latte:#c99c6e;
+  --ink:#0d0e14;
+  --red:#d9412b;
+  --acid:#d4ff00;
+  --warm-glow:#ffbe6b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:16px/1.5 "Instrument Sans",sans-serif;background:var(--espresso);color:var(--ink);overflow-x:hidden}
-h1,h2,h3{font-family:"Instrument Serif",serif;font-weight:400;line-height:.85}
-h2{font-size:clamp(4rem,14vw,12rem)}
-.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
-.note{font:600 1.4rem/1.1 Caveat,cursive}
+html,body{height:100%;overflow:hidden}
+body{
+  font:16px/1.5 "Instrument Sans",sans-serif;
+  background:#121521;
+  color:var(--paper);
+}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--acid);outline-offset:3px}
 
-/* Global Risograph Paper Grain Overlay */
+/* Subtle film grain */
 body::after{
-  content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.06;
+  content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.055;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.scene{position:relative;min-height:100vh;overflow:hidden}
-.js .scene{position:fixed;inset:0;min-height:0}
-.abs,.drag,.scene>*{position:absolute}
-
-.grid-bg{
-  background-image:linear-gradient(to right,#0e0e1412 1px,transparent 1px),linear-gradient(to bottom,#0e0e1412 1px,transparent 1px);
-  background-size:80px 80px;
+/* =========================================================
+   MAIN SCENE: TOKYO BACKSTREET CAFE AT DUSK
+   ========================================================= */
+.scene{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 65% 45% at 62% 24%, rgba(255,178,108,.32) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 18% 18%, rgba(120,148,205,.28) 0%, transparent 70%),
+    linear-gradient(180deg, #131828 0%, #27314b 36%, #594b5b 68%, #b97d5f 100%);
 }
 
-nav{
-  position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;justify-content:center;
-  gap:clamp(.8rem,4vw,3rem);padding:.75rem;background:var(--ink);color:var(--paper);
-  border-top:2px solid var(--acid);font-family:"JetBrains Mono",monospace;font-size:.75rem;text-transform:uppercase;
+/* Distant Tokyo atmospheric haze */
+.haze{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:
+    linear-gradient(180deg, transparent 48%, rgba(28,22,30,.55) 86%, rgba(16,14,20,.88) 100%),
+    radial-gradient(ellipse 70% 24% at 50% 82%, rgba(255,204,132,.18), transparent 72%);
 }
-nav button:hover{color:var(--acid)}
+
+/* Distant skyline silhouettes with soft atmospheric depth */
+.skyline{
+  position:absolute;left:0;right:0;bottom:14vh;height:68vh;z-index:1;pointer-events:none;
+}
+.sky-bldg{
+  position:absolute;bottom:0;
+  background:linear-gradient(180deg, #1b2234 0%, #111521 100%);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.06), inset -12px 0 28px rgba(0,0,0,.5);
+}
+.sky-bldg::after{
+  content:"";position:absolute;inset:18px 12px 26%;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,214,142,.22) 0 5px, transparent 5px 17px),
+    repeating-linear-gradient(0deg, transparent 0 14px, rgba(17,21,33,.94) 14px 25px);
+  opacity:.5;
+}
+.sb-1{left:-2%;width:15%;height:66%}
+.sb-2{left:12%;width:13%;height:50%;filter:brightness(.88)}
+.sb-3{left:24%;width:16%;height:78%;filter:brightness(.78)}
+.sb-4{right:14%;width:15%;height:74%;filter:brightness(.84)}
+.sb-5{right:-2%;width:15%;height:86%}
+
+/* Overhead Tokyo power lines */
+.wires{
+  position:absolute;left:-4%;right:-4%;top:6vh;height:24vh;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 30% -10%, transparent 96.8%, rgba(10,12,18,.78) 97.1%, transparent 97.5%),
+    radial-gradient(110% 80% at 72% -4%, transparent 96.8%, rgba(10,12,18,.68) 97.1%, transparent 97.5%),
+    radial-gradient(130% 100% at 50% -26%, transparent 97.7%, rgba(10,12,18,.58) 98%, transparent 98.4%);
+}
 
 /* =========================================================
-   SCENE 1: 3D-FEEL TOKYO STREET FASHION & PODCAST CAFE
+   HERO TITLE + FULL-HEIGHT STREETLAMP AS THE "i" IN SPILL
    ========================================================= */
-#street{
-  background:
-    radial-gradient(circle at 72% 28%, rgba(255,190,120,.38) 0%, transparent 42%),
-    radial-gradient(circle at 18% 20%, rgba(160,185,230,.35) 0%, transparent 45%),
-    linear-gradient(180deg, #1b2236 0%, #3a4766 36%, #7d6d7c 68%, #d29c78 100%);
-  transform-origin:64% 78%;
-  perspective:1200px;
-}
-
-/* Soft dusk haze */
-#street::before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:radial-gradient(ellipse at 50% 82%, rgba(255,210,145,.22), transparent 62%);
-}
-
-/* Distant Tokyo skyline (Layer 1 - furthest back) */
-.skyline{
-  left:0;right:0;bottom:14vh;height:66vh;pointer-events:none;z-index:2;
-}
-.bldg{
-  position:absolute;bottom:0;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 18px, rgba(255,230,180,.06) 18px 20px),
-    linear-gradient(180deg, #21283c 0%, #151926 100%);
-  box-shadow:inset 2px 0 0 rgba(255,255,255,.07), inset -8px 0 24px rgba(0,0,0,.45);
-  border-radius:2px 2px 0 0;
-}
-.bldg::after{
-  /* subtle glowing apartment windows */
-  content:"";position:absolute;inset:14px 10px 30%;
-  background:
-    repeating-linear-gradient(90deg, rgba(255,220,140,.22) 0 6px, transparent 6px 18px),
-    repeating-linear-gradient(0deg, transparent 0 16px, rgba(21,25,38,.95) 16px 26px);
-  opacity:.55;
-}
-.bldg-1{left:-1%;width:14%;height:68%}
-.bldg-2{left:11%;width:11%;height:50%;filter:brightness(.9)}
-.bldg-3{left:22%;width:16%;height:78%;filter:brightness(.82)}
-.bldg-4{right:12%;width:15%;height:74%;filter:brightness(.88)}
-.bldg-5{right:-1%;width:14%;height:84%}
-.water-tower{
-  position:absolute;right:5%;bottom:84%;width:34px;height:28px;
-  background:linear-gradient(90deg,#1a1f2e,#2d354c);
-  border-radius:3px 3px 0 0;
-  box-shadow:inset 0 3px 0 rgba(255,255,255,.12);
-}
-
-/* Overhead Tokyo utility wires & hanging paper lanterns */
-.wires{
-  left:-4%;right:-4%;top:8vh;height:22vh;pointer-events:none;z-index:3;
-  background:
-    radial-gradient(120% 90% at 30% -10%, transparent 96.5%, #0e0e14cc 97%, transparent 98%),
-    radial-gradient(110% 80% at 72% -5%, transparent 96.5%, #0e0e14aa 97%, transparent 98%),
-    radial-gradient(130% 100% at 50% -25%, transparent 97.5%, #0e0e1488 98%, transparent 98.5%);
-}
-
-/* Wet asphalt ground plane with perspective */
-.sidewalk{
-  left:0;right:0;bottom:0;height:14vh;z-index:5;
-  background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 110px),
-    linear-gradient(180deg, #3c3a42 0%, #24232a 42%, #15141a 100%);
-  border-top:4px solid #595560;
-  box-shadow:inset 0 14px 28px rgba(0,0,0,.6);
-}
-/* Warm cafe reflection on wet pavement */
-.sidewalk::before{
-  content:"";position:absolute;left:28%;width:44%;top:0;height:100%;
-  background:radial-gradient(ellipse at 50% 0%, rgba(255,190,100,.34), rgba(212,255,0,.08) 45%, transparent 78%);
-  filter:blur(6px);pointer-events:none;
-}
-/* Curb shadow line */
-.sidewalk::after{
-  content:"";position:absolute;left:0;right:0;top:24px;height:6px;
-  background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);
-}
-
-/* Hero Title with Streetlight as the "i" in spill */
 .hero-title{
-  top:5vh;left:4vw;z-index:16;color:#f5ede0;
-  text-shadow:0 8px 30px rgba(10,10,18,.55), 0 2px 0 rgba(14,14,20,.65);
+  position:absolute;
+  top:5vh;
+  left:4.5vw;
+  z-index:24;
   font-family:"Instrument Serif",serif;
-  font-size:clamp(4rem,13.5vw,12.5rem);
-  font-weight:400;line-height:.84;
-  letter-spacing:-.02em;
+  font-weight:400;
+  font-size:clamp(4.2rem,13vw,12rem);
+  line-height:.84;
+  letter-spacing:-.025em;
+  color:#f7f0e4;
+  text-shadow:0 12px 34px rgba(0,0,0,.55), 0 2px 0 rgba(10,10,16,.55);
   pointer-events:none;
 }
 .hero-title .line-2{
-  display:flex;align-items:baseline;margin-left:.65em;
-  font-style:italic;color:#ffdca8;
-  text-shadow:0 8px 32px rgba(0,0,0,.65), 0 0 24px rgba(255,190,100,.25);
+  display:flex;
+  align-items:baseline;
+  margin-left:.62em;
+  font-style:italic;
+  color:#ffdfb0;
+  text-shadow:0 10px 36px rgba(0,0,0,.65), 0 0 26px rgba(255,190,107,.28);
 }
-/* Streetlight acting as the dotted "i" in spill. */
-.lamp-i{
-  position:relative;
+
+/* Invisible spacer reserving the exact slot for the "i" stem & lamp dot */
+.i-slot{
   display:inline-block;
-  width:.22em;
-  height:.52em;
-  margin:0 .05em;
-  font-style:normal;
-  vertical-align:baseline;
+  width:.19em;
+  height:.5em;
+  margin:0 .04em;
+  position:relative;
 }
-.lamp-i .pole{
+
+/* The FULL-HEIGHT 3D Tokyo streetlamp rising from the sidewalk up into the "i" */
+.streetlamp-full{
+  position:absolute;
+  left:50%;
+  bottom:-100vh; /* anchored from script precisely to sidewalk & i-slot */
+  transform:translateX(-50%);
+  width:10px;
+  z-index:23;
+  pointer-events:none;
+}
+.lamp-pole{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  top:0;
+  transform:translateX(-50%);
+  width:10px;
+  border-radius:4px;
+  background:linear-gradient(90deg, #0d0e14 0%, #3a3e4d 38%, #52576b 48%, #1d202b 76%, #0b0c11 100%);
+  box-shadow:
+    6px 0 18px rgba(0,0,0,.55),
+    inset 0 0 2px rgba(255,255,255,.16);
+}
+/* Cast-iron decorative base sitting on the sidewalk */
+.lamp-base{
   position:absolute;
   left:50%;
   bottom:-2px;
   transform:translateX(-50%);
-  width:max(7px, .09em);
-  height:1.18em;
-  border-radius:4px;
-  background:linear-gradient(90deg,#121218 0%,#3a3d4a 42%,#16171f 100%);
-  box-shadow:3px 6px 14px rgba(0,0,0,.55);
+  width:28px;
+  height:56px;
+  border-radius:6px 6px 2px 2px;
+  background:linear-gradient(90deg, #0c0d12 0%, #343846 42%, #14161e 100%);
+  box-shadow:0 6px 16px rgba(0,0,0,.7);
 }
-.lamp-i .arm{
+.lamp-base::before{
+  content:"";position:absolute;left:-4px;right:-4px;bottom:0;height:14px;border-radius:3px;
+  background:linear-gradient(90deg, #0a0b10 0%, #2d313d 45%, #11131a 100%);
+}
+/* Curved streetlamp neck & glowing acid-yellow head = dot of the "i" */
+.lamp-head-wrap{
   position:absolute;
   left:50%;
-  top:-.56em;
-  width:.24em;
-  height:.08em;
-  transform:translateX(-15%) rotate(-8deg);
-  border-radius:4px;
-  background:#1f212b;
-  box-shadow:0 2px 4px rgba(0,0,0,.5);
-}
-.lamp-i .bulb{
-  position:absolute;
-  left:50%;
-  top:-.66em;
+  top:-30px;
   transform:translateX(-50%);
-  width:max(22px, .28em);
-  height:max(14px, .16em);
-  border-radius:999px 999px 6px 6px;
-  background:radial-gradient(circle at 50% 60%, #ffffdd 0%, var(--acid) 55%, #9ec400 100%);
-  border:2px solid #14141c;
+  width:46px;
+  height:36px;
+}
+.lamp-cap{
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:38px;
+  height:14px;
+  border-radius:18px 18px 4px 4px;
+  background:linear-gradient(180deg, #4b5063 0%, #191c26 100%);
+  box-shadow:0 2px 6px rgba(0,0,0,.6);
+}
+.lamp-bulb{
+  position:absolute;
+  left:50%;
+  top:10px;
+  transform:translateX(-50%);
+  width:30px;
+  height:16px;
+  border-radius:4px 4px 16px 16px;
+  background:radial-gradient(ellipse at 50% 35%, #fffff0 0%, var(--acid) 52%, #9dc400 100%);
   box-shadow:
-    0 0 18px #d4ff00cc,
+    0 0 18px rgba(212,255,0,.95),
     0 0 46px rgba(212,255,0,.65),
-    0 6px 24px rgba(255,255,190,.55);
+    0 12px 34px rgba(255,250,190,.45);
 }
-.lamp-i .beam{
+.lamp-beam{
   position:absolute;
   left:50%;
-  top:-.52em;
+  top:22px;
   transform:translateX(-50%);
-  width:clamp(140px,18vw,280px);
-  height:66vh;
-  pointer-events:none;
+  width:clamp(210px, 26vw, 380px);
+  height:86vh;
   clip-path:polygon(44% 0, 56% 0, 100% 100%, 0 100%);
-  background:linear-gradient(180deg, rgba(212,255,0,.28) 0%, rgba(255,235,170,.09) 45%, transparent 92%);
-  filter:blur(2px);
+  background:linear-gradient(180deg, rgba(212,255,0,.22) 0%, rgba(255,236,168,.08) 48%, transparent 94%);
+  filter:blur(4px);
+  pointer-events:none;
 }
 
-/* Vertical Neon Sign (Tokyo backstreet vibe) */
-.neon-sign{
-  right:11%;top:16vh;z-index:12;
-  writing-mode:vertical-rl;
-  background:linear-gradient(135deg,#181922,#0d0d13);
-  color:var(--acid);
-  border:2px solid var(--acid);
-  border-radius:6px;
-  padding:.65rem .38rem;
-  font-family:"JetBrains Mono",monospace;
-  font-size:.82rem;font-weight:700;letter-spacing:.22em;
-  box-shadow:
-    6px 0 0 #09090e,
-    0 12px 24px rgba(0,0,0,.65),
-    0 0 16px rgba(212,255,0,.45),
-    inset 0 0 12px rgba(212,255,0,.18);
-  text-shadow:0 0 8px rgba(212,255,0,.85);
-}
-
-/* Street-Fashion Boutique (Left side, 3D storefront) */
+/* =========================================================
+   3D STREET-FASHION BOUTIQUE (LEFT)
+   ========================================================= */
 .boutique{
-  left:3%;bottom:13vh;width:23%;height:36%;z-index:8;
-  background:linear-gradient(180deg,#252734 0%,#15161e 100%);
-  border:3px solid #0e0e14;
+  position:absolute;
+  left:2.5%;
+  bottom:14vh;
+  width:23.5%;
+  height:39%;
+  z-index:8;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.06) 0%, transparent 12%, transparent 88%, rgba(0,0,0,.4) 100%),
+    linear-gradient(180deg, #272a36 0%, #161822 100%);
   border-radius:4px 4px 0 0;
   box-shadow:
-    -12px 0 0 #111218,
-    0 18px 36px rgba(0,0,0,.65),
-    inset 0 6px 0 rgba(255,255,255,.08);
-  padding:14px 12px 12px;
-  display:flex;flex-direction:column;gap:8px;
+    -14px 4px 0 #101118,
+    0 24px 44px rgba(0,0,0,.7),
+    inset 0 2px 0 rgba(255,255,255,.1);
+  padding:16px 14px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.boutique-header{
+  display:flex;justify-content:space-between;align-items:center;
 }
 .boutique-sign{
-  align-self:flex-start;
-  font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.18em;
-  color:var(--paper);background:#0e0e14;border:1px solid #44475a;
-  padding:3px 8px;text-transform:uppercase;
+  font-family:"JetBrains Mono",monospace;
+  font-size:.6rem;letter-spacing:.18em;color:#f4ecdf;
+  background:linear-gradient(180deg,#1a1c24,#0d0e14);
+  border:1px solid rgba(255,255,255,.16);
+  padding:4px 9px;border-radius:2px;
+  box-shadow:0 4px 10px rgba(0,0,0,.45);
 }
-.boutique-win{
-  flex:1;position:relative;overflow:hidden;
-  background:linear-gradient(180deg,#2c2426 0%,#1a161a 100%);
-  border:4px solid #3c3e4d;
-  box-shadow:inset 0 0 32px rgba(0,0,0,.75), inset 0 12px 24px rgba(255,210,160,.16);
-  display:flex;align-items:flex-end;justify-content:space-around;padding:0 10% 8%;
+.boutique-window{
+  flex:1;
+  position:relative;
+  overflow:hidden;
+  border-radius:3px;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 10%, rgba(255,212,162,.28), transparent 72%),
+    linear-gradient(180deg, #241f24 0%, #131116 100%);
+  box-shadow:
+    inset 0 0 34px rgba(0,0,0,.85),
+    0 0 0 3px #363948,
+    0 10px 20px rgba(0,0,0,.55);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-around;
+  padding:0 10% 8%;
 }
-.boutique-win::after{
-  /* diagonal glass reflection */
+.boutique-window::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(125deg,rgba(255,255,255,.12) 0 16%,transparent 16% 32%,rgba(255,255,255,.05) 32% 40%,transparent 40%);
+  background:linear-gradient(122deg, rgba(255,255,255,.14) 0 14%, transparent 14% 28%, rgba(255,255,255,.06) 28% 36%, transparent 36%);
 }
 .rack{
-  width:24%;height:76%;border-top:3px solid #d9d6cf;position:relative;
-  display:flex;gap:3px;justify-content:center;padding-top:6px;
+  width:28%;height:74%;border-top:2px solid #d5d0c7;position:relative;
+  display:flex;gap:4px;justify-content:center;padding-top:6px;
 }
 .garment{
-  width:42%;height:68%;border-radius:3px 3px 6px 6px;
-  box-shadow:inset -3px 0 6px rgba(0,0,0,.35);
+  width:42%;height:70%;border-radius:3px 3px 6px 6px;
+  box-shadow:inset -4px 0 8px rgba(0,0,0,.45), inset 2px 0 4px rgba(255,255,255,.14);
 }
-.g-red{background:linear-gradient(180deg,#e5482f,#9e2c1a)}
-.g-cream{background:linear-gradient(180deg,#f2eadc,#c2b49b)}
-.g-olive{background:linear-gradient(180deg,#6e7a52,#434b31)}
-.g-denim{background:linear-gradient(180deg,#4c6b94,#2c415e)}
+.g-red{background:linear-gradient(180deg,#d9412b,#7d2115)}
+.g-cream{background:linear-gradient(180deg,#f0e6d6,#a89a82)}
+.g-olive{background:linear-gradient(180deg,#6c7850,#394129)}
+.g-denim{background:linear-gradient(180deg,#4c6d96,#243852)}
 
-/* MAIN 3D CAFE BUILDING */
+/* =========================================================
+   3D TOKYO PODCAST CAFE (CENTER-RIGHT)
+   ========================================================= */
 .cafe{
-  left:27%;right:14%;bottom:13vh;height:52%;z-index:10;
+  position:absolute;
+  left:26.5%;
+  right:13.5%;
+  bottom:14vh;
+  height:54%;
+  z-index:10;
   background:
-    linear-gradient(90deg, rgba(255,255,255,.05) 0%, transparent 18%, transparent 86%, rgba(0,0,0,.28) 100%),
-    linear-gradient(180deg, #3c261c 0%, #26160f 55%, #1c100a 100%);
-  border:3px solid #120a06;
+    linear-gradient(90deg, rgba(255,255,255,.06) 0%, transparent 14%, transparent 86%, rgba(0,0,0,.38) 100%),
+    linear-gradient(180deg, #3c251a 0%, #26160f 56%, #1a0f0a 100%);
   border-radius:6px 6px 0 0;
   box-shadow:
-    16px 6px 0 #160c08,          /* 3D right wall extrusion */
-    26px 24px 42px rgba(0,0,0,.7),
-    inset 0 2px 0 rgba(255,220,180,.15);
+    18px 8px 0 #140b07, /* 3D right wall extrusion */
+    30px 28px 54px rgba(0,0,0,.78),
+    inset 0 2px 0 rgba(255,220,180,.14);
 }
 
-/* Second-floor cozy studio/podcast room hint */
-.upper-win{
-  position:absolute;left:8%;right:8%;top:-17%;height:17%;
-  background:linear-gradient(180deg,#301e16,#22140e);
-  border:3px solid #120a06;border-bottom:0;
-  box-shadow:14px 4px 0 #140b07, inset 0 2px 0 rgba(255,255,255,.08);
+/* Second-floor podcast studio */
+.cafe-2f{
+  position:absolute;
+  left:0;right:0;top:-19%;height:19%;
+  background:linear-gradient(180deg,#2c1b13 0%,#1f120c 100%);
+  border-radius:5px 5px 0 0;
+  box-shadow:
+    18px 6px 0 #120905,
+    inset 0 2px 0 rgba(255,255,255,.09);
   display:flex;align-items:center;justify-content:space-between;padding:0 8%;
 }
-.upper-pane{
-  width:24%;height:68%;border-radius:3px;
-  background:linear-gradient(180deg,#f5be6b,#b87230);
-  border:3px solid #120a06;
-  box-shadow:inset 0 0 14px rgba(33,18,12,.5), 0 0 16px rgba(255,190,100,.25);
+.studio-pane{
+  width:24%;height:66%;border-radius:3px;
+  background:
+    radial-gradient(ellipse at 50% 30%, #ffe6ad 0%, #e09c46 58%, #8f531d 100%);
+  box-shadow:
+    inset 0 0 18px rgba(33,18,12,.55),
+    0 0 0 3px #120905,
+    0 0 22px rgba(255,190,100,.24);
 }
 .on-air{
-  font-family:"JetBrains Mono",monospace;font-size:.62rem;font-weight:700;
-  color:#fff;background:#d92f2f;border:2px solid #120a06;
-  padding:2px 8px;border-radius:4px;letter-spacing:.12em;
-  box-shadow:0 0 14px rgba(229,72,47,.85);
-  animation:pulseOnAir 2.2s ease-in-out infinite;
+  font-family:"JetBrains Mono",monospace;
+  font-size:.64rem;font-weight:700;letter-spacing:.14em;
+  color:#fff;
+  background:linear-gradient(180deg,#f04632,#b52518);
+  padding:4px 10px;border-radius:4px;
+  box-shadow:
+    0 0 18px rgba(229,72,47,.85),
+    0 4px 10px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.35);
+  animation:pulseAir 2.2s ease-in-out infinite;
 }
-@keyframes pulseOnAir{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes pulseAir{0%,100%{opacity:1}50%{opacity:.6}}
 
-/* Dimensional angled striped awning */
+/* Sloped 3D striped awning with depth shadow */
 .awning{
-  left:-3.5%;right:-3.5%;top:2%;height:19%;z-index:4;
-  transform:perspective(500px) rotateX(20deg);
+  position:absolute;
+  left:-3%;right:-3%;top:2%;height:19%;z-index:5;
+  transform:perspective(560px) rotateX(22deg);
   transform-origin:top center;
   background:
-    linear-gradient(180deg, rgba(0,0,0,.18) 0%, transparent 45%, rgba(0,0,0,.35) 100%),
-    repeating-linear-gradient(90deg, var(--red) 0 4.5vw, #f2eadc 4.5vw 9vw);
-  border:3px solid #160c08;
+    linear-gradient(180deg, rgba(0,0,0,.22) 0%, transparent 45%, rgba(0,0,0,.38) 100%),
+    repeating-linear-gradient(90deg, var(--red) 0 4.4vw, #efe5d5 4.4vw 8.8vw);
   border-radius:4px 4px 18px 18px;
   box-shadow:
-    0 18px 26px rgba(0,0,0,.55),
-    inset 0 -6px 0 rgba(0,0,0,.22);
+    0 20px 30px rgba(0,0,0,.62),
+    inset 0 -8px 12px rgba(0,0,0,.28);
 }
 
-/* Warm illuminated cafe window with wood mullions & interior depth */
-.pane{
-  left:6%;top:27%;width:48%;bottom:15%;z-index:2;
+/* Warm illuminated cafe window */
+.cafe-window{
+  position:absolute;
+  left:6%;top:27%;width:50%;bottom:13%;z-index:2;
+  border-radius:4px;overflow:hidden;
   background:
-    radial-gradient(circle at 35% 28%, rgba(255,244,210,.95) 0%, rgba(247,197,107,.88) 42%, rgba(168,94,38,.9) 100%);
-  border:8px solid #8a5e3c;
-  border-radius:4px;
-  overflow:hidden;
+    radial-gradient(ellipse 75% 65% at 40% 30%, #fff2c9 0%, #f5be66 42%, #b06224 85%, #693612 100%);
   box-shadow:
-    inset 0 0 36px rgba(33,18,12,.58),
-    0 10px 24px rgba(0,0,0,.45),
-    0 0 36px rgba(247,197,107,.24);
+    0 0 0 7px #7a4e30,
+    0 0 0 9px #180d07,
+    inset 0 0 42px rgba(28,14,8,.55),
+    0 14px 32px rgba(0,0,0,.55),
+    0 0 48px rgba(247,197,107,.28);
 }
-/* Window mullions */
-.pane::before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+.cafe-window::before{
+  /* mullions */
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
   background:
-    linear-gradient(to right, transparent 48%, #5e3b22 48% 52%, transparent 52%),
-    linear-gradient(to bottom, transparent 58%, #5e3b22 58% 62%, transparent 62%);
+    linear-gradient(to right, transparent 48.5%, #52321c 48.5% 51.5%, transparent 51.5%),
+    linear-gradient(to bottom, transparent 59%, #52321c 59% 62%, transparent 62%);
 }
-/* Glass glare */
-.pane::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
-  background:linear-gradient(120deg, rgba(255,255,255,.26) 0 14%, transparent 14% 28%, rgba(255,255,255,.1) 28% 36%, transparent 36%);
+.cafe-window::after{
+  /* glass reflection */
+  content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:linear-gradient(120deg, rgba(255,255,255,.26) 0 13%, transparent 13% 26%, rgba(255,255,255,.09) 26% 34%, transparent 34%);
 }
-/* Cozy interior pendant lights + silhouette inside window */
 .pendant{
-  position:absolute;top:0;width:2px;height:28%;background:#21120c;z-index:2;
+  position:absolute;top:0;width:2px;height:28%;background:#1f120b;z-index:3;
 }
 .pendant::after{
   content:"";position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
-  width:22px;height:12px;border-radius:12px 12px 2px 2px;
-  background:#21120c;box-shadow:0 8px 20px rgba(255,240,180,.95);
+  width:24px;height:13px;border-radius:14px 14px 3px 3px;
+  background:linear-gradient(180deg,#301e14,#120a06);
+  box-shadow:0 8px 24px rgba(255,244,190,.95);
 }
-.window-bar{
-  position:absolute;left:0;right:0;bottom:0;height:22%;background:#3d2215;
-  border-top:3px solid #21120c;z-index:2;
-  display:flex;align-items:flex-end;justify-content:space-around;padding:0 12% 4px;
+.bar-counter{
+  position:absolute;left:0;right:0;bottom:0;height:22%;z-index:3;
+  background:linear-gradient(180deg,#4f2d1b 0%,#2b170e 100%);
+  box-shadow:inset 0 2px 0 rgba(255,210,160,.22);
+  display:flex;align-items:flex-end;justify-content:space-around;padding:0 14% 6px;
 }
-.mini-cup{
-  width:18px;height:20px;background:#f2eadc;border:2px solid #21120c;
-  border-radius:2px 2px 5px 5px;
+.counter-cup{
+  width:18px;height:21px;border-radius:2px 2px 5px 5px;
+  background:linear-gradient(90deg,#d8cec0,#fffaf0 45%,#c2b5a2);
+  box-shadow:2px 4px 8px rgba(0,0,0,.45);
 }
 .steam{
-  position:absolute;bottom:20%;width:22px;height:76px;border-radius:50%;
-  background:rgba(255,255,255,.45);filter:blur(8px);animation:rise 4s ease-in-out infinite;z-index:1;
+  position:absolute;bottom:20%;width:24px;height:80px;border-radius:50%;
+  background:rgba(255,255,255,.4);filter:blur(9px);
+  animation:rise 4s ease-in-out infinite;z-index:2;
 }
 @keyframes rise{0%{transform:translateY(0) scaleX(1);opacity:0}50%{opacity:.65}100%{transform:translateY(-130px) scaleX(1.7);opacity:0}}
 
 /* Recessed 3D Wooden Door */
-.door{
-  left:60%;width:22%;top:25%;bottom:0;z-index:2;
-  background:radial-gradient(circle at 50% 45%, #ffe6a8 0%, #f0b14d 65%, #9e5d1e 100%);
+.cafe-door{
+  position:absolute;
+  left:62%;width:22%;top:25%;bottom:0;z-index:2;
+  background:radial-gradient(circle at 50% 42%, #ffebc2 0%, #f0b14d 62%, #8e4e18 100%);
+  box-shadow:inset 0 0 28px rgba(0,0,0,.6), 0 0 0 4px #140b06;
   perspective:800px;
-  border:5px solid #160c08;border-bottom:0;
-  box-shadow:inset 0 0 24px rgba(0,0,0,.55);
 }
-.door span{
+.cafe-door span{
   position:absolute;inset:0;
   background:
-    linear-gradient(90deg, rgba(255,255,255,.08), transparent 20%, rgba(0,0,0,.22)),
-    linear-gradient(180deg,#6e3b22,#472413);
-  border:7px solid #8a5e3c;
-  transform-origin:left center;transition:transform .5s cubic-bezier(.22,1.2,.36,1);
-  display:grid;place-content:center;color:var(--acid);
-  box-shadow:inset 0 0 12px rgba(0,0,0,.4);
+    linear-gradient(90deg, rgba(255,255,255,.08), transparent 20%, rgba(0,0,0,.28)),
+    linear-gradient(180deg,#6c3a21 0%,#3f2011 100%);
+  border:7px solid #8a5c3a;
+  transform-origin:left center;
+  transition:transform .5s cubic-bezier(.22,1.2,.36,1);
+  display:grid;place-content:center;
+  font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;color:var(--acid);
+  box-shadow:inset 0 0 14px rgba(0,0,0,.45);
 }
-.door span::after{
-  content:"";position:absolute;right:8px;top:54%;width:9px;height:9px;border-radius:50%;
-  background:linear-gradient(135deg,#ffe29a,#b88330);border:1px solid #160c08;
+.cafe-door span::after{
+  content:"";position:absolute;right:8px;top:54%;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff0b8, #b07a24);
+  box-shadow:0 2px 4px rgba(0,0,0,.55);
 }
-.door:hover span,.door:focus-visible span{transform:rotateY(-70deg)}
+.cafe-door:hover span{transform:rotateY(-66deg)}
 
-/* Outdoor Wooden A-Frame Chalkboard */
+/* Vertical Neon Sign (right side) */
+.neon-sign{
+  position:absolute;
+  right:9.5%;top:16vh;z-index:12;
+  writing-mode:vertical-rl;
+  background:linear-gradient(135deg,#181a24,#0b0c12);
+  color:var(--acid);
+  border:2px solid var(--acid);
+  border-radius:6px;
+  padding:.7rem .4rem;
+  font-family:"JetBrains Mono",monospace;
+  font-size:.82rem;font-weight:700;letter-spacing:.22em;
+  box-shadow:
+    8px 0 0 #07080c,
+    0 16px 30px rgba(0,0,0,.7),
+    0 0 18px rgba(212,255,0,.48),
+    inset 0 0 14px rgba(212,255,0,.18);
+  text-shadow:0 0 8px rgba(212,255,0,.85);
+}
+
+/* Outdoor props grounded with contact shadows */
+.planter{
+  position:absolute;left:24.8%;bottom:13vh;width:44px;height:40px;z-index:13;
+  background:linear-gradient(90deg,#6e4026,#a86c48 45%,#4d2b18);
+  border-radius:3px 3px 9px 9px;
+  box-shadow:0 10px 18px rgba(0,0,0,.7), inset 0 2px 0 rgba(255,220,180,.2);
+}
+.planter::before{
+  content:"";position:absolute;left:50%;bottom:32px;transform:translateX(-50%);
+  width:48px;height:40px;border-radius:58% 42% 52% 48%;
+  background:radial-gradient(circle at 35% 30%, #729e5e, #25401e);
+  box-shadow:-14px 6px 0 -6px #3c6330, 14px 8px 0 -8px #1f3619;
+}
+
 .a-frame{
-  right:14%;bottom:11.5vh;width:62px;height:78px;z-index:13;
-  background:linear-gradient(180deg,#2a2b30,#1b1c20);
+  position:absolute;right:12.5%;bottom:12.5vh;width:64px;height:82px;z-index:13;
+  background:linear-gradient(180deg,#2d2e35,#17181d);
   border:4px solid #7d5233;border-radius:4px;
   transform:skewX(-6deg) rotate(2deg);
-  box-shadow:8px 8px 18px rgba(0,0,0,.55);
+  box-shadow:10px 12px 22px rgba(0,0,0,.7);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:#f2eadc;font:600 12px/1.05 Caveat,cursive;text-align:center;padding:4px;
+  color:#f4ecdf;font:600 12px/1.05 Caveat,cursive;text-align:center;padding:4px;
 }
 .a-frame b{color:var(--acid);font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.08em;margin-bottom:3px}
 
-/* Potted Monstera / Cafe Planter */
-.planter{
-  left:25.5%;bottom:12vh;width:44px;height:40px;z-index:13;
-  background:linear-gradient(90deg,#7a4a2e,#a86c48 45%,#5e3721);
-  border:2px solid #160c08;border-radius:3px 3px 8px 8px;
-  box-shadow:4px 8px 14px rgba(0,0,0,.55);
+/* Wet Tokyo Asphalt Sidewalk */
+.sidewalk{
+  position:absolute;left:0;right:0;bottom:0;height:14vh;z-index:6;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 120px),
+    linear-gradient(180deg, #3b3942 0%, #201f26 42%, #111016 100%);
+  border-top:3px solid #595562;
+  box-shadow:inset 0 16px 32px rgba(0,0,0,.65);
 }
-.planter::before{
-  content:"";position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
-  width:46px;height:38px;border-radius:60% 40% 50% 50%;
-  background:radial-gradient(circle at 35% 30%, #689457, #2e4d26);
-  box-shadow:-14px 6px 0 -6px #3f6934, 14px 8px 0 -8px #26401f;
-}
-
-/* Tokyo Cafe Stool outside */
-.stool{
-  left:50%;bottom:12vh;width:32px;height:34px;z-index:12;
-  border-left:4px solid #1a1a22;border-right:4px solid #1a1a22;
-}
-.stool::before{
-  content:"";position:absolute;left:-6px;right:-6px;top:0;height:8px;
-  background:linear-gradient(90deg,#9b6840,#c89b6d,#6e4628);
-  border:2px solid #14141c;border-radius:4px;
+/* Warm cafe + neon light reflection pools on wet pavement */
+.sidewalk::before{
+  content:"";position:absolute;left:26%;width:48%;top:0;height:100%;
+  background:
+    radial-gradient(ellipse 60% 80% at 45% 0%, rgba(255,190,100,.38), transparent 72%),
+    radial-gradient(ellipse 40% 70% at 88% 0%, rgba(212,255,0,.16), transparent 70%);
+  filter:blur(8px);pointer-events:none;
 }
 
-/* SCENE 2: JOURNAL + PODCAST TABLE + SPILLABLE CUP */
-#journal{background:var(--paper)}
-#journal h2{left:2vw;top:2vh;color:#21120c18;pointer-events:none}
-#spillCanvas{inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.desk{
-  left:4vw;right:4vw;bottom:11vh;height:28vh;background:var(--latte);border-top:4px solid var(--ink);
-  box-shadow:inset 0 12px 0 #00000018;z-index:1;
-}
-.mic{
-  left:12%;bottom:24vh;width:150px;height:170px;z-index:4;pointer-events:none;
-}
-.mic .arm{position:absolute;left:24px;bottom:0;width:8px;height:135px;background:var(--ink);transform:rotate(24deg);transform-origin:bottom}
-.mic .head{position:absolute;right:12px;top:18px;width:44px;height:62px;border-radius:22px;background:var(--espresso);border:3px solid var(--ink);box-shadow:inset 0 0 0 4px #ffffff24}
-.drag{
-  cursor:grab;touch-action:none;user-select:none;padding:1.25rem;z-index:5;
-  border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);min-height:150px;
-}
-.drag:active{cursor:grabbing;box-shadow:10px 10px 0 var(--red)}
-.ring{width:38vmin;height:38vmin;border-radius:50%;border:1.4vmin solid #6e3d1e44;border-left-color:#6e3d1e18;pointer-events:none}
-
-.cup{
-  right:14%;bottom:24vh;width:86px;height:112px;z-index:8;
-  transform-origin:bottom right;transition:transform .55s cubic-bezier(.22,1.25,.36,1);
-}
-.cup.spilled{transform:rotate(-88deg) translate(10px,6px)}
-.cup-body{
-  position:absolute;inset:14px 4px 0;background:#fffdf7;border:3px solid var(--ink);
-  border-radius:4px 4px 16px 16px;overflow:hidden;
-}
-.cup-coffee{position:absolute;left:0;right:0;bottom:0;height:62%;background:var(--espresso);transition:height .4s}
-.cup.spilled .cup-coffee{height:0}
-.cup-lid{position:absolute;left:0;right:0;top:4px;height:18px;background:var(--ink);border-radius:6px}
-.cup-sleeve{position:absolute;left:4px;right:4px;bottom:22px;height:34px;background:var(--red);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-
-/* SCENE 3: LOOKBOOK (BLANK) */
-#look{background:var(--ink);color:var(--paper)}
-#look h2{right:3vw;top:2vh;font-style:italic;color:var(--acid)}
-.lab-wrap{
-  left:4vw;right:4vw;top:22vh;bottom:14vh;display:grid;
-  grid-template-columns:1fr 1.2fr;gap:2rem;align-items:center;
-}
-.lab-controls{display:flex;flex-direction:column;gap:.8rem}
-.lab-btn{
-  border:2px solid var(--paper);padding:.8rem 1rem;text-align:left;min-height:48px;
-  font-family:"JetBrains Mono",monospace;font-size:.85rem;transition:.2s;
-}
-.lab-btn:hover,.lab-btn.active{background:var(--acid);color:var(--ink);border-color:var(--acid)}
-.lab-out{
-  background:var(--paper);color:var(--ink);border:3px solid var(--acid);
-  padding:1.5rem;box-shadow:10px 10px 0 var(--red);min-height:240px;
-}
-
-/* SCENE 4: ABOUT / RECEIPT (BLANK) */
-#about{background:var(--red)}
-#about h2{left:3vw;top:4vh;color:var(--paper)}
-.receipt{
-  right:6vw;top:10vh;width:min(380px,88vw);min-height:320px;background:#fffdf7;color:var(--ink);
-  padding:1.6rem 1.4rem;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);
-  font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.6;transform:rotate(-2deg);
-}
-.receipt hr{border:0;border-top:2px dashed var(--ink);margin:.7rem 0}
-.row{display:flex;justify-content:space-between;min-height:1.4em}
-
-/* ANIMATED CATS (UNCHANGED) */
+/* =========================================================
+   3D-SHADED, ORGANIC ANIMATED CATS
+   ========================================================= */
 .cat-actor{
-  position:fixed;bottom:42px;left:0;z-index:35;width:116px;height:84px;
-  cursor:pointer;pointer-events:auto;user-select:none;will-change:transform;
+  position:fixed;
+  bottom:2.8vh;
+  left:0;
+  z-index:35;
+  width:136px;
+  height:96px;
+  cursor:pointer;
+  pointer-events:auto;
+  user-select:none;
+  will-change:transform;
 }
-.cat-actor:focus-visible{outline:3px solid var(--acid);border-radius:12px}
+.cat-shadow{
+  position:absolute;
+  left:18%;right:14%;bottom:6px;height:12px;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,.62) 0%, transparent 74%);
+  pointer-events:none;
+}
 .cat-flip{width:100%;height:100%;transition:transform .25s ease}
 .cat-actor.face-left .cat-flip{transform:scaleX(-1)}
-.cat-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 0 rgba(14,14,20,.25))}
+.cat-svg{width:100%;height:100%;overflow:visible}
+
 .cat-walk-group,.cat-sleep-group{transition:opacity .35s ease}
 .cat-sleep-group{opacity:0;pointer-events:none}
 .cat-actor.sleeping .cat-walk-group{opacity:0}
 .cat-actor.sleeping .cat-sleep-group{opacity:1}
-.cat-actor:not(.sleeping) .cat-body-bob{animation:catBob .46s ease-in-out infinite}
-.cat-actor:not(.sleeping) .leg-a{transform-box:fill-box;transform-origin:50% 10%;animation:legSwingA .46s ease-in-out infinite}
-.cat-actor:not(.sleeping) .leg-b{transform-box:fill-box;transform-origin:50% 10%;animation:legSwingB .46s ease-in-out infinite}
-.cat-actor:not(.sleeping) .cat-tail{transform-box:fill-box;transform-origin:85% 90%;animation:tailWag 1.8s ease-in-out infinite}
+
+/* Walking animations */
+.cat-actor:not(.sleeping) .cat-body-bob{animation:catBob .48s ease-in-out infinite}
+.cat-actor:not(.sleeping) .leg-a{transform-box:fill-box;transform-origin:50% 10%;animation:legSwingA .48s ease-in-out infinite}
+.cat-actor:not(.sleeping) .leg-b{transform-box:fill-box;transform-origin:50% 10%;animation:legSwingB .48s ease-in-out infinite}
+.cat-actor:not(.sleeping) .cat-tail{transform-box:fill-box;transform-origin:90% 85%;animation:tailWag 1.9s ease-in-out infinite}
 .cat-actor:not(.sleeping) .cat-ear-l{transform-box:fill-box;transform-origin:50% 90%;animation:earTwitch 4.5s ease-in-out infinite}
+
+/* Sleeping animations */
 .cat-actor.sleeping .sleep-breathe{transform-box:fill-box;transform-origin:50% 95%;animation:breathe 2.6s ease-in-out infinite}
 .cat-actor.sleeping .sleep-tail{transform-box:fill-box;transform-origin:20% 50%;animation:sleepTail 3.6s ease-in-out infinite}
+
+/* Speech & Zzz */
 .cat-bubble{
   position:absolute;top:-22px;left:50%;transform:translateX(-50%) scale(.85);
-  background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
-  padding:1px 8px;border-radius:999px;font:600 18px/1.1 Caveat,cursive;white-space:nowrap;
+  background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);box-shadow:0 6px 14px rgba(0,0,0,.45);
+  padding:2px 10px;border-radius:999px;
+  font:600 18px/1.1 Caveat,cursive;white-space:nowrap;
   opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
 }
 .cat-actor.say .cat-bubble{opacity:1;transform:translateX(-50%) scale(1)}
-.zzz-wrap{position:absolute;top:-8px;right:14px;pointer-events:none;opacity:0;transition:opacity .35s}
+
+.zzz-wrap{position:absolute;top:-8px;right:18px;pointer-events:none;opacity:0;transition:opacity .35s}
 .cat-actor.sleeping .zzz-wrap{opacity:1}
 .zzz{
   position:absolute;font:700 16px/1 Caveat,cursive;color:var(--acid);
-  text-shadow:1px 1px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);opacity:0;
+  text-shadow:0 2px 6px rgba(0,0,0,.85);opacity:0;
 }
 .cat-actor.sleeping .zzz-1{animation:floatZ 2.6s ease-in-out infinite}
-.cat-actor.sleeping .zzz-2{animation:floatZ 2.6s ease-in-out .85s infinite;left:8px;font-size:20px}
-.cat-actor.sleeping .zzz-3{animation:floatZ 2.6s ease-in-out 1.7s infinite;left:18px;font-size:24px}
+.cat-actor.sleeping .zzz-2{animation:floatZ 2.6s ease-in-out .85s infinite;left:9px;font-size:20px}
+.cat-actor.sleeping .zzz-3{animation:floatZ 2.6s ease-in-out 1.7s infinite;left:19px;font-size:24px}
+
 @keyframes catBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-@keyframes legSwingA{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
-@keyframes legSwingB{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes legSwingA{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}
+@keyframes legSwingB{0%,100%{transform:rotate(20deg)}50%{transform:rotate(-20deg)}}
 @keyframes tailWag{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
-@keyframes earTwitch{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(-14deg)}97%{transform:rotate(6deg)}}
-@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.95)}}
+@keyframes earTwitch{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(-12deg)}97%{transform:rotate(6deg)}}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.95)}}
 @keyframes sleepTail{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
 @keyframes floatZ{0%{transform:translate(0,6px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translate(10px,-34px) scale(1.15);opacity:0}}
 
-#stain{position:fixed;z-index:25;left:50%;top:50%;margin:-19vmin;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
-#stain.on{opacity:1;transform:scale(1.6)}
-
 @media(max-width:768px){
-  .lab-wrap{grid-template-columns:1fr;top:18vh;overflow-y:auto}
   .cafe{left:5%;right:5%}
-  .boutique,.planter,.stool{display:none}
-  .neon-sign{right:3%;top:20vh}
+  .boutique,.planter{display:none}
+  .neon-sign{right:3%;top:22vh}
   .a-frame{right:6%;width:52px;height:68px}
-  .receipt{left:6vw;right:auto;top:24vh}
-  .cup{right:6%;width:72px;height:96px}
-  .cat-actor{width:92px;height:66px;bottom:44px}
+  .cat-actor{width:104px;height:74px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<main>
-<!-- 1. THE STREET -->
-<section class="scene" id="street">
+<main class="scene" id="street">
+  <!-- Distant skyline & haze -->
+  <div class="skyline">
+    <div class="sky-bldg sb-1"></div>
+    <div class="sky-bldg sb-2"></div>
+    <div class="sky-bldg sb-3"></div>
+    <div class="sky-bldg sb-4"></div>
+    <div class="sky-bldg sb-5"></div>
+  </div>
+  <div class="wires"></div>
+  <div class="haze"></div>
+
+  <!-- Hero Title -->
   <h1 class="hero-title">
     <span>the daily</span>
-    <span class="line-2">sp<span class="lamp-i" aria-hidden="true"><span class="beam"></span><span class="pole"></span><span class="arm"></span><span class="bulb"></span></span>ll.</span>
+    <span class="line-2">sp<span class="i-slot" id="iSlot" aria-hidden="true"></span>ll.</span>
   </h1>
 
-  <!-- Layered distant skyline -->
-  <div class="skyline abs">
-    <div class="bldg bldg-1"></div>
-    <div class="bldg bldg-2"></div>
-    <div class="bldg bldg-3"></div>
-    <div class="bldg bldg-4"></div>
-    <div class="bldg bldg-5"></div>
-    <div class="water-tower"></div>
+  <!-- Full-height 3D Streetlamp (positioned dynamically from sidewalk up into the "i" slot) -->
+  <div class="streetlamp-full" id="streetLamp" aria-hidden="true">
+    <div class="lamp-pole"></div>
+    <div class="lamp-base"></div>
+    <div class="lamp-head-wrap">
+      <div class="lamp-beam"></div>
+      <div class="lamp-cap"></div>
+      <div class="lamp-bulb"></div>
+    </div>
   </div>
 
-  <div class="wires abs"></div>
-  <div class="neon-sign abs">珈琲・街</div>
-
-  <!-- Street-fashion boutique -->
-  <div class="boutique abs">
-    <div class="boutique-sign">VINTAGE · 2F</div>
-    <div class="boutique-win">
+  <!-- Tokyo Vintage / Street Fashion Boutique -->
+  <div class="boutique">
+    <div class="boutique-header">
+      <div class="boutique-sign">VINTAGE · 2F</div>
+    </div>
+    <div class="boutique-window">
       <div class="rack"><div class="garment g-red"></div><div class="garment g-cream"></div></div>
       <div class="rack"><div class="garment g-olive"></div><div class="garment g-denim"></div></div>
     </div>
   </div>
 
   <!-- Main 3D Podcast Cafe -->
-  <div class="cafe abs">
-    <div class="upper-win">
-      <div class="upper-pane"></div>
+  <div class="cafe">
+    <div class="cafe-2f">
+      <div class="studio-pane"></div>
       <div class="on-air">● ON AIR</div>
-      <div class="upper-pane"></div>
+      <div class="studio-pane"></div>
     </div>
-    <div class="awning abs"></div>
-    <div class="pane abs">
+    <div class="awning"></div>
+    <div class="cafe-window">
       <div class="pendant" style="left:26%"></div>
       <div class="pendant" style="left:72%"></div>
-      <div class="steam" style="left:24%"></div>
+      <div class="steam" style="left:25%"></div>
       <div class="steam" style="left:60%;animation-delay:1.5s"></div>
-      <div class="window-bar">
-        <div class="mini-cup"></div>
-        <div class="mini-cup"></div>
+      <div class="bar-counter">
+        <div class="counter-cup"></div>
+        <div class="counter-cup"></div>
       </div>
     </div>
-    <button class="door abs" data-go="1" aria-label="Enter cafe"><span class="mono">PUSH<br>↗</span></button>
+    <button class="cafe-door" type="button" aria-label="Cafe door"><span>PUSH<br>↗</span></button>
   </div>
 
-  <!-- Street props -->
-  <div class="planter abs"></div>
-  <div class="stool abs"></div>
-  <div class="a-frame abs"><b>TODAY</b>iced<br>latte &<br>pod</div>
-  <div class="sidewalk abs"></div>
-</section>
-
-<!-- 2. JOURNAL / PODCAST TABLE (CUP APPEARS HERE) -->
-<section class="scene grid-bg" id="journal">
-  <h2>journal</h2>
-  <canvas id="spillCanvas" class="abs"></canvas>
-  <div class="desk abs"></div>
-  <div class="mic abs"><div class="arm"></div><div class="head"></div></div>
-  <div class="ring abs" style="right:8%;top:6%"></div>
-  <article class="drag" style="left:8%;top:24%;width:min(360px,72%);background:#fff;rotate:-2.5deg"></article>
-  <article class="drag" style="left:44%;top:36%;width:min(330px,68%);background:var(--espresso);color:var(--paper);rotate:3deg"></article>
-  <button class="cup abs" id="cup" type="button" aria-label="Tip coffee cup to spill">
-    <div class="cup-lid"></div>
-    <div class="cup-body"><div class="cup-coffee"></div><div class="cup-sleeve"></div></div>
-  </button>
-</section>
-
-<!-- 3. LOOKBOOK (BLANK) -->
-<section class="scene" id="look">
-  <h2>lookbook</h2>
-  <div class="lab-wrap abs">
-    <div class="lab-controls">
-      <button class="lab-btn active" data-vibe="0">01</button>
-      <button class="lab-btn" data-vibe="1">02</button>
-      <button class="lab-btn" data-vibe="2">03</button>
-    </div>
-    <div class="lab-out" id="labOut"></div>
-  </div>
-</section>
-
-<!-- 4. ABOUT / RECEIPT (BLANK) -->
-<section class="scene" id="about">
-  <h2>hello.</h2>
-  <aside class="receipt abs">
-    <div style="text-align:center;font-weight:700;font-size:1rem">THE DAILY SPILL</div>
-    <hr>
-    <div class="row"><span></span><span></span></div>
-    <div class="row"><span></span><span></span></div>
-    <hr>
-    <div class="row"><span>01.</span><span></span></div>
-    <div class="row"><span>02.</span><span></span></div>
-    <div class="row"><span>03.</span><span></span></div>
-    <hr>
-  </aside>
-</section>
+  <div class="neon-sign">珈琲・街</div>
+  <div class="planter"></div>
+  <div class="a-frame"><b>TODAY</b>iced<br>latte &amp;<br>pod</div>
+  <div class="sidewalk" id="sidewalk"></div>
 </main>
 
-<!-- 1. BLACK CAT (UNCHANGED) -->
+<!-- 1. 3D-SHADED BLACK CAT -->
 <div class="cat-actor" id="catBlack" role="button" tabindex="0" aria-label="Black cat">
+  <div class="cat-shadow"></div>
   <div class="cat-bubble">meow!</div>
   <div class="zzz-wrap"><span class="zzz zzz-1">z</span><span class="zzz zzz-2">z</span><span class="zzz zzz-3">Z</span></div>
   <div class="cat-flip">
-    <svg class="cat-svg" viewBox="0 0 120 84">
+    <svg class="cat-svg" viewBox="0 0 140 96">
+      <defs>
+        <radialGradient id="blkBody" cx="40%" cy="30%" r="72%">
+          <stop offset="0%" stop-color="#3a3d4d"/>
+          <stop offset="48%" stop-color="#191b24"/>
+          <stop offset="100%" stop-color="#0b0c10"/>
+        </radialGradient>
+        <radialGradient id="blkHead" cx="38%" cy="28%" r="75%">
+          <stop offset="0%" stop-color="#444859"/>
+          <stop offset="55%" stop-color="#181a22"/>
+          <stop offset="100%" stop-color="#0a0b0f"/>
+        </radialGradient>
+        <linearGradient id="blkLeg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2c2f3b"/>
+          <stop offset="100%" stop-color="#0e0f14"/>
+        </linearGradient>
+      </defs>
+      <!-- WALKING -->
       <g class="cat-walk-group">
-        <rect class="leg-b" x="34" y="54" width="9" height="22" rx="4.5" fill="#0d0d13"/>
-        <rect class="leg-a" x="72" y="54" width="9" height="22" rx="4.5" fill="#0d0d13"/>
-        <path class="cat-tail" d="M29 44 Q12 36 15 16 Q16 11 21 13 Q24 15 22 20 Q20 32 34 39 Z" fill="#181820"/>
+        <!-- Back legs (far) -->
+        <path class="leg-b" d="M40 58 C38 66,37 74,38 80 C38 84,45 84,46 80 C47 73,47 65,48 58 Z" fill="#0f1016"/>
+        <path class="leg-a" d="M84 58 C84 66,85 74,84 80 C84 84,91 84,92 80 C93 73,93 65,92 58 Z" fill="#0f1016"/>
+        <!-- Organic curving tail -->
+        <path class="cat-tail" d="M35 50 C16 46,12 28,17 16 C19 11,25 13,24 19 C21 29,24 39,40 44 Z" fill="url(#blkBody)"/>
         <g class="cat-body-bob">
-          <ellipse cx="58" cy="48" rx="28" ry="15" fill="#181820"/>
-          <rect class="leg-a" x="42" y="56" width="9" height="22" rx="4.5" fill="#1f1f2a"/>
-          <rect class="leg-b" x="66" y="56" width="9" height="22" rx="4.5" fill="#1f1f2a"/>
-          <circle cx="86" cy="36" r="15" fill="#181820"/>
-          <path class="cat-ear-l" d="M74 26 L75 11 L85 22 Z" fill="#181820"/>
-          <path d="M87 22 L95 10 L98 25 Z" fill="#181820"/>
-          <path d="M76 24 L77 15 L83 22 Z" fill="#3a2f35"/>
-          <path d="M89 22 L94 14 L96 23 Z" fill="#3a2f35"/>
-          <circle cx="91" cy="34" r="3" fill="#d4ff00"/>
-          <circle cx="92" cy="34" r="1.4" fill="#0e0e14"/>
-          <circle cx="91.2" cy="32.8" r=".7" fill="#fff"/>
-          <path d="M98 37 L101 38.5 L98 40 Z" fill="#e58c8a"/>
+          <!-- Sculpted torso -->
+          <path d="M31 53 C31 38,48 34,68 36 C82 37,96 42,97 53 C98 63,84 66,64 66 C44 66,31 63,31 53 Z" fill="url(#blkBody)"/>
+          <!-- Soft rim highlight along back -->
+          <path d="M38 42 C50 37,68 37,86 42" fill="none" stroke="rgba(212,255,0,.22)" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Front legs (near) -->
+          <path class="leg-a" d="M48 60 C46 68,45 76,46 82 C46 86,54 86,55 82 C56 75,56 67,56 60 Z" fill="url(#blkLeg)"/>
+          <path class="leg-b" d="M77 60 C77 68,78 76,77 82 C77 86,85 86,86 82 C87 75,87 67,86 60 Z" fill="url(#blkLeg)"/>
+          <!-- Head -->
+          <path d="M84 40 C83 28,92 22,102 22 C112 22,118 30,117 39 C116 48,108 52,98 52 C89 52,85 48,84 40 Z" fill="url(#blkHead)"/>
+          <!-- Ears -->
+          <path class="cat-ear-l" d="M88 26 L90 10 L99 22 Z" fill="url(#blkHead)"/>
+          <path d="M101 22 L111 9 L114 27 Z" fill="url(#blkHead)"/>
+          <path d="M90 24 L91.5 14 L97 22 Z" fill="#3a2f36"/>
+          <path d="M104 22 L109.5 14 L112 25 Z" fill="#3a2f36"/>
+          <!-- Eye + glint -->
+          <ellipse cx="107" cy="36" rx="3.4" ry="3" fill="#d4ff00"/>
+          <ellipse cx="108" cy="36" rx="1.4" ry="2.2" fill="#0d0e14"/>
+          <circle cx="106.5" cy="34.7" r=".8" fill="#fff"/>
+          <!-- Nose & whiskers -->
+          <path d="M115 39 L118 40.5 L115 42 Z" fill="#e58c8a"/>
+          <path d="M114 42 L124 41 M114 43.5 L123 45" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-linecap="round"/>
         </g>
       </g>
+      <!-- SLEEPING -->
       <g class="cat-sleep-group">
         <g class="sleep-breathe">
-          <path class="sleep-tail" d="M32 72 Q18 68 20 56 Q23 48 34 52" fill="none" stroke="#181820" stroke-width="8" stroke-linecap="round"/>
-          <ellipse cx="62" cy="63" rx="34" ry="17" fill="#181820"/>
-          <circle cx="82" cy="57" r="14" fill="#1f1f2a"/>
-          <path d="M72 47 L73 36 L82 45 Z" fill="#1f1f2a"/>
-          <path d="M85 45 L93 36 L95 48 Z" fill="#1f1f2a"/>
-          <path d="M81 58 Q85 61 89 58" fill="none" stroke="#d4ff00" stroke-width="1.8" stroke-linecap="round"/>
-          <ellipse cx="77" cy="74" rx="10" ry="5" fill="#181820"/>
+          <path class="sleep-tail" d="M36 78 C20 75,18 62,25 56 C32 50,42 56,42 62" fill="none" stroke="url(#blkBody)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M30 72 C30 52,52 46,74 48 C96 50,112 58,112 72 C112 82,92 84,70 84 C46 84,30 82,30 72 Z" fill="url(#blkBody)"/>
+          <path d="M78 65 C77 53,86 47,96 47 C106 47,113 54,112 64 C111 73,102 76,92 76 C83 76,78 72,78 65 Z" fill="url(#blkHead)"/>
+          <path d="M82 51 L84 38 L93 48 Z" fill="url(#blkHead)"/>
+          <path d="M96 48 L105 38 L108 52 Z" fill="url(#blkHead)"/>
+          <path d="M94 64 Q99 67 104 64" fill="none" stroke="#d4ff00" stroke-width="1.9" stroke-linecap="round"/>
         </g>
       </g>
     </svg>
   </div>
 </div>
 
-<!-- 2. GRAY FLUFFY CAT (UNCHANGED) -->
+<!-- 2. 3D-SHADED FLUFFY GRAY CAT -->
 <div class="cat-actor" id="catGray" role="button" tabindex="0" aria-label="Gray fluffy cat">
+  <div class="cat-shadow"></div>
   <div class="cat-bubble">purr~</div>
   <div class="zzz-wrap"><span class="zzz zzz-1">z</span><span class="zzz zzz-2">z</span><span class="zzz zzz-3">Z</span></div>
   <div class="cat-flip">
-    <svg class="cat-svg" viewBox="0 0 120 84">
+    <svg class="cat-svg" viewBox="0 0 140 96">
+      <defs>
+        <radialGradient id="gryBody" cx="42%" cy="28%" r="74%">
+          <stop offset="0%" stop-color="#c8cdd6"/>
+          <stop offset="52%" stop-color="#8b919c"/>
+          <stop offset="100%" stop-color="#535761"/>
+        </radialGradient>
+        <radialGradient id="gryHead" cx="38%" cy="26%" r="76%">
+          <stop offset="0%" stop-color="#d5dae2"/>
+          <stop offset="56%" stop-color="#9298a4"/>
+          <stop offset="100%" stop-color="#595e69"/>
+        </radialGradient>
+        <radialGradient id="gryRuff" cx="50%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#eef0f5"/>
+          <stop offset="100%" stop-color="#b4bac4"/>
+        </radialGradient>
+      </defs>
+      <!-- WALKING -->
       <g class="cat-walk-group">
-        <rect class="leg-b" x="34" y="54" width="11" height="22" rx="5.5" fill="#6f747e"/>
-        <rect class="leg-a" x="72" y="54" width="11" height="22" rx="5.5" fill="#6f747e"/>
-        <path class="cat-tail" d="M30 46 Q8 38 10 18 Q13 10 22 14 Q29 18 25 27 Q23 36 35 41 Z" fill="#8f95a0"/>
-        <circle cx="17" cy="18" r="8" fill="#a9afb9"/>
-        <circle cx="20" cy="28" r="7.5" fill="#8f95a0"/>
+        <!-- Back fluffy legs -->
+        <path class="leg-b" d="M38 56 C36 66,35 74,37 80 C38 85,46 85,47 80 C48 73,48 64,48 56 Z" fill="#636873"/>
+        <path class="leg-a" d="M84 56 C84 66,85 74,84 80 C84 85,93 85,94 80 C95 73,94 64,93 56 Z" fill="#636873"/>
+        <!-- Plume-like fluffy tail -->
+        <path class="cat-tail" d="M36 50 C14 48,6 30,12 16 C16 8,28 10,30 20 C31 28,28 38,42 44 Z" fill="url(#gryBody)"/>
         <g class="cat-body-bob">
-          <ellipse cx="57" cy="48" rx="29" ry="18" fill="#8f95a0"/>
-          <circle cx="40" cy="52" r="10" fill="#8f95a0"/>
-          <circle cx="52" cy="56" r="11" fill="#9ea4ae"/>
-          <circle cx="65" cy="56" r="11" fill="#8f95a0"/>
-          <circle cx="75" cy="50" r="11" fill="#b7bdc7"/>
-          <rect class="leg-a" x="42" y="56" width="11" height="22" rx="5.5" fill="#9ea4ae"/>
-          <rect class="leg-b" x="65" y="56" width="11" height="22" rx="5.5" fill="#9ea4ae"/>
-          <circle cx="78" cy="42" r="12" fill="#d3d7de"/>
-          <circle cx="86" cy="34" r="16" fill="#9ea4ae"/>
-          <circle cx="76" cy="39" r="7" fill="#d3d7de"/>
-          <circle cx="95" cy="39" r="6" fill="#d3d7de"/>
-          <path class="cat-ear-l" d="M73 24 L75 9 L85 20 Z" fill="#8f95a0"/>
-          <path d="M87 20 L95 8 L99 24 Z" fill="#8f95a0"/>
-          <path d="M76 22 L77 14 L83 20 Z" fill="#f0c8cf"/>
-          <path d="M89 20 L94 13 L96 22 Z" fill="#f0c8cf"/>
-          <circle cx="91" cy="33" r="3" fill="#21120c"/>
-          <circle cx="90.2" cy="31.8" r="1" fill="#fff"/>
-          <path d="M98 36 L101 37.5 L98 39 Z" fill="#e58c8a"/>
+          <!-- Organic fluffy body contour (no stacked circles) -->
+          <path d="M29 52 C28 36,46 31,66 33 C82 34,98 40,99 52 C100 64,92 68,84 68 C78 68,75 66,68 68 C60 70,53 67,46 68 C37 69,29 63,29 52 Z" fill="url(#gryBody)"/>
+          <!-- Soft rim light -->
+          <path d="M38 40 C52 34,70 34,88 40" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Front fluffy legs -->
+          <path class="leg-a" d="M47 59 C45 68,44 76,46 82 C47 86,56 86,57 82 C58 75,57 66,57 59 Z" fill="url(#gryBody)"/>
+          <path class="leg-b" d="M77 59 C77 68,78 76,77 82 C77 86,86 86,87 82 C88 75,88 66,87 59 Z" fill="url(#gryBody)"/>
+          <!-- Fluffy chest ruff -->
+          <path d="M84 44 C82 52,85 60,94 61 C102 62,107 54,106 46 C105 40,90 38,84 44 Z" fill="url(#gryRuff)"/>
+          <!-- Head -->
+          <path d="M83 38 C82 25,92 19,103 19 C114 19,120 28,119 38 C118 48,109 53,98 53 C88 53,84 47,83 38 Z" fill="url(#gryHead)"/>
+          <!-- Ears -->
+          <path class="cat-ear-l" d="M86 24 L88 8 L98 20 Z" fill="url(#gryHead)"/>
+          <path d="M101 20 L111 7 L115 25 Z" fill="url(#gryHead)"/>
+          <path d="M89 22 L90.5 13 L96 20 Z" fill="#e6bfc6"/>
+          <path d="M104 20 L109.5 12 L112.5 23 Z" fill="#e6bfc6"/>
+          <!-- Eye + glint -->
+          <ellipse cx="108" cy="35" rx="3.4" ry="3.2" fill="#211812"/>
+          <circle cx="106.8" cy="33.8" r="1" fill="#fff"/>
+          <!-- Nose & whiskers -->
+          <path d="M116 38 L119 39.5 L116 41 Z" fill="#e58c8a"/>
+          <path d="M115 41 L125 40 M115 42.5 L124 44" stroke="rgba(255,255,255,.55)" stroke-width="1" stroke-linecap="round"/>
         </g>
       </g>
+      <!-- SLEEPING -->
       <g class="cat-sleep-group">
         <g class="sleep-breathe">
-          <path class="sleep-tail" d="M34 70 Q14 68 18 52 Q24 44 38 50" fill="none" stroke="#9ea4ae" stroke-width="13" stroke-linecap="round"/>
-          <ellipse cx="62" cy="61" rx="35" ry="19" fill="#8f95a0"/>
-          <circle cx="44" cy="58" r="13" fill="#9ea4ae"/>
-          <circle cx="62" cy="55" r="15" fill="#a9afb9"/>
-          <circle cx="82" cy="56" r="15" fill="#9ea4ae"/>
-          <circle cx="77" cy="61" r="8" fill="#d3d7de"/>
-          <path d="M71 45 L72 34 L82 43 Z" fill="#8f95a0"/>
-          <path d="M85 43 L93 34 L96 46 Z" fill="#8f95a0"/>
-          <path d="M81 57 Q85 60 89 57" fill="none" stroke="#21120c" stroke-width="1.8" stroke-linecap="round"/>
-          <ellipse cx="77" cy="74" rx="11" ry="6" fill="#d3d7de"/>
+          <path class="sleep-tail" d="M36 76 C18 76,14 58,24 50 C32 44,44 52,44 58" fill="none" stroke="url(#gryBody)" stroke-width="13" stroke-linecap="round"/>
+          <path d="M28 70 C28 48,50 42,74 44 C98 46,114 56,114 70 C114 82,92 84,68 84 C44 84,28 82,28 70 Z" fill="url(#gryBody)"/>
+          <path d="M77 63 C76 50,86 44,97 44 C108 44,115 52,114 62 C113 72,103 76,92 76 C82 76,77 71,77 63 Z" fill="url(#gryHead)"/>
+          <path d="M81 49 L83 35 L93 46 Z" fill="url(#gryHead)"/>
+          <path d="M96 46 L106 35 L109 50 Z" fill="url(#gryHead)"/>
+          <path d="M94 63 Q99 66 104 63" fill="none" stroke="#211812" stroke-width="1.9" stroke-linecap="round"/>
         </g>
       </g>
     </svg>
   </div>
 </div>
 
-<div class="ring" id="stain"></div>
-<nav aria-label="Main">
-  <button data-go="0">01 Street</button>
-  <button data-go="1">02 Journal</button>
-  <button data-go="2">03 Lookbook</button>
-  <button data-go="3">04 About</button>
-  <button id="resetCup" type="button">Reset Cup</button>
-</nav>
-
 <script>
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const scenes=all(".scene"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const clamp=v=>Math.max(0,Math.min(1,v));
-if(!calm)document.documentElement.classList.add("js");
+const $ = s => document.querySelector(s);
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-function draw(){
-  if(calm)return;
-  const t=scrollY/innerHeight,now=Math.round(t);
-  scenes.forEach((s,i)=>{
-    const o=i?clamp((t-i+.6)/.35):1;
-    s.style.opacity=o;s.style.visibility=o?"visible":"hidden";s.inert=i!==now;
-  });
-  scenes[0].style.transform=`scale(${1+clamp(t)*3})`;
+/* Anchor the full-height streetlamp cleanly from the sidewalk right up into the "i" in spill. */
+function positionStreetLamp(){
+  const slot = $("#iSlot").getBoundingClientRect();
+  const sidewalk = $("#sidewalk").getBoundingClientRect();
+  const lamp = $("#streetLamp");
+  const lampLeft = slot.left + slot.width / 2;
+  const lampTop = slot.top + slot.height * 0.24;
+  const lampBottom = sidewalk.top + 14;
+  lamp.style.left = lampLeft + "px";
+  lamp.style.top = lampTop + "px";
+  lamp.style.height = Math.max(120, lampBottom - lampTop) + "px";
+  lamp.style.bottom = "auto";
 }
-function size(){
-  document.body.style.height=calm?"":innerHeight*4+"px";
-  resizeSpill();
-  draw();
-}
-addEventListener("resize",size);addEventListener("scroll",draw,{passive:true});
+addEventListener("resize", positionStreetLamp);
+document.fonts?.ready.then(positionStreetLamp);
+positionStreetLamp();
 
-all("[data-go]").forEach(b=>b.onclick=()=>{
-  const i=+b.dataset.go;
-  if(calm)return scenes[i].scrollIntoView();
-  $("#stain").classList.add("on");
-  setTimeout(()=>{scrollTo(0,i*innerHeight);$("#stain").classList.remove("on")},320);
-});
-
-all(".drag").forEach(el=>{
-  let x=0,y=0,px,py;
-  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);px=e.clientX-x;py=e.clientY-y};
-  el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return;x=e.clientX-px;y=e.clientY-py;el.style.translate=x+"px "+y+"px"};
-});
-
-all(".lab-btn").forEach(btn=>btn.onclick=()=>{
-  all(".lab-btn").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-});
-
-/* ANIMATED CATS: WALKING + IDLE TO SLEEP (UNCHANGED) */
+/* Animated Cats: walking + idle to sleep */
 const IDLE_MS = 8000;
 let lastActivity = Date.now();
 let catsSleeping = false;
 
 const cats = [
-  { el: $("#catBlack"), x: Math.min(180, innerWidth * 0.18), dir: 1, speed: 62, pause: 0, msg: "meow!", sleepMsg: "purr..." },
-  { el: $("#catGray"),  x: Math.max(80, innerWidth * 0.72), dir: -1, speed: 46, pause: 0, msg: "mrrp!", sleepMsg: "zzz..." }
+  { el: $("#catBlack"), x: Math.min(180, innerWidth * 0.18), dir: 1, speed: 62, msg: "meow!", sleepMsg: "purr..." },
+  { el: $("#catGray"),  x: Math.max(80, innerWidth * 0.72), dir: -1, speed: 46, msg: "mrrp!", sleepMsg: "zzz..." }
 ];
 
 function setCatsSleeping(sleep){
@@ -844,7 +851,7 @@ function tickCats(now){
       setCatsSleeping(true);
     }
     const minX = 16;
-    const maxX = Math.max(minX + 40, innerWidth - 130);
+    const maxX = Math.max(minX + 40, innerWidth - 150);
     cats.forEach(c=>{
       if(!catsSleeping){
         c.x += c.dir * c.speed * dt;
@@ -856,74 +863,11 @@ function tickCats(now){
     });
   } else {
     cats[0].el.style.transform = `translateX(24px)`;
-    cats[1].el.style.transform = `translateX(${Math.max(120, innerWidth - 140)}px)`;
+    cats[1].el.style.transform = `translateX(${Math.max(120, innerWidth - 160)}px)`;
     cats[1].el.classList.add("face-left");
   }
   requestAnimationFrame(tickCats);
 }
-
-/* Spillable coffee cup + liquid blobs on journal table */
-const canvas=$("#spillCanvas"),ctx=canvas.getContext("2d");
-let blobs=[];
-function resizeSpill(){
-  const dpr=Math.min(devicePixelRatio||1,2);
-  canvas.width=innerWidth*dpr;
-  canvas.height=innerHeight*dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-function triggerSpill(){
-  const cup=$("#cup");
-  cup.classList.add("spilled");
-  const r=cup.getBoundingClientRect();
-  const originX=r.left+r.width*.2;
-  const originY=r.bottom-16;
-  for(let i=0;i<36;i++){
-    const angle=Math.PI*(.65+Math.random()*.7);
-    const speed=2+Math.random()*7;
-    blobs.push({
-      x:originX+(Math.random()-.5)*18,
-      y:originY+(Math.random()-.5)*12,
-      vx:Math.cos(angle)*speed,
-      vy:Math.sin(angle)*speed-2.5,
-      rad:10+Math.random()*36,
-      spread:true
-    });
-  }
-}
-$("#cup").onclick=triggerSpill;
-$("#resetCup").onclick=()=>{
-  $("#cup").classList.remove("spilled");
-  blobs=[];
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-};
-function tickSpill(){
-  if(blobs.length){
-    ctx.clearRect(0,0,innerWidth,innerHeight);
-    const floor=innerHeight*.88;
-    for(const b of blobs){
-      b.vy+=.22;
-      b.x+=b.vx;
-      b.y+=b.vy;
-      b.vx*=.96;
-      if(b.y>floor){
-        b.y=floor+(Math.random()-.5)*16;
-        b.vy*=-.15;
-        b.rad=Math.min(b.rad+.45,64);
-      }
-      const g=ctx.createRadialGradient(b.x-b.rad*.2,b.y-b.rad*.2,b.rad*.1,b.x,b.y,b.rad);
-      g.addColorStop(0,"rgba(82,42,24,.92)");
-      g.addColorStop(.75,"rgba(33,18,12,.95)");
-      g.addColorStop(1,"rgba(33,18,12,0)");
-      ctx.fillStyle=g;
-      ctx.beginPath();
-      ctx.ellipse(b.x,b.y,b.rad*1.25,b.rad*.72,0,0,Math.PI*2);
-      ctx.fill();
-    }
-  }
-  requestAnimationFrame(tickSpill);
-}
-size();
-tickSpill();
 requestAnimationFrame(tickCats);
 </script>
 </body>
