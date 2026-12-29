@@ -8,504 +8,92 @@
 <style>
 :root{
   --paper:#f4ecdf;
-  --espresso:#1e120d;
-  --walnut:#3a2318;
-  --latte:#c99c6e;
   --ink:#0d0e14;
-  --red:#d9412b;
   --acid:#d4ff00;
-  --warm-glow:#ffbe6b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden}
-body{
-  font:16px/1.5 "Instrument Sans",sans-serif;
-  background:#121521;
-  color:var(--paper);
-}
+html,body{height:100%;overflow:hidden;background:#141726;color:var(--paper)}
+body{font:16px/1.5 "Instrument Sans",sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--acid);outline-offset:3px}
 
+/* WebGL 3D Canvas */
+#stage3d{
+  position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:1;
+}
+
 /* Subtle film grain */
 body::after{
-  content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.055;
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* =========================================================
-   MAIN SCENE: TOKYO BACKSTREET CAFE AT DUSK
-   ========================================================= */
-.scene{
-  position:relative;
-  width:100vw;
-  height:100vh;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse 65% 45% at 62% 24%, rgba(255,178,108,.32) 0%, transparent 70%),
-    radial-gradient(ellipse 55% 45% at 18% 18%, rgba(120,148,205,.28) 0%, transparent 70%),
-    linear-gradient(180deg, #131828 0%, #27314b 36%, #594b5b 68%, #b97d5f 100%);
-}
-
-/* Distant Tokyo atmospheric haze */
-.haze{
-  position:absolute;inset:0;pointer-events:none;z-index:2;
-  background:
-    linear-gradient(180deg, transparent 48%, rgba(28,22,30,.55) 86%, rgba(16,14,20,.88) 100%),
-    radial-gradient(ellipse 70% 24% at 50% 82%, rgba(255,204,132,.18), transparent 72%);
-}
-
-/* Distant skyline silhouettes with soft atmospheric depth */
-.skyline{
-  position:absolute;left:0;right:0;bottom:14vh;height:68vh;z-index:1;pointer-events:none;
-}
-.sky-bldg{
-  position:absolute;bottom:0;
-  background:linear-gradient(180deg, #1b2234 0%, #111521 100%);
-  box-shadow:inset 1px 0 0 rgba(255,255,255,.06), inset -12px 0 28px rgba(0,0,0,.5);
-}
-.sky-bldg::after{
-  content:"";position:absolute;inset:18px 12px 26%;
-  background:
-    repeating-linear-gradient(90deg, rgba(255,214,142,.22) 0 5px, transparent 5px 17px),
-    repeating-linear-gradient(0deg, transparent 0 14px, rgba(17,21,33,.94) 14px 25px);
-  opacity:.5;
-}
-.sb-1{left:-2%;width:15%;height:66%}
-.sb-2{left:12%;width:13%;height:50%;filter:brightness(.88)}
-.sb-3{left:24%;width:16%;height:78%;filter:brightness(.78)}
-.sb-4{right:14%;width:15%;height:74%;filter:brightness(.84)}
-.sb-5{right:-2%;width:15%;height:86%}
-
-/* Overhead Tokyo power lines */
-.wires{
-  position:absolute;left:-4%;right:-4%;top:6vh;height:24vh;z-index:3;pointer-events:none;
-  background:
-    radial-gradient(120% 90% at 30% -10%, transparent 96.8%, rgba(10,12,18,.78) 97.1%, transparent 97.5%),
-    radial-gradient(110% 80% at 72% -4%, transparent 96.8%, rgba(10,12,18,.68) 97.1%, transparent 97.5%),
-    radial-gradient(130% 100% at 50% -26%, transparent 97.7%, rgba(10,12,18,.58) 98%, transparent 98.4%);
-}
-
-/* =========================================================
-   HERO TITLE + FULL-HEIGHT STREETLAMP AS THE "i" IN SPILL
-   ========================================================= */
+/* Hero Title */
 .hero-title{
-  position:absolute;
-  top:5vh;
-  left:4.5vw;
-  z-index:24;
-  font-family:"Instrument Serif",serif;
-  font-weight:400;
-  font-size:clamp(4.2rem,13vw,12rem);
-  line-height:.84;
-  letter-spacing:-.025em;
+  position:fixed;top:4.5vh;left:4.5vw;z-index:25;
+  font-family:"Instrument Serif",serif;font-weight:400;
+  font-size:clamp(4.2rem,12.5vw,11.5rem);line-height:.84;letter-spacing:-.025em;
   color:#f7f0e4;
-  text-shadow:0 12px 34px rgba(0,0,0,.55), 0 2px 0 rgba(10,10,16,.55);
+  text-shadow:0 12px 34px rgba(0,0,0,.62),0 2px 0 rgba(10,10,16,.65);
   pointer-events:none;
 }
 .hero-title .line-2{
-  display:flex;
-  align-items:baseline;
-  margin-left:.62em;
-  font-style:italic;
-  color:#ffdfb0;
-  text-shadow:0 10px 36px rgba(0,0,0,.65), 0 0 26px rgba(255,190,107,.28);
+  display:flex;align-items:baseline;margin-left:.62em;font-style:italic;
+  color:#ffdfb0;text-shadow:0 10px 36px rgba(0,0,0,.7),0 0 26px rgba(255,190,107,.28);
 }
+.i-slot{display:inline-block;width:.19em;height:.5em;margin:0 .04em;position:relative}
 
-/* Invisible spacer reserving the exact slot for the "i" stem & lamp dot */
-.i-slot{
-  display:inline-block;
-  width:.19em;
-  height:.5em;
-  margin:0 .04em;
-  position:relative;
-}
-
-/* The FULL-HEIGHT 3D Tokyo streetlamp rising from the sidewalk up into the "i" */
+/* Full-height streetlamp aligned to dot the "i" in spill. */
 .streetlamp-full{
-  position:absolute;
-  left:50%;
-  bottom:-100vh; /* anchored from script precisely to sidewalk & i-slot */
-  transform:translateX(-50%);
-  width:10px;
-  z-index:23;
-  pointer-events:none;
+  position:fixed;left:50%;top:0;width:10px;transform:translateX(-50%);
+  z-index:24;pointer-events:none;
 }
 .lamp-pole{
-  position:absolute;
-  left:50%;
-  bottom:0;
-  top:0;
-  transform:translateX(-50%);
-  width:10px;
-  border-radius:4px;
-  background:linear-gradient(90deg, #0d0e14 0%, #3a3e4d 38%, #52576b 48%, #1d202b 76%, #0b0c11 100%);
-  box-shadow:
-    6px 0 18px rgba(0,0,0,.55),
-    inset 0 0 2px rgba(255,255,255,.16);
+  position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);
+  width:9px;border-radius:4px;
+  background:linear-gradient(90deg,#0d0e14 0%,#3a3e4d 40%,#52576b 52%,#191c26 82%,#0b0c11 100%);
+  box-shadow:6px 0 18px rgba(0,0,0,.55);
 }
-/* Cast-iron decorative base sitting on the sidewalk */
-.lamp-base{
-  position:absolute;
-  left:50%;
-  bottom:-2px;
-  transform:translateX(-50%);
-  width:28px;
-  height:56px;
-  border-radius:6px 6px 2px 2px;
-  background:linear-gradient(90deg, #0c0d12 0%, #343846 42%, #14161e 100%);
-  box-shadow:0 6px 16px rgba(0,0,0,.7);
-}
-.lamp-base::before{
-  content:"";position:absolute;left:-4px;right:-4px;bottom:0;height:14px;border-radius:3px;
-  background:linear-gradient(90deg, #0a0b10 0%, #2d313d 45%, #11131a 100%);
-}
-/* Curved streetlamp neck & glowing acid-yellow head = dot of the "i" */
-.lamp-head-wrap{
-  position:absolute;
-  left:50%;
-  top:-30px;
-  transform:translateX(-50%);
-  width:46px;
-  height:36px;
-}
+.lamp-head-wrap{position:absolute;left:50%;top:-28px;transform:translateX(-50%);width:46px;height:36px}
 .lamp-cap{
-  position:absolute;
-  left:50%;
-  top:0;
-  transform:translateX(-50%);
-  width:38px;
-  height:14px;
-  border-radius:18px 18px 4px 4px;
-  background:linear-gradient(180deg, #4b5063 0%, #191c26 100%);
-  box-shadow:0 2px 6px rgba(0,0,0,.6);
+  position:absolute;left:50%;top:0;transform:translateX(-50%);width:36px;height:13px;
+  border-radius:16px 16px 4px 4px;background:linear-gradient(180deg,#4b5063 0%,#191c26 100%);
 }
 .lamp-bulb{
-  position:absolute;
-  left:50%;
-  top:10px;
-  transform:translateX(-50%);
-  width:30px;
-  height:16px;
+  position:absolute;left:50%;top:9px;transform:translateX(-50%);width:28px;height:15px;
   border-radius:4px 4px 16px 16px;
-  background:radial-gradient(ellipse at 50% 35%, #fffff0 0%, var(--acid) 52%, #9dc400 100%);
-  box-shadow:
-    0 0 18px rgba(212,255,0,.95),
-    0 0 46px rgba(212,255,0,.65),
-    0 12px 34px rgba(255,250,190,.45);
+  background:radial-gradient(ellipse at 50% 35%,#fffff0 0%,var(--acid) 55%,#9dc400 100%);
+  box-shadow:0 0 18px rgba(212,255,0,.95),0 0 46px rgba(212,255,0,.6);
 }
 .lamp-beam{
-  position:absolute;
-  left:50%;
-  top:22px;
-  transform:translateX(-50%);
-  width:clamp(210px, 26vw, 380px);
-  height:86vh;
-  clip-path:polygon(44% 0, 56% 0, 100% 100%, 0 100%);
-  background:linear-gradient(180deg, rgba(212,255,0,.22) 0%, rgba(255,236,168,.08) 48%, transparent 94%);
-  filter:blur(4px);
-  pointer-events:none;
+  position:absolute;left:50%;top:20px;transform:translateX(-50%);
+  width:clamp(200px,24vw,360px);height:84vh;
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(212,255,0,.16) 0%,rgba(255,236,168,.05) 48%,transparent 92%);
+  filter:blur(5px);
 }
 
-/* =========================================================
-   3D STREET-FASHION BOUTIQUE (LEFT)
-   ========================================================= */
-.boutique{
-  position:absolute;
-  left:2.5%;
-  bottom:14vh;
-  width:23.5%;
-  height:39%;
-  z-index:8;
-  background:
-    linear-gradient(90deg, rgba(255,255,255,.06) 0%, transparent 12%, transparent 88%, rgba(0,0,0,.4) 100%),
-    linear-gradient(180deg, #272a36 0%, #161822 100%);
-  border-radius:4px 4px 0 0;
-  box-shadow:
-    -14px 4px 0 #101118,
-    0 24px 44px rgba(0,0,0,.7),
-    inset 0 2px 0 rgba(255,255,255,.1);
-  padding:16px 14px 14px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+/* Subtle interactive hint */
+.hud{
+  position:fixed;right:3.5vw;top:4vh;z-index:26;
+  display:flex;gap:.5rem;align-items:center;
+  font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
 }
-.boutique-header{
-  display:flex;justify-content:space-between;align-items:center;
+.hud button{
+  padding:.45rem .8rem;border-radius:999px;
+  background:rgba(13,14,20,.72);border:1px solid rgba(244,236,223,.25);
+  backdrop-filter:blur(6px);transition:.2s;
 }
-.boutique-sign{
-  font-family:"JetBrains Mono",monospace;
-  font-size:.6rem;letter-spacing:.18em;color:#f4ecdf;
-  background:linear-gradient(180deg,#1a1c24,#0d0e14);
-  border:1px solid rgba(255,255,255,.16);
-  padding:4px 9px;border-radius:2px;
-  box-shadow:0 4px 10px rgba(0,0,0,.45);
-}
-.boutique-window{
-  flex:1;
-  position:relative;
-  overflow:hidden;
-  border-radius:3px;
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 10%, rgba(255,212,162,.28), transparent 72%),
-    linear-gradient(180deg, #241f24 0%, #131116 100%);
-  box-shadow:
-    inset 0 0 34px rgba(0,0,0,.85),
-    0 0 0 3px #363948,
-    0 10px 20px rgba(0,0,0,.55);
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-around;
-  padding:0 10% 8%;
-}
-.boutique-window::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(122deg, rgba(255,255,255,.14) 0 14%, transparent 14% 28%, rgba(255,255,255,.06) 28% 36%, transparent 36%);
-}
-.rack{
-  width:28%;height:74%;border-top:2px solid #d5d0c7;position:relative;
-  display:flex;gap:4px;justify-content:center;padding-top:6px;
-}
-.garment{
-  width:42%;height:70%;border-radius:3px 3px 6px 6px;
-  box-shadow:inset -4px 0 8px rgba(0,0,0,.45), inset 2px 0 4px rgba(255,255,255,.14);
-}
-.g-red{background:linear-gradient(180deg,#d9412b,#7d2115)}
-.g-cream{background:linear-gradient(180deg,#f0e6d6,#a89a82)}
-.g-olive{background:linear-gradient(180deg,#6c7850,#394129)}
-.g-denim{background:linear-gradient(180deg,#4c6d96,#243852)}
+.hud button:hover,.hud button.active{border-color:var(--acid);color:var(--acid)}
 
-/* =========================================================
-   3D TOKYO PODCAST CAFE (CENTER-RIGHT)
-   ========================================================= */
-.cafe{
-  position:absolute;
-  left:26.5%;
-  right:13.5%;
-  bottom:14vh;
-  height:54%;
-  z-index:10;
-  background:
-    linear-gradient(90deg, rgba(255,255,255,.06) 0%, transparent 14%, transparent 86%, rgba(0,0,0,.38) 100%),
-    linear-gradient(180deg, #3c251a 0%, #26160f 56%, #1a0f0a 100%);
-  border-radius:6px 6px 0 0;
-  box-shadow:
-    18px 8px 0 #140b07, /* 3D right wall extrusion */
-    30px 28px 54px rgba(0,0,0,.78),
-    inset 0 2px 0 rgba(255,220,180,.14);
-}
-
-/* Second-floor podcast studio */
-.cafe-2f{
-  position:absolute;
-  left:0;right:0;top:-19%;height:19%;
-  background:linear-gradient(180deg,#2c1b13 0%,#1f120c 100%);
-  border-radius:5px 5px 0 0;
-  box-shadow:
-    18px 6px 0 #120905,
-    inset 0 2px 0 rgba(255,255,255,.09);
-  display:flex;align-items:center;justify-content:space-between;padding:0 8%;
-}
-.studio-pane{
-  width:24%;height:66%;border-radius:3px;
-  background:
-    radial-gradient(ellipse at 50% 30%, #ffe6ad 0%, #e09c46 58%, #8f531d 100%);
-  box-shadow:
-    inset 0 0 18px rgba(33,18,12,.55),
-    0 0 0 3px #120905,
-    0 0 22px rgba(255,190,100,.24);
-}
-.on-air{
-  font-family:"JetBrains Mono",monospace;
-  font-size:.64rem;font-weight:700;letter-spacing:.14em;
-  color:#fff;
-  background:linear-gradient(180deg,#f04632,#b52518);
-  padding:4px 10px;border-radius:4px;
-  box-shadow:
-    0 0 18px rgba(229,72,47,.85),
-    0 4px 10px rgba(0,0,0,.55),
-    inset 0 1px 0 rgba(255,255,255,.35);
-  animation:pulseAir 2.2s ease-in-out infinite;
-}
-@keyframes pulseAir{0%,100%{opacity:1}50%{opacity:.6}}
-
-/* Sloped 3D striped awning with depth shadow */
-.awning{
-  position:absolute;
-  left:-3%;right:-3%;top:2%;height:19%;z-index:5;
-  transform:perspective(560px) rotateX(22deg);
-  transform-origin:top center;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,.22) 0%, transparent 45%, rgba(0,0,0,.38) 100%),
-    repeating-linear-gradient(90deg, var(--red) 0 4.4vw, #efe5d5 4.4vw 8.8vw);
-  border-radius:4px 4px 18px 18px;
-  box-shadow:
-    0 20px 30px rgba(0,0,0,.62),
-    inset 0 -8px 12px rgba(0,0,0,.28);
-}
-
-/* Warm illuminated cafe window */
-.cafe-window{
-  position:absolute;
-  left:6%;top:27%;width:50%;bottom:13%;z-index:2;
-  border-radius:4px;overflow:hidden;
-  background:
-    radial-gradient(ellipse 75% 65% at 40% 30%, #fff2c9 0%, #f5be66 42%, #b06224 85%, #693612 100%);
-  box-shadow:
-    0 0 0 7px #7a4e30,
-    0 0 0 9px #180d07,
-    inset 0 0 42px rgba(28,14,8,.55),
-    0 14px 32px rgba(0,0,0,.55),
-    0 0 48px rgba(247,197,107,.28);
-}
-.cafe-window::before{
-  /* mullions */
-  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
-  background:
-    linear-gradient(to right, transparent 48.5%, #52321c 48.5% 51.5%, transparent 51.5%),
-    linear-gradient(to bottom, transparent 59%, #52321c 59% 62%, transparent 62%);
-}
-.cafe-window::after{
-  /* glass reflection */
-  content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
-  background:linear-gradient(120deg, rgba(255,255,255,.26) 0 13%, transparent 13% 26%, rgba(255,255,255,.09) 26% 34%, transparent 34%);
-}
-.pendant{
-  position:absolute;top:0;width:2px;height:28%;background:#1f120b;z-index:3;
-}
-.pendant::after{
-  content:"";position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
-  width:24px;height:13px;border-radius:14px 14px 3px 3px;
-  background:linear-gradient(180deg,#301e14,#120a06);
-  box-shadow:0 8px 24px rgba(255,244,190,.95);
-}
-.bar-counter{
-  position:absolute;left:0;right:0;bottom:0;height:22%;z-index:3;
-  background:linear-gradient(180deg,#4f2d1b 0%,#2b170e 100%);
-  box-shadow:inset 0 2px 0 rgba(255,210,160,.22);
-  display:flex;align-items:flex-end;justify-content:space-around;padding:0 14% 6px;
-}
-.counter-cup{
-  width:18px;height:21px;border-radius:2px 2px 5px 5px;
-  background:linear-gradient(90deg,#d8cec0,#fffaf0 45%,#c2b5a2);
-  box-shadow:2px 4px 8px rgba(0,0,0,.45);
-}
-.steam{
-  position:absolute;bottom:20%;width:24px;height:80px;border-radius:50%;
-  background:rgba(255,255,255,.4);filter:blur(9px);
-  animation:rise 4s ease-in-out infinite;z-index:2;
-}
-@keyframes rise{0%{transform:translateY(0) scaleX(1);opacity:0}50%{opacity:.65}100%{transform:translateY(-130px) scaleX(1.7);opacity:0}}
-
-/* Recessed 3D Wooden Door */
-.cafe-door{
-  position:absolute;
-  left:62%;width:22%;top:25%;bottom:0;z-index:2;
-  background:radial-gradient(circle at 50% 42%, #ffebc2 0%, #f0b14d 62%, #8e4e18 100%);
-  box-shadow:inset 0 0 28px rgba(0,0,0,.6), 0 0 0 4px #140b06;
-  perspective:800px;
-}
-.cafe-door span{
-  position:absolute;inset:0;
-  background:
-    linear-gradient(90deg, rgba(255,255,255,.08), transparent 20%, rgba(0,0,0,.28)),
-    linear-gradient(180deg,#6c3a21 0%,#3f2011 100%);
-  border:7px solid #8a5c3a;
-  transform-origin:left center;
-  transition:transform .5s cubic-bezier(.22,1.2,.36,1);
-  display:grid;place-content:center;
-  font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;color:var(--acid);
-  box-shadow:inset 0 0 14px rgba(0,0,0,.45);
-}
-.cafe-door span::after{
-  content:"";position:absolute;right:8px;top:54%;width:10px;height:10px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, #fff0b8, #b07a24);
-  box-shadow:0 2px 4px rgba(0,0,0,.55);
-}
-.cafe-door:hover span{transform:rotateY(-66deg)}
-
-/* Vertical Neon Sign (right side) */
-.neon-sign{
-  position:absolute;
-  right:9.5%;top:16vh;z-index:12;
-  writing-mode:vertical-rl;
-  background:linear-gradient(135deg,#181a24,#0b0c12);
-  color:var(--acid);
-  border:2px solid var(--acid);
-  border-radius:6px;
-  padding:.7rem .4rem;
-  font-family:"JetBrains Mono",monospace;
-  font-size:.82rem;font-weight:700;letter-spacing:.22em;
-  box-shadow:
-    8px 0 0 #07080c,
-    0 16px 30px rgba(0,0,0,.7),
-    0 0 18px rgba(212,255,0,.48),
-    inset 0 0 14px rgba(212,255,0,.18);
-  text-shadow:0 0 8px rgba(212,255,0,.85);
-}
-
-/* Outdoor props grounded with contact shadows */
-.planter{
-  position:absolute;left:24.8%;bottom:13vh;width:44px;height:40px;z-index:13;
-  background:linear-gradient(90deg,#6e4026,#a86c48 45%,#4d2b18);
-  border-radius:3px 3px 9px 9px;
-  box-shadow:0 10px 18px rgba(0,0,0,.7), inset 0 2px 0 rgba(255,220,180,.2);
-}
-.planter::before{
-  content:"";position:absolute;left:50%;bottom:32px;transform:translateX(-50%);
-  width:48px;height:40px;border-radius:58% 42% 52% 48%;
-  background:radial-gradient(circle at 35% 30%, #729e5e, #25401e);
-  box-shadow:-14px 6px 0 -6px #3c6330, 14px 8px 0 -8px #1f3619;
-}
-
-.a-frame{
-  position:absolute;right:12.5%;bottom:12.5vh;width:64px;height:82px;z-index:13;
-  background:linear-gradient(180deg,#2d2e35,#17181d);
-  border:4px solid #7d5233;border-radius:4px;
-  transform:skewX(-6deg) rotate(2deg);
-  box-shadow:10px 12px 22px rgba(0,0,0,.7);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:#f4ecdf;font:600 12px/1.05 Caveat,cursive;text-align:center;padding:4px;
-}
-.a-frame b{color:var(--acid);font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.08em;margin-bottom:3px}
-
-/* Wet Tokyo Asphalt Sidewalk */
-.sidewalk{
-  position:absolute;left:0;right:0;bottom:0;height:14vh;z-index:6;
-  background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 120px),
-    linear-gradient(180deg, #3b3942 0%, #201f26 42%, #111016 100%);
-  border-top:3px solid #595562;
-  box-shadow:inset 0 16px 32px rgba(0,0,0,.65);
-}
-/* Warm cafe + neon light reflection pools on wet pavement */
-.sidewalk::before{
-  content:"";position:absolute;left:26%;width:48%;top:0;height:100%;
-  background:
-    radial-gradient(ellipse 60% 80% at 45% 0%, rgba(255,190,100,.38), transparent 72%),
-    radial-gradient(ellipse 40% 70% at 88% 0%, rgba(212,255,0,.16), transparent 70%);
-  filter:blur(8px);pointer-events:none;
-}
-
-/* =========================================================
-   3D-SHADED, ORGANIC ANIMATED CATS
-   ========================================================= */
+/* 3D-SHADED, ORGANIC ANIMATED CATS */
 .cat-actor{
-  position:fixed;
-  bottom:2.8vh;
-  left:0;
-  z-index:35;
-  width:136px;
-  height:96px;
-  cursor:pointer;
-  pointer-events:auto;
-  user-select:none;
-  will-change:transform;
+  position:fixed;bottom:5.2vh;left:0;z-index:35;width:136px;height:96px;
+  cursor:pointer;pointer-events:auto;user-select:none;will-change:transform;
 }
 .cat-shadow{
-  position:absolute;
-  left:18%;right:14%;bottom:6px;height:12px;
-  border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(0,0,0,.62) 0%, transparent 74%);
+  position:absolute;left:18%;right:14%;bottom:6px;height:12px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.68) 0%,transparent 74%);
   pointer-events:none;
 }
 .cat-flip{width:100%;height:100%;transition:transform .25s ease}
@@ -517,28 +105,22 @@ body::after{
 .cat-actor.sleeping .cat-walk-group{opacity:0}
 .cat-actor.sleeping .cat-sleep-group{opacity:1}
 
-/* Walking animations */
 .cat-actor:not(.sleeping) .cat-body-bob{animation:catBob .48s ease-in-out infinite}
 .cat-actor:not(.sleeping) .leg-a{transform-box:fill-box;transform-origin:50% 10%;animation:legSwingA .48s ease-in-out infinite}
 .cat-actor:not(.sleeping) .leg-b{transform-box:fill-box;transform-origin:50% 10%;animation:legSwingB .48s ease-in-out infinite}
 .cat-actor:not(.sleeping) .cat-tail{transform-box:fill-box;transform-origin:90% 85%;animation:tailWag 1.9s ease-in-out infinite}
 .cat-actor:not(.sleeping) .cat-ear-l{transform-box:fill-box;transform-origin:50% 90%;animation:earTwitch 4.5s ease-in-out infinite}
-
-/* Sleeping animations */
 .cat-actor.sleeping .sleep-breathe{transform-box:fill-box;transform-origin:50% 95%;animation:breathe 2.6s ease-in-out infinite}
 .cat-actor.sleeping .sleep-tail{transform-box:fill-box;transform-origin:20% 50%;animation:sleepTail 3.6s ease-in-out infinite}
 
-/* Speech & Zzz */
 .cat-bubble{
   position:absolute;top:-22px;left:50%;transform:translateX(-50%) scale(.85);
-  background:var(--paper);color:var(--ink);
-  border:2px solid var(--ink);box-shadow:0 6px 14px rgba(0,0,0,.45);
-  padding:2px 10px;border-radius:999px;
-  font:600 18px/1.1 Caveat,cursive;white-space:nowrap;
-  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  background:var(--paper);color:var(--ink);border:2px solid var(--ink);
+  box-shadow:0 6px 14px rgba(0,0,0,.45);padding:2px 10px;border-radius:999px;
+  font:600 18px/1.1 Caveat,cursive;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;
 }
 .cat-actor.say .cat-bubble{opacity:1;transform:translateX(-50%) scale(1)}
-
 .zzz-wrap{position:absolute;top:-8px;right:18px;pointer-events:none;opacity:0;transition:opacity .35s}
 .cat-actor.sleeping .zzz-wrap{opacity:1}
 .zzz{
@@ -559,83 +141,33 @@ body::after{
 @keyframes floatZ{0%{transform:translate(0,6px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translate(10px,-34px) scale(1.15);opacity:0}}
 
 @media(max-width:768px){
-  .cafe{left:5%;right:5%}
-  .boutique,.planter{display:none}
-  .neon-sign{right:3%;top:22vh}
-  .a-frame{right:6%;width:52px;height:68px}
-  .cat-actor{width:104px;height:74px}
+  .cat-actor{width:104px;height:74px;bottom:4.4vh}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<main class="scene" id="street">
-  <!-- Distant skyline & haze -->
-  <div class="skyline">
-    <div class="sky-bldg sb-1"></div>
-    <div class="sky-bldg sb-2"></div>
-    <div class="sky-bldg sb-3"></div>
-    <div class="sky-bldg sb-4"></div>
-    <div class="sky-bldg sb-5"></div>
+<canvas id="stage3d"></canvas>
+
+<div class="hud">
+  <button id="btnDoor" type="button">Peek Inside</button>
+  <button id="btnCam" type="button" class="active">3D Orbit</button>
+</div>
+
+<h1 class="hero-title">
+  <span>the daily</span>
+  <span class="line-2">sp<span class="i-slot" id="iSlot" aria-hidden="true"></span>ll.</span>
+</h1>
+
+<div class="streetlamp-full" id="streetLamp" aria-hidden="true">
+  <div class="lamp-pole"></div>
+  <div class="lamp-head-wrap">
+    <div class="lamp-beam"></div>
+    <div class="lamp-cap"></div>
+    <div class="lamp-bulb"></div>
   </div>
-  <div class="wires"></div>
-  <div class="haze"></div>
-
-  <!-- Hero Title -->
-  <h1 class="hero-title">
-    <span>the daily</span>
-    <span class="line-2">sp<span class="i-slot" id="iSlot" aria-hidden="true"></span>ll.</span>
-  </h1>
-
-  <!-- Full-height 3D Streetlamp (positioned dynamically from sidewalk up into the "i" slot) -->
-  <div class="streetlamp-full" id="streetLamp" aria-hidden="true">
-    <div class="lamp-pole"></div>
-    <div class="lamp-base"></div>
-    <div class="lamp-head-wrap">
-      <div class="lamp-beam"></div>
-      <div class="lamp-cap"></div>
-      <div class="lamp-bulb"></div>
-    </div>
-  </div>
-
-  <!-- Tokyo Vintage / Street Fashion Boutique -->
-  <div class="boutique">
-    <div class="boutique-header">
-      <div class="boutique-sign">VINTAGE · 2F</div>
-    </div>
-    <div class="boutique-window">
-      <div class="rack"><div class="garment g-red"></div><div class="garment g-cream"></div></div>
-      <div class="rack"><div class="garment g-olive"></div><div class="garment g-denim"></div></div>
-    </div>
-  </div>
-
-  <!-- Main 3D Podcast Cafe -->
-  <div class="cafe">
-    <div class="cafe-2f">
-      <div class="studio-pane"></div>
-      <div class="on-air">● ON AIR</div>
-      <div class="studio-pane"></div>
-    </div>
-    <div class="awning"></div>
-    <div class="cafe-window">
-      <div class="pendant" style="left:26%"></div>
-      <div class="pendant" style="left:72%"></div>
-      <div class="steam" style="left:25%"></div>
-      <div class="steam" style="left:60%;animation-delay:1.5s"></div>
-      <div class="bar-counter">
-        <div class="counter-cup"></div>
-        <div class="counter-cup"></div>
-      </div>
-    </div>
-    <button class="cafe-door" type="button" aria-label="Cafe door"><span>PUSH<br>↗</span></button>
-  </div>
-
-  <div class="neon-sign">珈琲・街</div>
-  <div class="planter"></div>
-  <div class="a-frame"><b>TODAY</b>iced<br>latte &amp;<br>pod</div>
-  <div class="sidewalk" id="sidewalk"></div>
-</main>
+</div>
 
 <!-- 1. 3D-SHADED BLACK CAT -->
 <div class="cat-actor" id="catBlack" role="button" tabindex="0" aria-label="Black cat">
@@ -646,52 +178,36 @@ body::after{
     <svg class="cat-svg" viewBox="0 0 140 96">
       <defs>
         <radialGradient id="blkBody" cx="40%" cy="30%" r="72%">
-          <stop offset="0%" stop-color="#3a3d4d"/>
-          <stop offset="48%" stop-color="#191b24"/>
-          <stop offset="100%" stop-color="#0b0c10"/>
+          <stop offset="0%" stop-color="#3a3d4d"/><stop offset="48%" stop-color="#191b24"/><stop offset="100%" stop-color="#0b0c10"/>
         </radialGradient>
         <radialGradient id="blkHead" cx="38%" cy="28%" r="75%">
-          <stop offset="0%" stop-color="#444859"/>
-          <stop offset="55%" stop-color="#181a22"/>
-          <stop offset="100%" stop-color="#0a0b0f"/>
+          <stop offset="0%" stop-color="#444859"/><stop offset="55%" stop-color="#181a22"/><stop offset="100%" stop-color="#0a0b0f"/>
         </radialGradient>
         <linearGradient id="blkLeg" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#2c2f3b"/>
-          <stop offset="100%" stop-color="#0e0f14"/>
+          <stop offset="0%" stop-color="#2c2f3b"/><stop offset="100%" stop-color="#0e0f14"/>
         </linearGradient>
       </defs>
-      <!-- WALKING -->
       <g class="cat-walk-group">
-        <!-- Back legs (far) -->
         <path class="leg-b" d="M40 58 C38 66,37 74,38 80 C38 84,45 84,46 80 C47 73,47 65,48 58 Z" fill="#0f1016"/>
         <path class="leg-a" d="M84 58 C84 66,85 74,84 80 C84 84,91 84,92 80 C93 73,93 65,92 58 Z" fill="#0f1016"/>
-        <!-- Organic curving tail -->
         <path class="cat-tail" d="M35 50 C16 46,12 28,17 16 C19 11,25 13,24 19 C21 29,24 39,40 44 Z" fill="url(#blkBody)"/>
         <g class="cat-body-bob">
-          <!-- Sculpted torso -->
           <path d="M31 53 C31 38,48 34,68 36 C82 37,96 42,97 53 C98 63,84 66,64 66 C44 66,31 63,31 53 Z" fill="url(#blkBody)"/>
-          <!-- Soft rim highlight along back -->
           <path d="M38 42 C50 37,68 37,86 42" fill="none" stroke="rgba(212,255,0,.22)" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- Front legs (near) -->
           <path class="leg-a" d="M48 60 C46 68,45 76,46 82 C46 86,54 86,55 82 C56 75,56 67,56 60 Z" fill="url(#blkLeg)"/>
           <path class="leg-b" d="M77 60 C77 68,78 76,77 82 C77 86,85 86,86 82 C87 75,87 67,86 60 Z" fill="url(#blkLeg)"/>
-          <!-- Head -->
           <path d="M84 40 C83 28,92 22,102 22 C112 22,118 30,117 39 C116 48,108 52,98 52 C89 52,85 48,84 40 Z" fill="url(#blkHead)"/>
-          <!-- Ears -->
           <path class="cat-ear-l" d="M88 26 L90 10 L99 22 Z" fill="url(#blkHead)"/>
           <path d="M101 22 L111 9 L114 27 Z" fill="url(#blkHead)"/>
           <path d="M90 24 L91.5 14 L97 22 Z" fill="#3a2f36"/>
           <path d="M104 22 L109.5 14 L112 25 Z" fill="#3a2f36"/>
-          <!-- Eye + glint -->
           <ellipse cx="107" cy="36" rx="3.4" ry="3" fill="#d4ff00"/>
           <ellipse cx="108" cy="36" rx="1.4" ry="2.2" fill="#0d0e14"/>
           <circle cx="106.5" cy="34.7" r=".8" fill="#fff"/>
-          <!-- Nose & whiskers -->
           <path d="M115 39 L118 40.5 L115 42 Z" fill="#e58c8a"/>
           <path d="M114 42 L124 41 M114 43.5 L123 45" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-linecap="round"/>
         </g>
       </g>
-      <!-- SLEEPING -->
       <g class="cat-sleep-group">
         <g class="sleep-breathe">
           <path class="sleep-tail" d="M36 78 C20 75,18 62,25 56 C32 50,42 56,42 62" fill="none" stroke="url(#blkBody)" stroke-width="9" stroke-linecap="round"/>
@@ -715,53 +231,36 @@ body::after{
     <svg class="cat-svg" viewBox="0 0 140 96">
       <defs>
         <radialGradient id="gryBody" cx="42%" cy="28%" r="74%">
-          <stop offset="0%" stop-color="#c8cdd6"/>
-          <stop offset="52%" stop-color="#8b919c"/>
-          <stop offset="100%" stop-color="#535761"/>
+          <stop offset="0%" stop-color="#c8cdd6"/><stop offset="52%" stop-color="#8b919c"/><stop offset="100%" stop-color="#535761"/>
         </radialGradient>
         <radialGradient id="gryHead" cx="38%" cy="26%" r="76%">
-          <stop offset="0%" stop-color="#d5dae2"/>
-          <stop offset="56%" stop-color="#9298a4"/>
-          <stop offset="100%" stop-color="#595e69"/>
+          <stop offset="0%" stop-color="#d5dae2"/><stop offset="56%" stop-color="#9298a4"/><stop offset="100%" stop-color="#595e69"/>
         </radialGradient>
         <radialGradient id="gryRuff" cx="50%" cy="35%" r="70%">
-          <stop offset="0%" stop-color="#eef0f5"/>
-          <stop offset="100%" stop-color="#b4bac4"/>
+          <stop offset="0%" stop-color="#eef0f5"/><stop offset="100%" stop-color="#b4bac4"/>
         </radialGradient>
       </defs>
-      <!-- WALKING -->
       <g class="cat-walk-group">
-        <!-- Back fluffy legs -->
         <path class="leg-b" d="M38 56 C36 66,35 74,37 80 C38 85,46 85,47 80 C48 73,48 64,48 56 Z" fill="#636873"/>
         <path class="leg-a" d="M84 56 C84 66,85 74,84 80 C84 85,93 85,94 80 C95 73,94 64,93 56 Z" fill="#636873"/>
-        <!-- Plume-like fluffy tail -->
         <path class="cat-tail" d="M36 50 C14 48,6 30,12 16 C16 8,28 10,30 20 C31 28,28 38,42 44 Z" fill="url(#gryBody)"/>
         <g class="cat-body-bob">
-          <!-- Organic fluffy body contour (no stacked circles) -->
           <path d="M29 52 C28 36,46 31,66 33 C82 34,98 40,99 52 C100 64,92 68,84 68 C78 68,75 66,68 68 C60 70,53 67,46 68 C37 69,29 63,29 52 Z" fill="url(#gryBody)"/>
-          <!-- Soft rim light -->
           <path d="M38 40 C52 34,70 34,88 40" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.6" stroke-linecap="round"/>
-          <!-- Front fluffy legs -->
           <path class="leg-a" d="M47 59 C45 68,44 76,46 82 C47 86,56 86,57 82 C58 75,57 66,57 59 Z" fill="url(#gryBody)"/>
           <path class="leg-b" d="M77 59 C77 68,78 76,77 82 C77 86,86 86,87 82 C88 75,88 66,87 59 Z" fill="url(#gryBody)"/>
-          <!-- Fluffy chest ruff -->
           <path d="M84 44 C82 52,85 60,94 61 C102 62,107 54,106 46 C105 40,90 38,84 44 Z" fill="url(#gryRuff)"/>
-          <!-- Head -->
           <path d="M83 38 C82 25,92 19,103 19 C114 19,120 28,119 38 C118 48,109 53,98 53 C88 53,84 47,83 38 Z" fill="url(#gryHead)"/>
-          <!-- Ears -->
           <path class="cat-ear-l" d="M86 24 L88 8 L98 20 Z" fill="url(#gryHead)"/>
           <path d="M101 20 L111 7 L115 25 Z" fill="url(#gryHead)"/>
           <path d="M89 22 L90.5 13 L96 20 Z" fill="#e6bfc6"/>
           <path d="M104 20 L109.5 12 L112.5 23 Z" fill="#e6bfc6"/>
-          <!-- Eye + glint -->
           <ellipse cx="108" cy="35" rx="3.4" ry="3.2" fill="#211812"/>
           <circle cx="106.8" cy="33.8" r="1" fill="#fff"/>
-          <!-- Nose & whiskers -->
           <path d="M116 38 L119 39.5 L116 41 Z" fill="#e58c8a"/>
           <path d="M115 41 L125 40 M115 42.5 L124 44" stroke="rgba(255,255,255,.55)" stroke-width="1" stroke-linecap="round"/>
         </g>
       </g>
-      <!-- SLEEPING -->
       <g class="cat-sleep-group">
         <g class="sleep-breathe">
           <path class="sleep-tail" d="M36 76 C18 76,14 58,24 50 C32 44,44 52,44 58" fill="none" stroke="url(#gryBody)" stroke-width="13" stroke-linecap="round"/>
@@ -776,28 +275,243 @@ body::after{
   </div>
 </div>
 
-<script>
+<script type="module">
+import * as THREE from "https://unpkg.com/three@0.169.0/build/three.module.js";
+
 const $ = s => document.querySelector(s);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-/* Anchor the full-height streetlamp cleanly from the sidewalk right up into the "i" in spill. */
+/* ---------------- THREE.JS 3D TOKYO CAFE & STREET ---------------- */
+const canvas = $("#stage3d");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b2136);
+scene.fog = new THREE.FogExp2(0x28273d, 0.022);
+
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 120);
+const defaultCam = { pos: new THREE.Vector3(0.4, 2.5, 13.8), target: new THREE.Vector3(0, 2.1, 0) };
+const peekCam    = { pos: new THREE.Vector3(-1.3, 1.9, 6.2),  target: new THREE.Vector3(-1.4, 1.7, -0.4) };
+let isPeeking = false;
+
+// Dusk lighting
+const hemi = new THREE.HemisphereLight(0x8899d6, 0x3b241c, 0.95);
+scene.add(hemi);
+
+const dirLight = new THREE.DirectionalLight(0xffb478, 1.35);
+dirLight.position.set(8, 12, 10);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(1024, 1024);
+scene.add(dirLight);
+
+const cafeWarmLight = new THREE.PointLight(0xffb65c, 9, 14, 1.6);
+cafeWarmLight.position.set(-1.3, 2.2, 1.1);
+scene.add(cafeWarmLight);
+
+const studioRedLight = new THREE.PointLight(0xff4c38, 4.5, 9, 1.8);
+studioRedLight.position.set(-1.3, 4.6, 0.4);
+scene.add(studioRedLight);
+
+const neonLight = new THREE.PointLight(0xd4ff00, 4.2, 11, 1.8);
+neonLight.position.set(5.4, 3.1, 1.6);
+scene.add(neonLight);
+
+// Materials
+const matAsphalt = new THREE.MeshStandardMaterial({ color: 0x20212b, roughness: 0.24, metalness: 0.35 });
+const matCurb    = new THREE.MeshStandardMaterial({ color: 0x454654, roughness: 0.72 });
+const matWall    = new THREE.MeshStandardMaterial({ color: 0x36241d, roughness: 0.85 });
+const matWood    = new THREE.MeshStandardMaterial({ color: 0x6b3e26, roughness: 0.65 });
+const matBoutique= new THREE.MeshStandardMaterial({ color: 0x222533, roughness: 0.78 });
+const matGlass   = new THREE.MeshStandardMaterial({
+  color: 0xffd28a, emissive: 0xff9b38, emissiveIntensity: 1.15, roughness: 0.15
+});
+const matStudio  = new THREE.MeshStandardMaterial({
+  color: 0xff7b66, emissive: 0xd93626, emissiveIntensity: 1.25, roughness: 0.2
+});
+const matNeon    = new THREE.MeshStandardMaterial({
+  color: 0xd4ff00, emissive: 0xd4ff00, emissiveIntensity: 1.9, roughness: 0.2
+});
+
+// Street & wet sidewalk
+const road = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), matAsphalt);
+road.rotation.x = -Math.PI / 2;
+road.position.set(0, -0.15, 6);
+road.receiveShadow = true;
+scene.add(road);
+
+const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(36, 0.32, 4.6), matCurb);
+sidewalk.position.set(0, 0.02, 1.1);
+sidewalk.receiveShadow = true;
+scene.add(sidewalk);
+
+// Striped awning texture
+function makeAwningTex(){
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 64;
+  const g = c.getContext("2d");
+  const stripes = 8;
+  for(let i = 0; i < stripes; i++){
+    g.fillStyle = i % 2 === 0 ? "#d9412b" : "#f2eadc";
+    g.fillRect((c.width / stripes) * i, 0, c.width / stripes + 1, c.height);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+// Main 3D Podcast Cafe
+const cafe = new THREE.Group();
+cafe.position.set(-1.3, 0.18, -0.8);
+
+const cafeBody = new THREE.Mesh(new THREE.BoxGeometry(6.4, 3.6, 3.4), matWall);
+cafeBody.position.set(0, 1.8, 0);
+cafeBody.castShadow = true; cafeBody.receiveShadow = true;
+cafe.add(cafeBody);
+
+// 2F Podcast Studio
+const cafe2F = new THREE.Mesh(new THREE.BoxGeometry(6.4, 1.7, 3.2), new THREE.MeshStandardMaterial({ color: 0x2b1c17, roughness: 0.85 }));
+cafe2F.position.set(0, 4.45, -0.1);
+cafe2F.castShadow = true;
+cafe.add(cafe2F);
+
+const studioWin = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.95, 0.12), matStudio);
+studioWin.position.set(0, 4.45, 1.52);
+cafe.add(studioWin);
+
+// Warm storefront windows & recessed open door
+const winL = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.75, 0.14), matGlass);
+winL.position.set(-1.45, 1.35, 1.68);
+cafe.add(winL);
+
+const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.35, 2.25, 0.25), matWood);
+doorFrame.position.set(1.35, 1.12, 1.66);
+cafe.add(doorFrame);
+
+const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.12, 2.05, 0.1), new THREE.MeshStandardMaterial({ color: 0x7c4629, roughness: 0.55 }));
+doorLeaf.position.set(0.84, 1.05, 1.72);
+doorLeaf.rotation.y = 0.55;
+cafe.add(doorLeaf);
+
+// Angled striped awning
+const awningMat = new THREE.MeshStandardMaterial({ map: makeAwningTex(), roughness: 0.72 });
+const awning = new THREE.Mesh(new THREE.BoxGeometry(6.65, 0.14, 1.45), awningMat);
+awning.position.set(0, 3.12, 2.15);
+awning.rotation.x = 0.36;
+awning.castShadow = true;
+cafe.add(awning);
+
+// Inside bar counter & pendant lights
+const bar = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.9, 0.8), matWood);
+bar.position.set(-1.4, 0.45, 0.9);
+cafe.add(bar);
+
+scene.add(cafe);
+
+// Street-Fashion Boutique (left)
+const boutique = new THREE.Group();
+boutique.position.set(-7.1, 0.18, -0.5);
+const bBody = new THREE.Mesh(new THREE.BoxGeometry(5.1, 3.3, 3.0), matBoutique);
+bBody.position.set(0, 1.65, 0);
+bBody.castShadow = true;
+boutique.add(bBody);
+
+const bWin = new THREE.Mesh(new THREE.BoxGeometry(4.1, 1.85, 0.14), new THREE.MeshStandardMaterial({
+  color: 0x3b3342, emissive: 0x7d586e, emissiveIntensity: 0.45, roughness: 0.2
+}));
+bWin.position.set(0, 1.35, 1.48);
+boutique.add(bWin);
+
+// Clothing racks outside boutique
+const rackColors = [0xd9412b, 0xf2eadc, 0x6c7850, 0x4c6d96];
+[-1.1, 1.1].forEach((rx, idx) => {
+  const barMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.3, 8), new THREE.MeshStandardMaterial({ color: 0xc8ccd6, metalness: 0.7, roughness: 0.3 }));
+  barMesh.rotation.z = Math.PI / 2;
+  barMesh.position.set(rx, 1.35, 2.25);
+  boutique.add(barMesh);
+  for(let g = -2; g <= 2; g++){
+    const shirt = new THREE.Mesh(
+      new THREE.BoxGeometry(0.16, 0.52, 0.32),
+      new THREE.MeshStandardMaterial({ color: rackColors[(idx + g + 4) % rackColors.length], roughness: 0.8 })
+    );
+    shirt.position.set(rx + g * 0.2, 1.05, 2.25);
+    boutique.add(shirt);
+  }
+});
+scene.add(boutique);
+
+// Neon accent strips (right)
+const neon1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.3, 0.18), matNeon);
+neon1.position.set(4.8, 3.2, 1.3);
+scene.add(neon1);
+
+// Background Tokyo blocks (no text)
+const bgBlocks = [
+  [-13, 4.5, -6, 5, 9, 5],
+  [5.5, 5.2, -5.5, 6, 10.5, 5],
+  [12.5, 4.2, -3.5, 5.5, 8.5, 5],
+  [-2.5, 6.5, -11, 14, 13, 6]
+];
+bgBlocks.forEach(([x,y,z,w,h,d]) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({ color: 0x1d2336, roughness: 0.9 }));
+  m.position.set(x,y,z);
+  scene.add(m);
+});
+
+// Floating warm dust/firefly motes
+const moteCount = 90;
+const motePos = new Float32Array(moteCount * 3);
+for(let i = 0; i < moteCount; i++){
+  motePos[i*3]   = (Math.random() - 0.5) * 24;
+  motePos[i*3+1] = 0.6 + Math.random() * 6.5;
+  motePos[i*3+2] = (Math.random() - 0.5) * 14;
+}
+const moteGeo = new THREE.BufferGeometry();
+moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ color: 0xffe4a3, size: 0.08, transparent: true, opacity: 0.55 }));
+scene.add(motes);
+
+// Controls
+let pointerX = 0, pointerY = 0;
+let orbitEnabled = true;
+addEventListener("pointermove", e => {
+  pointerX = (e.clientX / innerWidth - 0.5) * 2;
+  pointerY = (e.clientY / innerHeight - 0.5) * 2;
+}, { passive: true });
+
+$("#btnDoor").addEventListener("click", () => {
+  isPeeking = !isPeeking;
+  $("#btnDoor").classList.toggle("active", isPeeking);
+});
+$("#btnCam").addEventListener("click", () => {
+  orbitEnabled = !orbitEnabled;
+  $("#btnCam").classList.toggle("active", orbitEnabled);
+});
+
+// Align streetlamp pole from the "i" slot down to the bottom of the viewport
 function positionStreetLamp(){
   const slot = $("#iSlot").getBoundingClientRect();
-  const sidewalk = $("#sidewalk").getBoundingClientRect();
   const lamp = $("#streetLamp");
-  const lampLeft = slot.left + slot.width / 2;
-  const lampTop = slot.top + slot.height * 0.24;
-  const lampBottom = sidewalk.top + 14;
-  lamp.style.left = lampLeft + "px";
-  lamp.style.top = lampTop + "px";
-  lamp.style.height = Math.max(120, lampBottom - lampTop) + "px";
-  lamp.style.bottom = "auto";
+  const top = slot.top + slot.height * 0.24;
+  lamp.style.left = (slot.left + slot.width / 2) + "px";
+  lamp.style.top = top + "px";
+  lamp.style.height = Math.max(120, innerHeight - top + 10) + "px";
 }
-addEventListener("resize", positionStreetLamp);
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  positionStreetLamp();
+});
 document.fonts?.ready.then(positionStreetLamp);
 positionStreetLamp();
 
-/* Animated Cats: walking + idle to sleep */
+/* ---------------- CATS: WALKING + IDLE TO SLEEP ---------------- */
 const IDLE_MS = 8000;
 let lastActivity = Date.now();
 let catsSleeping = false;
@@ -815,17 +529,13 @@ function setCatsSleeping(sleep){
     c.el.setAttribute("aria-label", `${c.el.id === "catBlack" ? "Black" : "Gray fluffy"} cat (${sleep ? "sleeping" : "walking"})`);
   });
 }
-
 function wakeCats(){
   lastActivity = Date.now();
   if(catsSleeping) setCatsSleeping(false);
 }
+["pointermove","pointerdown","keydown","scroll","touchstart","wheel"].forEach(evt => addEventListener(evt, wakeCats, { passive: true }));
 
-["pointermove","pointerdown","keydown","scroll","touchstart","wheel"].forEach(evt=>{
-  addEventListener(evt, wakeCats, {passive:true});
-});
-
-cats.forEach(c=>{
+cats.forEach(c => {
   const bubble = c.el.querySelector(".cat-bubble");
   let sayTimer;
   const speak = () => {
@@ -833,7 +543,7 @@ cats.forEach(c=>{
     bubble.textContent = catsSleeping ? c.sleepMsg : c.msg;
     c.el.classList.add("say");
     clearTimeout(sayTimer);
-    sayTimer = setTimeout(()=>c.el.classList.remove("say"), 1400);
+    sayTimer = setTimeout(() => c.el.classList.remove("say"), 1400);
   };
   c.el.addEventListener("click", speak);
   c.el.addEventListener("keydown", e => {
@@ -841,18 +551,35 @@ cats.forEach(c=>{
   });
 });
 
+const lookAtVec = new THREE.Vector3();
 let lastFrame = performance.now();
-function tickCats(now){
+function animate(now){
   const dt = Math.min((now - lastFrame) / 1000, 0.05);
   lastFrame = now;
+  const t = now * 0.001;
 
+  // Camera 3D parallax / peek
+  const goal = isPeeking ? peekCam : defaultCam;
+  const ox = orbitEnabled && !calm ? pointerX * 1.45 : 0;
+  const oy = orbitEnabled && !calm ? -pointerY * 0.55 : 0;
+
+  camera.position.x += (goal.pos.x + ox - camera.position.x) * 0.05;
+  camera.position.y += (goal.pos.y + oy - camera.position.y) * 0.05;
+  camera.position.z += (goal.pos.z - camera.position.z) * 0.05;
+  lookAtVec.copy(goal.target);
+  camera.lookAt(lookAtVec);
+
+  // Subtle lamp & studio flicker
+  cafeWarmLight.intensity = 9 + Math.sin(t * 3.1) * 0.45;
+  studioRedLight.intensity = 4.2 + Math.sin(t * 1.9) * 0.8;
+  motes.rotation.y = t * 0.03;
+
+  // Cats
   if(!calm){
-    if(Date.now() - lastActivity > IDLE_MS){
-      setCatsSleeping(true);
-    }
+    if(Date.now() - lastActivity > IDLE_MS) setCatsSleeping(true);
     const minX = 16;
     const maxX = Math.max(minX + 40, innerWidth - 150);
-    cats.forEach(c=>{
+    cats.forEach(c => {
       if(!catsSleeping){
         c.x += c.dir * c.speed * dt;
         if(c.x >= maxX){ c.x = maxX; c.dir = -1; }
@@ -866,9 +593,11 @@ function tickCats(now){
     cats[1].el.style.transform = `translateX(${Math.max(120, innerWidth - 160)}px)`;
     cats[1].el.classList.add("face-left");
   }
-  requestAnimationFrame(tickCats);
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
 }
-requestAnimationFrame(tickCats);
+requestAnimationFrame(animate);
 </script>
 </body>
 </html>
