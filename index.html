@@ -17,15 +17,16 @@ body{font:16px/1.5 "Instrument Sans",sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--acid);outline-offset:3px}
 
-/* WebGL 3D Canvas */
-#stage3d{
-  position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:1;
-}
+#stage3d{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:1}
 
-/* Subtle film grain */
+/* Subtle painterly film grain & dusk vignette */
 body::after{
-  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.vignette{
+  position:fixed;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(ellipse 78% 68% at 50% 52%, transparent 52%, rgba(10,11,18,.62) 100%);
 }
 
 /* Hero Title */
@@ -34,23 +35,19 @@ body::after{
   font-family:"Instrument Serif",serif;font-weight:400;
   font-size:clamp(4.2rem,12.5vw,11.5rem);line-height:.84;letter-spacing:-.025em;
   color:#f7f0e4;
-  text-shadow:0 12px 34px rgba(0,0,0,.62),0 2px 0 rgba(10,10,16,.65);
+  text-shadow:0 12px 34px rgba(0,0,0,.68),0 2px 0 rgba(10,10,16,.7);
   pointer-events:none;
 }
 .hero-title .line-2{
   display:flex;align-items:baseline;margin-left:.62em;font-style:italic;
-  color:#ffdfb0;text-shadow:0 10px 36px rgba(0,0,0,.7),0 0 26px rgba(255,190,107,.28);
+  color:#ffdfb0;text-shadow:0 10px 36px rgba(0,0,0,.74),0 0 26px rgba(255,190,107,.3);
 }
 .i-slot{display:inline-block;width:.19em;height:.5em;margin:0 .04em;position:relative}
 
 /* Full-height streetlamp aligned to dot the "i" in spill. */
-.streetlamp-full{
-  position:fixed;left:50%;top:0;width:10px;transform:translateX(-50%);
-  z-index:24;pointer-events:none;
-}
+.streetlamp-full{position:fixed;left:50%;top:0;width:10px;transform:translateX(-50%);z-index:24;pointer-events:none}
 .lamp-pole{
-  position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);
-  width:9px;border-radius:4px;
+  position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:9px;border-radius:4px;
   background:linear-gradient(90deg,#0d0e14 0%,#3a3e4d 40%,#52576b 52%,#191c26 82%,#0b0c11 100%);
   box-shadow:6px 0 18px rgba(0,0,0,.55);
 }
@@ -73,7 +70,7 @@ body::after{
   filter:blur(5px);
 }
 
-/* Subtle interactive hint */
+/* HUD */
 .hud{
   position:fixed;right:3.5vw;top:4vh;z-index:26;
   display:flex;gap:.5rem;align-items:center;
@@ -81,7 +78,7 @@ body::after{
 }
 .hud button{
   padding:.45rem .8rem;border-radius:999px;
-  background:rgba(13,14,20,.72);border:1px solid rgba(244,236,223,.25);
+  background:rgba(13,14,20,.74);border:1px solid rgba(244,236,223,.25);
   backdrop-filter:blur(6px);transition:.2s;
 }
 .hud button:hover,.hud button.active{border-color:var(--acid);color:var(--acid)}
@@ -93,8 +90,7 @@ body::after{
 }
 .cat-shadow{
   position:absolute;left:18%;right:14%;bottom:6px;height:12px;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(0,0,0,.68) 0%,transparent 74%);
-  pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.68) 0%,transparent 74%);pointer-events:none;
 }
 .cat-flip{width:100%;height:100%;transition:transform .25s ease}
 .cat-actor.face-left .cat-flip{transform:scaleX(-1)}
@@ -117,16 +113,12 @@ body::after{
   position:absolute;top:-22px;left:50%;transform:translateX(-50%) scale(.85);
   background:var(--paper);color:var(--ink);border:2px solid var(--ink);
   box-shadow:0 6px 14px rgba(0,0,0,.45);padding:2px 10px;border-radius:999px;
-  font:600 18px/1.1 Caveat,cursive;white-space:nowrap;opacity:0;pointer-events:none;
-  transition:opacity .2s,transform .2s;
+  font:600 18px/1.1 Caveat,cursive;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
 }
 .cat-actor.say .cat-bubble{opacity:1;transform:translateX(-50%) scale(1)}
 .zzz-wrap{position:absolute;top:-8px;right:18px;pointer-events:none;opacity:0;transition:opacity .35s}
 .cat-actor.sleeping .zzz-wrap{opacity:1}
-.zzz{
-  position:absolute;font:700 16px/1 Caveat,cursive;color:var(--acid);
-  text-shadow:0 2px 6px rgba(0,0,0,.85);opacity:0;
-}
+.zzz{position:absolute;font:700 16px/1 Caveat,cursive;color:var(--acid);text-shadow:0 2px 6px rgba(0,0,0,.85);opacity:0}
 .cat-actor.sleeping .zzz-1{animation:floatZ 2.6s ease-in-out infinite}
 .cat-actor.sleeping .zzz-2{animation:floatZ 2.6s ease-in-out .85s infinite;left:9px;font-size:20px}
 .cat-actor.sleeping .zzz-3{animation:floatZ 2.6s ease-in-out 1.7s infinite;left:19px;font-size:24px}
@@ -140,18 +132,18 @@ body::after{
 @keyframes sleepTail{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
 @keyframes floatZ{0%{transform:translate(0,6px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translate(10px,-34px) scale(1.15);opacity:0}}
 
-@media(max-width:768px){
-  .cat-actor{width:104px;height:74px;bottom:4.4vh}
-}
+@media(max-width:768px){.cat-actor{width:104px;height:74px;bottom:4.4vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <canvas id="stage3d"></canvas>
+<div class="vignette" aria-hidden="true"></div>
 
 <div class="hud">
-  <button id="btnDoor" type="button">Peek Inside</button>
+  <button id="btnDoor" type="button">Toggle Door</button>
+  <button id="btnPeek" type="button">Peek Inside</button>
   <button id="btnCam" type="button" class="active">3D Orbit</button>
 </div>
 
@@ -171,21 +163,14 @@ body::after{
 
 <!-- 1. 3D-SHADED BLACK CAT -->
 <div class="cat-actor" id="catBlack" role="button" tabindex="0" aria-label="Black cat">
-  <div class="cat-shadow"></div>
-  <div class="cat-bubble">meow!</div>
+  <div class="cat-shadow"></div><div class="cat-bubble">meow!</div>
   <div class="zzz-wrap"><span class="zzz zzz-1">z</span><span class="zzz zzz-2">z</span><span class="zzz zzz-3">Z</span></div>
   <div class="cat-flip">
     <svg class="cat-svg" viewBox="0 0 140 96">
       <defs>
-        <radialGradient id="blkBody" cx="40%" cy="30%" r="72%">
-          <stop offset="0%" stop-color="#3a3d4d"/><stop offset="48%" stop-color="#191b24"/><stop offset="100%" stop-color="#0b0c10"/>
-        </radialGradient>
-        <radialGradient id="blkHead" cx="38%" cy="28%" r="75%">
-          <stop offset="0%" stop-color="#444859"/><stop offset="55%" stop-color="#181a22"/><stop offset="100%" stop-color="#0a0b0f"/>
-        </radialGradient>
-        <linearGradient id="blkLeg" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#2c2f3b"/><stop offset="100%" stop-color="#0e0f14"/>
-        </linearGradient>
+        <radialGradient id="blkBody" cx="40%" cy="30%" r="72%"><stop offset="0%" stop-color="#3a3d4d"/><stop offset="48%" stop-color="#191b24"/><stop offset="100%" stop-color="#0b0c10"/></radialGradient>
+        <radialGradient id="blkHead" cx="38%" cy="28%" r="75%"><stop offset="0%" stop-color="#444859"/><stop offset="55%" stop-color="#181a22"/><stop offset="100%" stop-color="#0a0b0f"/></radialGradient>
+        <linearGradient id="blkLeg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2c2f3b"/><stop offset="100%" stop-color="#0e0f14"/></linearGradient>
       </defs>
       <g class="cat-walk-group">
         <path class="leg-b" d="M40 58 C38 66,37 74,38 80 C38 84,45 84,46 80 C47 73,47 65,48 58 Z" fill="#0f1016"/>
@@ -199,46 +184,33 @@ body::after{
           <path d="M84 40 C83 28,92 22,102 22 C112 22,118 30,117 39 C116 48,108 52,98 52 C89 52,85 48,84 40 Z" fill="url(#blkHead)"/>
           <path class="cat-ear-l" d="M88 26 L90 10 L99 22 Z" fill="url(#blkHead)"/>
           <path d="M101 22 L111 9 L114 27 Z" fill="url(#blkHead)"/>
-          <path d="M90 24 L91.5 14 L97 22 Z" fill="#3a2f36"/>
-          <path d="M104 22 L109.5 14 L112 25 Z" fill="#3a2f36"/>
-          <ellipse cx="107" cy="36" rx="3.4" ry="3" fill="#d4ff00"/>
-          <ellipse cx="108" cy="36" rx="1.4" ry="2.2" fill="#0d0e14"/>
-          <circle cx="106.5" cy="34.7" r=".8" fill="#fff"/>
+          <path d="M90 24 L91.5 14 L97 22 Z" fill="#3a2f36"/><path d="M104 22 L109.5 14 L112 25 Z" fill="#3a2f36"/>
+          <ellipse cx="107" cy="36" rx="3.4" ry="3" fill="#d4ff00"/><ellipse cx="108" cy="36" rx="1.4" ry="2.2" fill="#0d0e14"/><circle cx="106.5" cy="34.7" r=".8" fill="#fff"/>
           <path d="M115 39 L118 40.5 L115 42 Z" fill="#e58c8a"/>
           <path d="M114 42 L124 41 M114 43.5 L123 45" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-linecap="round"/>
         </g>
       </g>
-      <g class="cat-sleep-group">
-        <g class="sleep-breathe">
-          <path class="sleep-tail" d="M36 78 C20 75,18 62,25 56 C32 50,42 56,42 62" fill="none" stroke="url(#blkBody)" stroke-width="9" stroke-linecap="round"/>
-          <path d="M30 72 C30 52,52 46,74 48 C96 50,112 58,112 72 C112 82,92 84,70 84 C46 84,30 82,30 72 Z" fill="url(#blkBody)"/>
-          <path d="M78 65 C77 53,86 47,96 47 C106 47,113 54,112 64 C111 73,102 76,92 76 C83 76,78 72,78 65 Z" fill="url(#blkHead)"/>
-          <path d="M82 51 L84 38 L93 48 Z" fill="url(#blkHead)"/>
-          <path d="M96 48 L105 38 L108 52 Z" fill="url(#blkHead)"/>
-          <path d="M94 64 Q99 67 104 64" fill="none" stroke="#d4ff00" stroke-width="1.9" stroke-linecap="round"/>
-        </g>
-      </g>
+      <g class="cat-sleep-group"><g class="sleep-breathe">
+        <path class="sleep-tail" d="M36 78 C20 75,18 62,25 56 C32 50,42 56,42 62" fill="none" stroke="url(#blkBody)" stroke-width="9" stroke-linecap="round"/>
+        <path d="M30 72 C30 52,52 46,74 48 C96 50,112 58,112 72 C112 82,92 84,70 84 C46 84,30 82,30 72 Z" fill="url(#blkBody)"/>
+        <path d="M78 65 C77 53,86 47,96 47 C106 47,113 54,112 64 C111 73,102 76,92 76 C83 76,78 72,78 65 Z" fill="url(#blkHead)"/>
+        <path d="M82 51 L84 38 L93 48 Z" fill="url(#blkHead)"/><path d="M96 48 L105 38 L108 52 Z" fill="url(#blkHead)"/>
+        <path d="M94 64 Q99 67 104 64" fill="none" stroke="#d4ff00" stroke-width="1.9" stroke-linecap="round"/>
+      </g></g>
     </svg>
   </div>
 </div>
 
 <!-- 2. 3D-SHADED FLUFFY GRAY CAT -->
 <div class="cat-actor" id="catGray" role="button" tabindex="0" aria-label="Gray fluffy cat">
-  <div class="cat-shadow"></div>
-  <div class="cat-bubble">purr~</div>
+  <div class="cat-shadow"></div><div class="cat-bubble">purr~</div>
   <div class="zzz-wrap"><span class="zzz zzz-1">z</span><span class="zzz zzz-2">z</span><span class="zzz zzz-3">Z</span></div>
   <div class="cat-flip">
     <svg class="cat-svg" viewBox="0 0 140 96">
       <defs>
-        <radialGradient id="gryBody" cx="42%" cy="28%" r="74%">
-          <stop offset="0%" stop-color="#c8cdd6"/><stop offset="52%" stop-color="#8b919c"/><stop offset="100%" stop-color="#535761"/>
-        </radialGradient>
-        <radialGradient id="gryHead" cx="38%" cy="26%" r="76%">
-          <stop offset="0%" stop-color="#d5dae2"/><stop offset="56%" stop-color="#9298a4"/><stop offset="100%" stop-color="#595e69"/>
-        </radialGradient>
-        <radialGradient id="gryRuff" cx="50%" cy="35%" r="70%">
-          <stop offset="0%" stop-color="#eef0f5"/><stop offset="100%" stop-color="#b4bac4"/>
-        </radialGradient>
+        <radialGradient id="gryBody" cx="42%" cy="28%" r="74%"><stop offset="0%" stop-color="#c8cdd6"/><stop offset="52%" stop-color="#8b919c"/><stop offset="100%" stop-color="#535761"/></radialGradient>
+        <radialGradient id="gryHead" cx="38%" cy="26%" r="76%"><stop offset="0%" stop-color="#d5dae2"/><stop offset="56%" stop-color="#9298a4"/><stop offset="100%" stop-color="#595e69"/></radialGradient>
+        <radialGradient id="gryRuff" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#eef0f5"/><stop offset="100%" stop-color="#b4bac4"/></radialGradient>
       </defs>
       <g class="cat-walk-group">
         <path class="leg-b" d="M38 56 C36 66,35 74,37 80 C38 85,46 85,47 80 C48 73,48 64,48 56 Z" fill="#636873"/>
@@ -251,26 +223,20 @@ body::after{
           <path class="leg-b" d="M77 59 C77 68,78 76,77 82 C77 86,86 86,87 82 C88 75,88 66,87 59 Z" fill="url(#gryBody)"/>
           <path d="M84 44 C82 52,85 60,94 61 C102 62,107 54,106 46 C105 40,90 38,84 44 Z" fill="url(#gryRuff)"/>
           <path d="M83 38 C82 25,92 19,103 19 C114 19,120 28,119 38 C118 48,109 53,98 53 C88 53,84 47,83 38 Z" fill="url(#gryHead)"/>
-          <path class="cat-ear-l" d="M86 24 L88 8 L98 20 Z" fill="url(#gryHead)"/>
-          <path d="M101 20 L111 7 L115 25 Z" fill="url(#gryHead)"/>
-          <path d="M89 22 L90.5 13 L96 20 Z" fill="#e6bfc6"/>
-          <path d="M104 20 L109.5 12 L112.5 23 Z" fill="#e6bfc6"/>
-          <ellipse cx="108" cy="35" rx="3.4" ry="3.2" fill="#211812"/>
-          <circle cx="106.8" cy="33.8" r="1" fill="#fff"/>
+          <path class="cat-ear-l" d="M86 24 L88 8 L98 20 Z" fill="url(#gryHead)"/><path d="M101 20 L111 7 L115 25 Z" fill="url(#gryHead)"/>
+          <path d="M89 22 L90.5 13 L96 20 Z" fill="#e6bfc6"/><path d="M104 20 L109.5 12 L112.5 23 Z" fill="#e6bfc6"/>
+          <ellipse cx="108" cy="35" rx="3.4" ry="3.2" fill="#211812"/><circle cx="106.8" cy="33.8" r="1" fill="#fff"/>
           <path d="M116 38 L119 39.5 L116 41 Z" fill="#e58c8a"/>
           <path d="M115 41 L125 40 M115 42.5 L124 44" stroke="rgba(255,255,255,.55)" stroke-width="1" stroke-linecap="round"/>
         </g>
       </g>
-      <g class="cat-sleep-group">
-        <g class="sleep-breathe">
-          <path class="sleep-tail" d="M36 76 C18 76,14 58,24 50 C32 44,44 52,44 58" fill="none" stroke="url(#gryBody)" stroke-width="13" stroke-linecap="round"/>
-          <path d="M28 70 C28 48,50 42,74 44 C98 46,114 56,114 70 C114 82,92 84,68 84 C44 84,28 82,28 70 Z" fill="url(#gryBody)"/>
-          <path d="M77 63 C76 50,86 44,97 44 C108 44,115 52,114 62 C113 72,103 76,92 76 C82 76,77 71,77 63 Z" fill="url(#gryHead)"/>
-          <path d="M81 49 L83 35 L93 46 Z" fill="url(#gryHead)"/>
-          <path d="M96 46 L106 35 L109 50 Z" fill="url(#gryHead)"/>
-          <path d="M94 63 Q99 66 104 63" fill="none" stroke="#211812" stroke-width="1.9" stroke-linecap="round"/>
-        </g>
-      </g>
+      <g class="cat-sleep-group"><g class="sleep-breathe">
+        <path class="sleep-tail" d="M36 76 C18 76,14 58,24 50 C32 44,44 52,44 58" fill="none" stroke="url(#gryBody)" stroke-width="13" stroke-linecap="round"/>
+        <path d="M28 70 C28 48,50 42,74 44 C98 46,114 56,114 70 C114 82,92 84,68 84 C44 84,28 82,28 70 Z" fill="url(#gryBody)"/>
+        <path d="M77 63 C76 50,86 44,97 44 C108 44,115 52,114 62 C113 72,103 76,92 76 C82 76,77 71,77 63 Z" fill="url(#gryHead)"/>
+        <path d="M81 49 L83 35 L93 46 Z" fill="url(#gryHead)"/><path d="M96 46 L106 35 L109 50 Z" fill="url(#gryHead)"/>
+        <path d="M94 63 Q99 66 104 63" fill="none" stroke="#211812" stroke-width="1.9" stroke-linecap="round"/>
+      </g></g>
     </svg>
   </div>
 </div>
@@ -281,7 +247,7 @@ import * as THREE from "https://unpkg.com/three@0.169.0/build/three.module.js";
 const $ = s => document.querySelector(s);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-/* ---------------- THREE.JS 3D TOKYO CAFE & STREET ---------------- */
+/* ---------------- THREE.JS PAINTERLY DUSK 3D STREET ---------------- */
 const canvas = $("#stage3d");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -289,194 +255,396 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.15;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x1b2136);
-scene.fog = new THREE.FogExp2(0x28273d, 0.022);
+scene.fog = new THREE.FogExp2(0x27243b, 0.018);
 
-const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 120);
-const defaultCam = { pos: new THREE.Vector3(0.4, 2.5, 13.8), target: new THREE.Vector3(0, 2.1, 0) };
-const peekCam    = { pos: new THREE.Vector3(-1.3, 1.9, 6.2),  target: new THREE.Vector3(-1.4, 1.7, -0.4) };
+// Dusk sky dome with painterly twilight gradient
+const skyCanvas = document.createElement("canvas");
+skyCanvas.width = 32; skyCanvas.height = 256;
+const sctx = skyCanvas.getContext("2d");
+const sgrad = sctx.createLinearGradient(0, 0, 0, 256);
+sgrad.addColorStop(0.0, "#141a2e");
+sgrad.addColorStop(0.45, "#33395c");
+sgrad.addColorStop(0.75, "#7d5b6e");
+sgrad.addColorStop(1.0, "#c88869");
+sctx.fillStyle = sgrad;
+sctx.fillRect(0, 0, 32, 256);
+const skyTex = new THREE.CanvasTexture(skyCanvas);
+const skyDome = new THREE.Mesh(
+  new THREE.SphereGeometry(65, 24, 24),
+  new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+);
+scene.add(skyDome);
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 140);
+const defaultCam = { pos: new THREE.Vector3(0.3, 2.35, 13.4), target: new THREE.Vector3(-0.3, 2.15, 0) };
+const peekCam    = { pos: new THREE.Vector3(0.85, 1.75, 5.2),  target: new THREE.Vector3(0.35, 1.55, -0.4) };
 let isPeeking = false;
+let doorOpenTarget = 0.72; // 0 = closed, 1 = wide open
+let doorOpenCurrent = 0.72;
 
-// Dusk lighting
-const hemi = new THREE.HemisphereLight(0x8899d6, 0x3b241c, 0.95);
-scene.add(hemi);
-
-const dirLight = new THREE.DirectionalLight(0xffb478, 1.35);
-dirLight.position.set(8, 12, 10);
+// Lighting matching the dusk warmth + neon bloom
+scene.add(new THREE.HemisphereLight(0x95a4dc, 0x3b2219, 0.95));
+const dirLight = new THREE.DirectionalLight(0xffb578, 1.25);
+dirLight.position.set(7, 11, 9);
 dirLight.castShadow = true;
 dirLight.shadow.mapSize.set(1024, 1024);
 scene.add(dirLight);
 
-const cafeWarmLight = new THREE.PointLight(0xffb65c, 9, 14, 1.6);
-cafeWarmLight.position.set(-1.3, 2.2, 1.1);
+const cafeWarmLight = new THREE.PointLight(0xffb459, 10, 14, 1.5);
+cafeWarmLight.position.set(-0.6, 1.9, 1.4);
 scene.add(cafeWarmLight);
 
-const studioRedLight = new THREE.PointLight(0xff4c38, 4.5, 9, 1.8);
-studioRedLight.position.set(-1.3, 4.6, 0.4);
+const studioRedLight = new THREE.PointLight(0xff523d, 5.5, 10, 1.7);
+studioRedLight.position.set(-1.3, 4.4, 1.2);
 scene.add(studioRedLight);
 
-const neonLight = new THREE.PointLight(0xd4ff00, 4.2, 11, 1.8);
-neonLight.position.set(5.4, 3.1, 1.6);
-scene.add(neonLight);
+const neonPinkLight = new THREE.PointLight(0xff6eb8, 4.5, 11, 1.8);
+neonPinkLight.position.set(-5.2, 2.7, 1.8);
+scene.add(neonPinkLight);
 
-// Materials
-const matAsphalt = new THREE.MeshStandardMaterial({ color: 0x20212b, roughness: 0.24, metalness: 0.35 });
-const matCurb    = new THREE.MeshStandardMaterial({ color: 0x454654, roughness: 0.72 });
-const matWall    = new THREE.MeshStandardMaterial({ color: 0x36241d, roughness: 0.85 });
-const matWood    = new THREE.MeshStandardMaterial({ color: 0x6b3e26, roughness: 0.65 });
-const matBoutique= new THREE.MeshStandardMaterial({ color: 0x222533, roughness: 0.78 });
-const matGlass   = new THREE.MeshStandardMaterial({
-  color: 0xffd28a, emissive: 0xff9b38, emissiveIntensity: 1.15, roughness: 0.15
-});
-const matStudio  = new THREE.MeshStandardMaterial({
-  color: 0xff7b66, emissive: 0xd93626, emissiveIntensity: 1.25, roughness: 0.2
-});
-const matNeon    = new THREE.MeshStandardMaterial({
-  color: 0xd4ff00, emissive: 0xd4ff00, emissiveIntensity: 1.9, roughness: 0.2
-});
+const neonCyanLight = new THREE.PointLight(0x63e8ff, 3.8, 11, 1.8);
+neonCyanLight.position.set(-7.6, 2.7, 1.8);
+scene.add(neonCyanLight);
 
-// Street & wet sidewalk
-const road = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), matAsphalt);
-road.rotation.x = -Math.PI / 2;
-road.position.set(0, -0.15, 6);
-road.receiveShadow = true;
-scene.add(road);
-
-const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(36, 0.32, 4.6), matCurb);
-sidewalk.position.set(0, 0.02, 1.1);
-sidewalk.receiveShadow = true;
-scene.add(sidewalk);
-
-// Striped awning texture
-function makeAwningTex(){
+/* Procedural painterly texture helpers (no text, rich brushwork & weathering) */
+function makePlasterTex(baseHex, stainHex){
   const c = document.createElement("canvas");
-  c.width = 256; c.height = 64;
+  c.width = 512; c.height = 512;
   const g = c.getContext("2d");
-  const stripes = 8;
-  for(let i = 0; i < stripes; i++){
-    g.fillStyle = i % 2 === 0 ? "#d9412b" : "#f2eadc";
-    g.fillRect((c.width / stripes) * i, 0, c.width / stripes + 1, c.height);
+  g.fillStyle = baseHex;
+  g.fillRect(0, 0, 512, 512);
+  for(let i = 0; i < 420; i++){
+    const x = Math.random() * 512, y = Math.random() * 512, r = 12 + Math.random() * 68;
+    const gr = g.createRadialGradient(x, y, 2, x, y, r);
+    gr.addColorStop(0, i % 3 === 0 ? stainHex : "rgba(255,232,205,0.05)");
+    gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+  // Fine brush strokes
+  for(let i = 0; i < 1200; i++){
+    g.strokeStyle = i % 2 ? "rgba(20,12,10,0.07)" : "rgba(255,240,220,0.05)";
+    g.lineWidth = 1 + Math.random() * 2;
+    const x = Math.random() * 512, y = Math.random() * 512;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (Math.random() - .5) * 28, y + (Math.random() - .5) * 8); g.stroke();
   }
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   return tex;
 }
 
-// Main 3D Podcast Cafe
+function makeTileRoofTex(){
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 128;
+  const g = c.getContext("2d");
+  g.fillStyle = "#222536";
+  g.fillRect(0, 0, 512, 128);
+  const cols = 28;
+  for(let i = 0; i < cols; i++){
+    const x = (512 / cols) * i;
+    const gr = g.createLinearGradient(x, 0, x + 512 / cols, 0);
+    gr.addColorStop(0, "#151824");
+    gr.addColorStop(0.45, "#4c5473");
+    gr.addColorStop(1, "#181b29");
+    g.fillStyle = gr;
+    g.beginPath();
+    g.roundRect(x + 1, 4, 512 / cols - 2, 120, [10, 10, 4, 4]);
+    g.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 1);
+  return tex;
+}
+
+function makeAwningTex(){
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 128;
+  const g = c.getContext("2d");
+  const stripes = 14;
+  for(let i = 0; i < stripes; i++){
+    g.fillStyle = i % 2 === 0 ? "#c44536" : "#e9dfd0";
+    g.fillRect((512 / stripes) * i, 0, 512 / stripes + 1, 128);
+  }
+  // Fabric fold shading & dusk bloom
+  const shade = g.createLinearGradient(0, 0, 0, 128);
+  shade.addColorStop(0, "rgba(18,12,18,0.32)");
+  shade.addColorStop(0.5, "rgba(255,220,175,0.08)");
+  shade.addColorStop(1, "rgba(15,10,12,0.45)");
+  g.fillStyle = shade;
+  g.fillRect(0, 0, 512, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+function makeWetRoadTex(){
+  const c = document.createElement("canvas");
+  c.width = 1024; c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#1d1e29";
+  g.fillRect(0, 0, 1024, 512);
+  // Warm cafe & neon puddles
+  const pools = [
+    [470, 110, 220, 70, "rgba(255,176,92,0.34)"],
+    [240, 145, 190, 55, "rgba(255,112,185,0.22)"],
+    [130, 160, 140, 48, "rgba(99,232,255,0.18)"],
+    [640, 180, 260, 85, "rgba(255,196,128,0.22)"]
+  ];
+  pools.forEach(([x,y,rx,ry,col]) => {
+    const gr = g.createRadialGradient(x,y,8,x,y,rx);
+    gr.addColorStop(0, col);
+    gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.save(); g.translate(x,y); g.scale(1, ry/rx);
+    g.fillStyle = gr; g.beginPath(); g.arc(0,0,rx,0,Math.PI*2); g.fill(); g.restore();
+  });
+  const tex = new THREE.CanvasTexture(c);
+  return tex;
+}
+
+function makeCafeWindowTex(){
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 256;
+  const g = c.getContext("2d");
+  const bg = g.createLinearGradient(0, 0, 0, 256);
+  bg.addColorStop(0, "#ffe4ad");
+  bg.addColorStop(0.55, "#e69f4c");
+  bg.addColorStop(1, "#6b3719");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, 512, 256);
+  // Soft interior shelves & espresso silhouette
+  g.fillStyle = "rgba(56,28,14,0.45)";
+  g.fillRect(24, 34, 110, 10);
+  g.fillRect(24, 78, 110, 8);
+  g.fillRect(0, 198, 512, 58);
+  // Pendant lamp halos
+  [145, 365].forEach(px => {
+    const gr = g.createRadialGradient(px, 68, 4, px, 68, 72);
+    gr.addColorStop(0, "rgba(255,250,224,0.95)");
+    gr.addColorStop(1, "rgba(255,180,80,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(px, 68, 72, 0, Math.PI*2); g.fill();
+  });
+  // Diagonal glass reflection & rain streaks
+  g.fillStyle = "rgba(255,255,255,0.14)";
+  g.beginPath(); g.moveTo(60,0); g.lineTo(150,0); g.lineTo(75,256); g.lineTo(-15,256); g.closePath(); g.fill();
+  return new THREE.CanvasTexture(c);
+}
+
+// Ground & wet asphalt
+const road = new THREE.Mesh(
+  new THREE.PlaneGeometry(54, 24),
+  new THREE.MeshStandardMaterial({ map: makeWetRoadTex(), roughness: 0.22, metalness: 0.35 })
+);
+road.rotation.x = -Math.PI / 2;
+road.position.set(0, -0.22, 4.4);
+road.receiveShadow = true;
+scene.add(road);
+
+const curb = new THREE.Mesh(
+  new THREE.BoxGeometry(28, 0.28, 3.6),
+  new THREE.MeshStandardMaterial({ map: makePlasterTex("#5d5966", "rgba(20,16,24,0.32)"), roughness: 0.78 })
+);
+curb.position.set(0, -0.02, 0.6);
+curb.receiveShadow = true;
+scene.add(curb);
+
+// Shared architectural materials
+const plasterCafe = new THREE.MeshStandardMaterial({ map: makePlasterTex("#8d7968", "rgba(38,24,18,0.32)"), roughness: 0.88 });
+const plasterShop = new THREE.MeshStandardMaterial({ map: makePlasterTex("#7e736b", "rgba(26,22,34,0.34)"), roughness: 0.88 });
+const woodDark    = new THREE.MeshStandardMaterial({ color: 0x4c2b1a, roughness: 0.68 });
+const roofMat     = new THREE.MeshStandardMaterial({ map: makeTileRoofTex(), roughness: 0.62, metalness: 0.15 });
+
+function addTiledEave(parent, width, depth, y, z, tilt = 0.26){
+  const eave = new THREE.Mesh(new THREE.BoxGeometry(width, 0.24, depth), roofMat);
+  eave.position.set(0, y, z);
+  eave.rotation.x = tilt;
+  eave.castShadow = true;
+  parent.add(eave);
+}
+
+/* ---------------- 1. PODCAST CAFE (CENTER-RIGHT) ---------------- */
 const cafe = new THREE.Group();
-cafe.position.set(-1.3, 0.18, -0.8);
+cafe.position.set(1.3, 0.12, -0.8);
 
-const cafeBody = new THREE.Mesh(new THREE.BoxGeometry(6.4, 3.6, 3.4), matWall);
-cafeBody.position.set(0, 1.8, 0);
-cafeBody.castShadow = true; cafeBody.receiveShadow = true;
-cafe.add(cafeBody);
+const cafe1F = new THREE.Mesh(new THREE.BoxGeometry(6.2, 3.2, 3.1), plasterCafe);
+cafe1F.position.set(0, 1.6, 0);
+cafe1F.castShadow = true; cafe1F.receiveShadow = true;
+cafe.add(cafe1F);
 
-// 2F Podcast Studio
-const cafe2F = new THREE.Mesh(new THREE.BoxGeometry(6.4, 1.7, 3.2), new THREE.MeshStandardMaterial({ color: 0x2b1c17, roughness: 0.85 }));
-cafe2F.position.set(0, 4.45, -0.1);
-cafe2F.castShadow = true;
-cafe.add(cafe2F);
+// Brick wainscoting base
+const brick = new THREE.Mesh(new THREE.BoxGeometry(6.26, 0.68, 3.16), new THREE.MeshStandardMaterial({ color: 0x5c3024, roughness: 0.85 }));
+brick.position.set(0, 0.34, 0.02);
+cafe.add(brick);
 
-const studioWin = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.95, 0.12), matStudio);
-studioWin.position.set(0, 4.45, 1.52);
-cafe.add(studioWin);
+// Timber beams
+[-3.05, 0.2, 3.05].forEach(bx => {
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.2, 3.18), woodDark);
+  beam.position.set(bx, 1.6, 0.02);
+  cafe.add(beam);
+});
 
-// Warm storefront windows & recessed open door
-const winL = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.75, 0.14), matGlass);
-winL.position.set(-1.45, 1.35, 1.68);
-cafe.add(winL);
+// Cafe window with painterly glow
+const cafeWin = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.75, 1.55),
+  new THREE.MeshStandardMaterial({ map: makeCafeWindowTex(), emissive: 0xffa640, emissiveMap: makeCafeWindowTex(), emissiveIntensity: 0.72, roughness: 0.18 })
+);
+cafeWin.position.set(-1.42, 1.62, 1.58);
+cafe.add(cafeWin);
 
-const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.35, 2.25, 0.25), matWood);
-doorFrame.position.set(1.35, 1.12, 1.66);
-cafe.add(doorFrame);
+// Hinged wooden cafe door (animates open/close!)
+const doorPivot = new THREE.Group();
+doorPivot.position.set(0.76, 0.05, 1.56);
+const doorPanel = new THREE.Mesh(
+  new THREE.BoxGeometry(1.12, 2.28, 0.1),
+  new THREE.MeshStandardMaterial({ color: 0x6f3f24, roughness: 0.52 })
+);
+doorPanel.position.set(0.56, 1.14, 0);
+doorPanel.castShadow = true;
+doorPivot.add(doorPanel);
 
-const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.12, 2.05, 0.1), new THREE.MeshStandardMaterial({ color: 0x7c4629, roughness: 0.55 }));
-doorLeaf.position.set(0.84, 1.05, 1.72);
-doorLeaf.rotation.y = 0.55;
-cafe.add(doorLeaf);
+const doorGlass = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.76, 1.25),
+  new THREE.MeshStandardMaterial({ color: 0xffdfa2, emissive: 0xffa640, emissiveIntensity: 0.85, transparent: true, opacity: 0.88 })
+);
+doorGlass.position.set(0.56, 1.38, 0.06);
+doorPivot.add(doorGlass);
+cafe.add(doorPivot);
 
-// Angled striped awning
-const awningMat = new THREE.MeshStandardMaterial({ map: makeAwningTex(), roughness: 0.72 });
-const awning = new THREE.Mesh(new THREE.BoxGeometry(6.65, 0.14, 1.45), awningMat);
-awning.position.set(0, 3.12, 2.15);
-awning.rotation.x = 0.36;
+// Striped awning
+const awning = new THREE.Mesh(
+  new THREE.BoxGeometry(6.1, 0.12, 1.38),
+  new THREE.MeshStandardMaterial({ map: makeAwningTex(), roughness: 0.78 })
+);
+awning.position.set(0, 2.75, 2.02);
+awning.rotation.x = 0.34;
 awning.castShadow = true;
 cafe.add(awning);
 
-// Inside bar counter & pendant lights
-const bar = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.9, 0.8), matWood);
-bar.position.set(-1.4, 0.45, 0.9);
-cafe.add(bar);
+// 2F Podcast Studio with warm red glow
+const cafe2F = new THREE.Mesh(new THREE.BoxGeometry(6.2, 2.15, 2.95), plasterCafe);
+cafe2F.position.set(0, 4.35, -0.08);
+cafe2F.castShadow = true;
+cafe.add(cafe2F);
+
+const studioGlow = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.05, 1.18),
+  new THREE.MeshStandardMaterial({ color: 0xff7a66, emissive: 0xe33d2b, emissiveIntensity: 1.35, roughness: 0.25 })
+);
+studioGlow.position.set(0.25, 4.42, 1.42);
+cafe.add(studioGlow);
+
+// Wooden shutter next to studio window
+const shutter = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.22, 0.09), woodDark);
+shutter.position.set(-1.45, 4.42, 1.44);
+cafe.add(shutter);
+
+addTiledEave(cafe, 6.65, 1.35, 3.28, 1.65, 0.24);
+addTiledEave(cafe, 6.75, 1.5, 5.45, 0.2, 0.22);
+
+// Warm wall sconce & A-frame board
+const sconce = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffe4a3 }));
+sconce.position.set(-2.95, 2.35, 1.72);
+cafe.add(sconce);
+
+const aFrame = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.92, 0.42), new THREE.MeshStandardMaterial({ color: 0x2a2c33, roughness: 0.7 }));
+aFrame.position.set(-2.1, 0.46, 2.35);
+aFrame.rotation.y = 0.22;
+cafe.add(aFrame);
 
 scene.add(cafe);
 
-// Street-Fashion Boutique (left)
-const boutique = new THREE.Group();
-boutique.position.set(-7.1, 0.18, -0.5);
-const bBody = new THREE.Mesh(new THREE.BoxGeometry(5.1, 3.3, 3.0), matBoutique);
-bBody.position.set(0, 1.65, 0);
-bBody.castShadow = true;
-boutique.add(bBody);
+/* ---------------- 2. VINTAGE STREETWEAR BOUTIQUE (LEFT) ---------------- */
+const shop = new THREE.Group();
+shop.position.set(-4.95, 0.12, -0.75);
 
-const bWin = new THREE.Mesh(new THREE.BoxGeometry(4.1, 1.85, 0.14), new THREE.MeshStandardMaterial({
-  color: 0x3b3342, emissive: 0x7d586e, emissiveIntensity: 0.45, roughness: 0.2
-}));
-bWin.position.set(0, 1.35, 1.48);
-boutique.add(bWin);
+const shop1F = new THREE.Mesh(new THREE.BoxGeometry(6.1, 3.2, 3.0), plasterShop);
+shop1F.position.set(0, 1.6, 0);
+shop1F.castShadow = true;
+shop.add(shop1F);
+
+const shopWin = new THREE.Mesh(
+  new THREE.PlaneGeometry(5.3, 1.88),
+  new THREE.MeshStandardMaterial({ color: 0x3b2c47, emissive: 0x7c4876, emissiveIntensity: 0.55, roughness: 0.16, metalness: 0.2 })
+);
+shopWin.position.set(0, 1.45, 1.53);
+shop.add(shopWin);
+
+// Neon tubes above boutique
+const neonSpecs = [
+  [-1.85, 0xffe373],
+  [0.0,   0xff6eb8],
+  [1.85,  0x63e8ff]
+];
+neonSpecs.forEach(([nx, col]) => {
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.65, 8), new THREE.MeshBasicMaterial({ color: col }));
+  tube.rotation.z = Math.PI / 2;
+  tube.position.set(nx, 2.62, 1.64);
+  shop.add(tube);
+});
 
 // Clothing racks outside boutique
-const rackColors = [0xd9412b, 0xf2eadc, 0x6c7850, 0x4c6d96];
-[-1.1, 1.1].forEach((rx, idx) => {
-  const barMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.3, 8), new THREE.MeshStandardMaterial({ color: 0xc8ccd6, metalness: 0.7, roughness: 0.3 }));
-  barMesh.rotation.z = Math.PI / 2;
-  barMesh.position.set(rx, 1.35, 2.25);
-  boutique.add(barMesh);
+const rackPalette = [0xd9412b, 0xf2eadc, 0x6c7850, 0x4c6d96, 0xd89b52];
+[-1.9, 2.15].forEach((rx, rIdx) => {
+  const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.35, 8), new THREE.MeshStandardMaterial({ color: 0xc5cbd6, metalness: 0.75, roughness: 0.28 }));
+  rail.rotation.z = Math.PI / 2;
+  rail.position.set(rx, 1.25, 2.25);
+  shop.add(rail);
   for(let g = -2; g <= 2; g++){
-    const shirt = new THREE.Mesh(
-      new THREE.BoxGeometry(0.16, 0.52, 0.32),
-      new THREE.MeshStandardMaterial({ color: rackColors[(idx + g + 4) % rackColors.length], roughness: 0.8 })
+    const tee = new THREE.Mesh(
+      new THREE.BoxGeometry(0.16, 0.54, 0.34),
+      new THREE.MeshStandardMaterial({ color: rackPalette[(rIdx * 2 + g + 10) % rackPalette.length], roughness: 0.82 })
     );
-    shirt.position.set(rx + g * 0.2, 1.05, 2.25);
-    boutique.add(shirt);
+    tee.position.set(rx + g * 0.22, 0.94, 2.25);
+    tee.rotation.z = (Math.random() - 0.5) * 0.05;
+    shop.add(tee);
   }
 });
-scene.add(boutique);
 
-// Neon accent strips (right)
-const neon1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.3, 0.18), matNeon);
-neon1.position.set(4.8, 3.2, 1.3);
-scene.add(neon1);
+const shop2F = new THREE.Mesh(new THREE.BoxGeometry(6.1, 2.15, 2.9), plasterShop);
+shop2F.position.set(0, 4.35, -0.08);
+shop.add(shop2F);
 
-// Background Tokyo blocks (no text)
-const bgBlocks = [
-  [-13, 4.5, -6, 5, 9, 5],
-  [5.5, 5.2, -5.5, 6, 10.5, 5],
-  [12.5, 4.2, -3.5, 5.5, 8.5, 5],
-  [-2.5, 6.5, -11, 14, 13, 6]
-];
-bgBlocks.forEach(([x,y,z,w,h,d]) => {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({ color: 0x1d2336, roughness: 0.9 }));
-  m.position.set(x,y,z);
-  scene.add(m);
+[-1.45, 1.45].forEach(wx => {
+  const win = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.05), new THREE.MeshStandardMaterial({ color: 0x222638, roughness: 0.25 }));
+  win.position.set(wx, 4.42, 1.41);
+  shop.add(win);
 });
 
-// Floating warm dust/firefly motes
-const moteCount = 90;
+addTiledEave(shop, 6.5, 1.3, 3.28, 1.62, 0.24);
+addTiledEave(shop, 6.6, 1.45, 5.45, 0.2, 0.22);
+scene.add(shop);
+
+/* ---------------- 3. ANIMATED WIRES & STEAM MOTES ---------------- */
+const wireMat = new THREE.MeshBasicMaterial({ color: 0x10121a });
+const wires = [];
+[-2.6, 0.8, 4.1].forEach((wy, idx) => {
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-18, wy + 1.1, 2.2),
+    new THREE.Vector3(-5, wy, 2.4),
+    new THREE.Vector3(6, wy + 0.3, 2.3),
+    new THREE.Vector3(18, wy + 1.2, 2.1)
+  ]);
+  const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.022, 6, false), wireMat);
+  scene.add(mesh);
+  wires.push({ mesh, baseY: wy, phase: idx * 1.4 });
+});
+
+const moteCount = 110;
 const motePos = new Float32Array(moteCount * 3);
 for(let i = 0; i < moteCount; i++){
   motePos[i*3]   = (Math.random() - 0.5) * 24;
-  motePos[i*3+1] = 0.6 + Math.random() * 6.5;
-  motePos[i*3+2] = (Math.random() - 0.5) * 14;
+  motePos[i*3+1] = 0.5 + Math.random() * 6.8;
+  motePos[i*3+2] = (Math.random() - 0.5) * 12;
 }
 const moteGeo = new THREE.BufferGeometry();
 moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
-const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ color: 0xffe4a3, size: 0.08, transparent: true, opacity: 0.55 }));
+const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ color: 0xffe4a6, size: 0.085, transparent: true, opacity: 0.55 }));
 scene.add(motes);
 
-// Controls
+/* ---------------- CONTROLS & STREETLAMP ---------------- */
 let pointerX = 0, pointerY = 0;
 let orbitEnabled = true;
 addEventListener("pointermove", e => {
@@ -485,15 +653,18 @@ addEventListener("pointermove", e => {
 }, { passive: true });
 
 $("#btnDoor").addEventListener("click", () => {
+  doorOpenTarget = doorOpenTarget > 0.35 ? 0.0 : 0.85;
+  $("#btnDoor").classList.toggle("active", doorOpenTarget > 0.35);
+});
+$("#btnPeek").addEventListener("click", () => {
   isPeeking = !isPeeking;
-  $("#btnDoor").classList.toggle("active", isPeeking);
+  $("#btnPeek").classList.toggle("active", isPeeking);
 });
 $("#btnCam").addEventListener("click", () => {
   orbitEnabled = !orbitEnabled;
   $("#btnCam").classList.toggle("active", orbitEnabled);
 });
 
-// Align streetlamp pole from the "i" slot down to the bottom of the viewport
 function positionStreetLamp(){
   const slot = $("#iSlot").getBoundingClientRect();
   const lamp = $("#streetLamp");
@@ -558,21 +729,26 @@ function animate(now){
   lastFrame = now;
   const t = now * 0.001;
 
-  // Camera 3D parallax / peek
-  const goal = isPeeking ? peekCam : defaultCam;
-  const ox = orbitEnabled && !calm ? pointerX * 1.45 : 0;
-  const oy = orbitEnabled && !calm ? -pointerY * 0.55 : 0;
+  // Animate hinged cafe door
+  doorOpenCurrent += (doorOpenTarget - doorOpenCurrent) * 0.08;
+  doorPivot.rotation.y = -doorOpenCurrent * 1.15;
 
+  // Camera orbit / peek
+  const goal = isPeeking ? peekCam : defaultCam;
+  const ox = orbitEnabled && !calm ? pointerX * 1.55 : 0;
+  const oy = orbitEnabled && !calm ? -pointerY * 0.55 : 0;
   camera.position.x += (goal.pos.x + ox - camera.position.x) * 0.05;
   camera.position.y += (goal.pos.y + oy - camera.position.y) * 0.05;
   camera.position.z += (goal.pos.z - camera.position.z) * 0.05;
   lookAtVec.copy(goal.target);
   camera.lookAt(lookAtVec);
 
-  // Subtle lamp & studio flicker
-  cafeWarmLight.intensity = 9 + Math.sin(t * 3.1) * 0.45;
-  studioRedLight.intensity = 4.2 + Math.sin(t * 1.9) * 0.8;
-  motes.rotation.y = t * 0.03;
+  // Environment motion: neon & warm interior pulse, wire breeze, motes
+  cafeWarmLight.intensity = 10 + Math.sin(t * 2.8) * 0.6;
+  studioRedLight.intensity = 5.4 + Math.sin(t * 1.7) * 0.9;
+  neonPinkLight.intensity = 4.4 + Math.sin(t * 4.3) * 0.45;
+  wires.forEach(w => { w.mesh.position.y = Math.sin(t * 1.1 + w.phase) * 0.06; });
+  motes.rotation.y = t * 0.035;
 
   // Cats
   if(!calm){
