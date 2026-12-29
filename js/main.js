@@ -1,12 +1,27 @@
 import { createWorld } from "./world.js";
 import { ZONES } from "./zones.js";
+import { createIdleController } from "./idle.js";
+import { createCats } from "./cats.js";
 
 const canvas = document.querySelector("#worldCanvas");
 const zoneLabel = document.querySelector("#zoneLabel");
 const inspector = document.querySelector("#inspector");
 const dockButtons = [...document.querySelectorAll(".hud-dock button")];
+const iSlot = document.querySelector("#iSlot");
+const streetLamp = document.querySelector("#streetLamp");
 
 const world = createWorld(canvas);
+const idle = createIdleController(8000);
+const cats = createCats(document.querySelector("#catLayer"), idle);
+
+function positionStreetLamp() {
+  if (!iSlot || !streetLamp) return;
+  const rect = iSlot.getBoundingClientRect();
+  const top = rect.top + rect.height * 0.24;
+  streetLamp.style.left = `${rect.left + rect.width / 2}px`;
+  streetLamp.style.top = `${top}px`;
+  streetLamp.style.height = `${Math.max(120, innerHeight - top + 10)}px`;
+}
 
 function goToZone(index) {
   const z = ZONES[index] ?? ZONES[0];
@@ -37,10 +52,19 @@ canvas.addEventListener("click", (e) => {
   inspector.hidden = false;
 });
 
-addEventListener("resize", world.resize);
+addEventListener("resize", () => {
+  world.resize();
+  positionStreetLamp();
+});
+document.fonts?.ready.then(positionStreetLamp);
+positionStreetLamp();
 
+let last = performance.now();
 function frame(t) {
+  const dt = Math.min((t - last) / 1000, 0.05);
+  last = t;
   world.update(t);
+  cats.update(dt);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
