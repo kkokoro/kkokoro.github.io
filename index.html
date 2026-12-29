@@ -19,11 +19,22 @@
 <body>
   <canvas id="worldCanvas" aria-hidden="true"></canvas>
 
-  <header class="hud-top">
-    <div class="brand">
-      <span class="wordmark">the daily sp<i class="lamp-i" aria-hidden="true"></i>ll.</span>
-      <span class="mono zone-label" id="zoneLabel">01 / Main Street</span>
+  <h1 class="hero-title">
+    <span>the daily</span>
+    <span class="line-2">sp<span class="i-slot" id="iSlot" aria-hidden="true"></span>ll.</span>
+  </h1>
+
+  <div class="streetlamp-full" id="streetLamp" aria-hidden="true">
+    <div class="lamp-pole"></div>
+    <div class="lamp-head-wrap">
+      <div class="lamp-beam"></div>
+      <div class="lamp-cap"></div>
+      <div class="lamp-bulb"></div>
     </div>
+  </div>
+
+  <header class="hud-top">
+    <span class="mono zone-label" id="zoneLabel">01 / Main Street</span>
     <button class="mono ghost-btn" id="resetCam" type="button">Overview</button>
   </header>
 
