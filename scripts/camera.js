@@ -1,4 +1,5 @@
 import * as THREE from "three";
+
 export function createCameraController(camera,element){let tx=0,ty=0,cx=0,cy=0,drag=false,lx=0,ly=0,entered=false;let base=new THREE.Vector3(10,8.5,12);const look=new THREE.Vector3(0,.6,0);
 element.addEventListener("pointermove",e=>{const r=element.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width*2-1,ny=(e.clientY-r.top)/r.height*2-1;if(!drag){tx=nx*.12;ty=-ny*.07;}else{tx=Math.max(-.48,Math.min(.48,tx-(e.clientX-lx)*.004));ty=Math.max(-.22,Math.min(.2,ty+(e.clientY-ly)*.003));lx=e.clientX;ly=e.clientY;}});
 element.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;ly=e.clientY;element.classList.add("dragging");});window.addEventListener("pointerup",()=>{drag=false;element.classList.remove("dragging");});
