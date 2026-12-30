@@ -1,3 +1,3 @@
-# The Daily Spill — starter website
+# sidenote
 
-A minimal editorial journal / Tokyo coffee culture landing page, built with plain HTML, CSS and JavaScript for GitHub Pages.
+The beginning of a personal media journal/portfolio built with plain HTML, CSS, and JavaScript for GitHub Pages.
