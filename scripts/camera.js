@@ -1,8 +1,90 @@
 import * as THREE from "three";
 
-export function createCameraController(camera,element){let tx=0,ty=0,cx=0,cy=0,drag=false,lx=0,ly=0,entered=false;let base=new THREE.Vector3(10,8.5,12);const look=new THREE.Vector3(0,.6,0);
-element.addEventListener("pointermove",e=>{const r=element.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width*2-1,ny=(e.clientY-r.top)/r.height*2-1;if(!drag){tx=nx*.12;ty=-ny*.07;}else{tx=Math.max(-.48,Math.min(.48,tx-(e.clientX-lx)*.004));ty=Math.max(-.22,Math.min(.2,ty+(e.clientY-ly)*.003));lx=e.clientX;ly=e.clientY;}});
-element.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;ly=e.clientY;element.classList.add("dragging");});window.addEventListener("pointerup",()=>{drag=false;element.classList.remove("dragging");});
-function update(time){cx+=(tx-cx)*.035;cy+=(ty-cy)*.035;const t=time*.00015,sway=entered?.12:.04;camera.position.set(base.x+Math.sin(t)*sway+cx*2.5,base.y+cy*2.2,base.z+Math.cos(t*.7)*sway+cx*1.1);camera.lookAt(look);}
-function enter(){entered=true;}function focus(key){const p={studio:[8,6,9],journal:[8,6,9],around:[10,7,11],frequency:[7,5.6,10],about:[8,6.4,10] }[key]||[10,8.5,12];base.set(...p);entered=true;}
-return{update,enter,focus};}
+export function createCameraController(camera, element) {
+  const target = new THREE.Vector3(0, 1.55, 0);
+  const presets = {
+    home:      { radius: 8.6, yaw: 0.14,  pitch: 0.14 },
+    studio:    { radius: 6.4, yaw: 0.42,  pitch: 0.22 },
+    journal:   { radius: 7.2, yaw: -0.34, pitch: 0.16 },
+    around:    { radius: 6.2, yaw: -0.52, pitch: 0.12 },
+    frequency: { radius: 6.8, yaw: 0.28,  pitch: 0.26 },
+    about:     { radius: 7.4, yaw: 0.0,   pitch: 0.18 }
+  };
+
+  let goal = { ...presets.home };
+  let curr = { ...presets.home };
+  let drag = false;
+  let lastX = 0;
+  let lastY = 0;
+  let hoverYaw = 0;
+  let hoverPitch = 0;
+  let entered = false;
+
+  element.addEventListener("pointerdown", (e) => {
+    drag = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    element.classList.add("dragging");
+  });
+
+  window.addEventListener("pointerup", () => {
+    drag = false;
+    element.classList.remove("dragging");
+  });
+
+  element.addEventListener("pointermove", (e) => {
+    const r = element.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+
+    if (!drag) {
+      hoverYaw = -nx * 0.14;
+      hoverPitch = THREE.MathUtils.clamp(-ny * 0.08, -0.1, 0.12);
+      return;
+    }
+
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+
+    goal.yaw = THREE.MathUtils.clamp(goal.yaw - dx * 0.0065, -0.95, 0.95);
+    goal.pitch = THREE.MathUtils.clamp(goal.pitch + dy * 0.005, -0.05, 0.58);
+  });
+
+  element.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    goal.radius = THREE.MathUtils.clamp(goal.radius + e.deltaY * 0.005, 4.6, 12.5);
+  }, { passive: false });
+
+  function update(time) {
+    const ease = drag ? 0.18 : 0.06;
+    curr.radius = THREE.MathUtils.lerp(curr.radius, goal.radius, ease);
+    curr.yaw = THREE.MathUtils.lerp(curr.yaw, goal.yaw + hoverYaw, ease);
+    curr.pitch = THREE.MathUtils.lerp(curr.pitch, goal.pitch + hoverPitch, ease);
+
+    const breath = entered ? 0.08 : 0.035;
+    const yaw = curr.yaw + Math.sin(time * 0.00035) * breath;
+    const pitch = curr.pitch;
+
+    const cosP = Math.cos(pitch);
+    camera.position.set(
+      target.x + Math.sin(yaw) * cosP * curr.radius,
+      target.y + Math.sin(pitch) * curr.radius,
+      target.z + Math.cos(yaw) * cosP * curr.radius
+    );
+    camera.lookAt(target);
+  }
+
+  function enter() {
+    entered = true;
+    goal = { radius: 7.4, yaw: 0.1, pitch: 0.15 };
+  }
+
+  function focus(key) {
+    entered = true;
+    goal = { ...(presets[key] || presets.home) };
+  }
+
+  return { update, enter, focus };
+}
