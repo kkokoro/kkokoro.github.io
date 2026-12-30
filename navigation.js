@@ -1,0 +1,8 @@
+import {getSection} from "./content.js";
+export function createNavigation({camera}){const menu=document.querySelector("#site-menu"),toggle=document.querySelector("#menu-toggle"),panel=document.querySelector("#content-panel"),intro=document.querySelector("#intro"),hint=document.querySelector("#world-hint");let entered=false;
+function open(key){const d=getSection(key);if(!d)return;document.querySelector("#panel-kicker").textContent=d.kicker;document.querySelector("#panel-title").textContent=d.title;document.querySelector("#panel-description").textContent=d.description;const list=document.querySelector("#panel-items");list.replaceChildren();d.links.forEach(item=>{const a=document.createElement("a");a.href=item.href;a.textContent=item.label;if(item.href.startsWith("http")){a.target="_blank";a.rel="noopener noreferrer";}const note=document.createElement("span");note.textContent=item.note;a.append(note);list.append(a);});panel.classList.add("open");panel.setAttribute("aria-hidden","false");menu.classList.remove("open");toggle.setAttribute("aria-expanded","false");camera.focus(key);}
+function close(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");}
+function enter(){if(entered)return;entered=true;intro.classList.add("hidden");hint.classList.add("visible");camera.enter();}
+document.querySelector("#enter-world").addEventListener("click",enter);document.querySelector("#panel-close").addEventListener("click",close);toggle.addEventListener("click",()=>{const v=menu.classList.toggle("open");toggle.setAttribute("aria-expanded",String(v));});
+menu.querySelectorAll("button[data-destination]").forEach(b=>b.addEventListener("click",()=>{enter();open(b.dataset.destination);}));
+return{open,close,enter};}
