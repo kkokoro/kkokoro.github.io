@@ -1,18 +1,310 @@
 import * as THREE from "three";
-const material=(color,roughness=.82)=>new THREE.MeshStandardMaterial({color,roughness});
-function block(parent,name,size,pos,color){const m=new THREE.Mesh(new THREE.BoxGeometry(...size),material(color));m.name=name;m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
-function label(text){const c=document.createElement("canvas");c.width=512;c.height=128;const x=c.getContext("2d");x.fillStyle="#51493e";x.font="500 37px Arial";x.textAlign="center";x.textBaseline="middle";x.fillText(text,256,64);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(1.8,.45,1);return s;}
-function building(parent,x,z,color,w,h,d){const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);block(g,"building",[w,h,d],[0,h/2,0],color);const glass=material("#718184",.35);for(let y=.65;y<h-.3;y+=.8)for(let a=-w/2+.35;a<w/2-.2;a+=.65){const win=new THREE.Mesh(new THREE.BoxGeometry(.28,.38,.035),glass);win.position.set(a,y,d/2+.025);g.add(win);}return g;}
-function tree(parent,x,z,scale=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);parent.add(g);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.07,.11,.7,7),material("#765c46"));trunk.position.y=.35;g.add(trunk);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,1),material("#87917a"));crown.position.y=1;g.add(crown);}
-function lamp(parent,x,z){const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);const metal=material("#34352f");const pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,2.6,8),metal);pole.position.y=1.3;g.add(pole);block(g,"arm",[.48,.05,.05],[.2,2.5,0],"#34352f");const hood=new THREE.Mesh(new THREE.ConeGeometry(.22,.25,8),metal);hood.rotation.z=Math.PI;hood.position.set(.42,2.38,0);g.add(hood);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.1,12,8),new THREE.MeshStandardMaterial({color:"#f1c27c",emissive:"#e69b45",emissiveIntensity:1.4}));bulb.position.set(.42,2.22,0);g.add(bulb);const light=new THREE.PointLight("#ffc47a",2,5);light.position.copy(bulb.position);g.add(light);g.userData.interactive="journal";return g;}
-function shop(parent){const g=new THREE.Group();g.position.set(-2.8,0,-.7);parent.add(g);block(g,"cafe",[2.5,2.5,1.8],[0,1.25,0],"#c58f7c");block(g,"awning",[2.75,.2,1.05],[0,2.02,.18],"#e8dfcf");block(g,"window",[1.05,1,.05],[-.55,1.25,.93],"#718184");block(g,"door",[.55,1.5,.07],[.62,.75,.95],"#57483d");block(g,"sign",[1.45,.3,.1],[0,2.32,.96],"#34352f");const s=label("coffee & company");s.position.set(0,2.33,1.03);g.add(s);g.userData.interactive="around";return g;}
-export function createWorld(scene){const world=new THREE.Group();scene.add(world);
-const island=new THREE.Mesh(new THREE.CylinderGeometry(7.4,7.1,.6,10),material("#d6cfc1"));island.position.y=-.45;island.receiveShadow=true;world.add(island);
-const road=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,.07,10),material("#8d887d"));road.scale.set(1.65,1,1);road.position.y=-.08;world.add(road);
-const plaza=new THREE.Mesh(new THREE.CircleGeometry(2.25,10),material("#b8aa97"));plaza.rotation.x=-Math.PI/2;plaza.position.y=-.03;world.add(plaza);
-building(world,-5,-3,"#e8dfcf",1.8,4.1,1.7);building(world,5,-3.5,"#8c9ca0",2,4.8,1.8);building(world,5.1,2,"#87917a",1.8,3.4,1.6);shop(world);tree(world,-4.3,1.7,1.1);tree(world,3.4,3.7,.9);tree(world,-1.6,4.4,.8);lamp(world,1.7,-1.5);lamp(world,-4.1,-.1);
-const studio=new THREE.Group();studio.position.set(2.8,0,-.8);world.add(studio);block(studio,"base",[2.2,.2,1.7],[0,.1,0],"#b7a28b");block(studio,"wall",[2,1.8,.16],[0,1,-.72],"#d6bca5");block(studio,"window",[.85,.9,.05],[-.48,1.18,-.61],"#82969a");block(studio,"desk",[1.35,.12,.6],[0,.7,.05],"#57483d");block(studio,"screen",[.65,.48,.07],[0,1.03,-.1],"#34352f");studio.userData.interactive="studio";
-const gallery=new THREE.Group();gallery.position.set(-.2,0,4.1);world.add(gallery);block(gallery,"plinth",[1.5,.55,1.1],[0,.27,0],"#c58f7c");block(gallery,"art",[1.05,1.25,.12],[0,1.15,-.15],"#d4a35f");block(gallery,"detail",[.55,.72,.04],[0,1.18,-.07],"#87917a");gallery.userData.interactive="frequency";
-const about=new THREE.Group();about.position.set(0,0,-4.2);world.add(about);const orb=new THREE.Mesh(new THREE.SphereGeometry(.55,20,16),material("#d4a35f"));orb.position.y=.65;about.add(orb);const ring=new THREE.Mesh(new THREE.TorusGeometry(.82,.035,8,40),material("#f0e9dc"));ring.rotation.x=Math.PI/2;ring.position.y=.65;about.add(ring);about.userData.interactive="about";
-[["THE STUDIO",2.8,2.3,-.8],["AROUND HERE",-2.8,2.9,-.7],["THE FREQUENCY",-.2,2.3,4.1],["ABOUT",0,1.8,-4.2]].forEach(([t,x,y,z])=>{const s=label(t);s.position.set(x,y,z);world.add(s);});
-return world;}
+
+function makeTex(drawFn, w = 512, h = 256) {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  drawFn(c.getContext("2d"), w, h);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeAwningTex() {
+  return makeTex((g, w, h) => {
+    const stripes = 12;
+    for (let i = 0; i < stripes; i++) {
+      g.fillStyle = i % 2 === 0 ? "#a75f42" : "#efe7d8";
+      g.fillRect((w / stripes) * i, 0, w / stripes + 1, h);
+    }
+    const shade = g.createLinearGradient(0, 0, 0, h);
+    shade.addColorStop(0, "rgba(25,20,28,0.22)");
+    shade.addColorStop(1, "rgba(25,20,28,0.42)");
+    g.fillStyle = shade;
+    g.fillRect(0, 0, w, h);
+  }, 512, 128);
+}
+
+function makeSignTex(title, sub, bg = "#232126", fg = "#f4ecdf", accent = "#d4ff00") {
+  return makeTex((g, w, h) => {
+    g.fillStyle = bg;
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = accent;
+    g.lineWidth = 6;
+    g.strokeRect(12, 12, w - 24, h - 24);
+    g.fillStyle = fg;
+    g.font = "italic 600 84px 'Instrument Serif', Georgia, serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(title, w / 2, h * 0.44);
+    if (sub) {
+      g.fillStyle = accent;
+      g.font = "600 22px 'DM Mono', monospace";
+      g.fillText(sub, w / 2, h * 0.79);
+    }
+  }, 512, 160);
+}
+
+function makeWindowTex() {
+  return makeTex((g, w, h) => {
+    const grad = g.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, "#ffdca8");
+    grad.addColorStop(0.6, "#c77e48");
+    grad.addColorStop(1, "#46291b");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, w, h);
+
+    // Retro studio/cafe silhouettes
+    g.fillStyle = "rgba(33, 21, 18, 0.55)";
+    g.fillRect(0, h * 0.74, w, h * 0.26);
+    g.fillRect(w * 0.16, h * 0.44, 18, h * 0.3);
+    g.fillRect(w * 0.68, h * 0.44, 18, h * 0.3);
+    g.beginPath();
+    g.arc(w * 0.16 + 9, h * 0.4, 24, 0, Math.PI * 2);
+    g.arc(w * 0.68 + 9, h * 0.4, 24, 0, Math.PI * 2);
+    g.fill();
+  }, 512, 256);
+}
+
+function mat(color, roughness = 0.78, metalness = 0.05) {
+  return new THREE.MeshStandardMaterial({ color, roughness, metalness });
+}
+
+function createCat(name, bodyHex, highlightHex, eyeHex, fluffy = false, interactiveKey = "journal") {
+  const root = new THREE.Group();
+  root.name = name;
+  root.userData.interactive = interactiveKey;
+
+  const bodyMat = mat(bodyHex, fluffy ? 0.92 : 0.65);
+  const hiMat = mat(highlightHex, 0.8);
+
+  const bodyGroup = new THREE.Group();
+  bodyGroup.position.y = 0.32;
+  root.add(bodyGroup);
+
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.34, 6, 12), bodyMat);
+  torso.rotation.z = Math.PI / 2;
+  torso.castShadow = true;
+  bodyGroup.add(torso);
+
+  if (fluffy) {
+    const ruff = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), hiMat);
+    ruff.position.set(0.18, 0.02, 0);
+    ruff.scale.set(0.85, 0.95, 1.05);
+    bodyGroup.add(ruff);
+  }
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.135, 12, 10), bodyMat);
+  head.position.set(0.28, 0.14, 0);
+  head.castShadow = true;
+  bodyGroup.add(head);
+
+  const earGeo = new THREE.ConeGeometry(0.055, 0.12, 4);
+  const earL = new THREE.Mesh(earGeo, bodyMat);
+  earL.position.set(0.25, 0.28, 0.07);
+  earL.rotation.z = -0.18;
+  bodyGroup.add(earL);
+
+  const earR = new THREE.Mesh(earGeo, bodyMat);
+  earR.position.set(0.25, 0.28, -0.07);
+  earR.rotation.z = -0.18;
+  bodyGroup.add(earR);
+
+  const eyeGeo = new THREE.SphereGeometry(0.022, 8, 8);
+  const eyeMat = new THREE.MeshBasicMaterial({ color: eyeHex });
+  const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
+  eyeL.position.set(0.39, 0.17, 0.055);
+  const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
+  eyeR.position.set(0.39, 0.17, -0.055);
+  bodyGroup.add(eyeL, eyeR);
+
+  const tailPivot = new THREE.Group();
+  tailPivot.position.set(-0.24, 0.05, 0);
+  const tail = new THREE.Mesh(new THREE.CapsuleGeometry(fluffy ? 0.065 : 0.035, 0.28, 4, 8), bodyMat);
+  tail.position.set(-0.11, 0.14, 0);
+  tail.rotation.z = 0.65;
+  tailPivot.add(tail);
+  bodyGroup.add(tailPivot);
+
+  const legs = [];
+  const legOffsets = [
+    [0.16, 0.08],
+    [0.16, -0.08],
+    [-0.16, 0.08],
+    [-0.16, -0.08]
+  ];
+  for (const [lx, lz] of legOffsets) {
+    const pivot = new THREE.Group();
+    pivot.position.set(lx, 0.24, lz);
+    const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.18, 4, 6), bodyMat);
+    leg.position.y = -0.1;
+    leg.castShadow = true;
+    pivot.add(leg);
+    root.add(pivot);
+    legs.push(pivot);
+  }
+
+  return { root, bodyGroup, tailPivot, legs, eyeL, eyeR };
+}
+
+export function createWorld(scene) {
+  const world = new THREE.Group();
+  scene.add(world);
+
+  // Sidewalk & curb strip (single street view)
+  const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(16, 0.24, 4.4), mat("#b8ada0", 0.88));
+  sidewalk.position.set(0, -0.12, 1.3);
+  sidewalk.receiveShadow = true;
+  world.add(sidewalk);
+
+  const curb = new THREE.Mesh(new THREE.BoxGeometry(16, 0.16, 0.35), mat("#6f6a64", 0.9));
+  curb.position.set(0, -0.16, 3.35);
+  world.add(curb);
+
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(36, 18), mat("#3d3a42", 0.38, 0.2));
+  road.rotation.x = -Math.PI / 2;
+  road.position.set(0, -0.25, 11.5);
+  road.receiveShadow = true;
+  world.add(road);
+
+  // Retro street-fashion podcast cafe facade
+  const cafe = new THREE.Group();
+  cafe.userData.interactive = "around";
+  world.add(cafe);
+
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(6.8, 3.6, 2.2), mat("#8b5a4b", 0.86));
+  wall.position.set(0, 1.8, -0.6);
+  wall.castShadow = true;
+  wall.receiveShadow = true;
+  cafe.add(wall);
+
+  const brickBase = new THREE.Mesh(new THREE.BoxGeometry(6.88, 0.72, 2.28), mat("#4d2f28", 0.9));
+  brickBase.position.set(0, 0.36, -0.6);
+  cafe.add(brickBase);
+
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.26, 2.8), mat("#2b2d38", 0.7));
+  roof.position.set(0, 3.68, -0.45);
+  roof.rotation.x = 0.08;
+  cafe.add(roof);
+
+  // Striped awning
+  const awning = new THREE.Mesh(
+    new THREE.BoxGeometry(6.9, 0.12, 1.35),
+    new THREE.MeshStandardMaterial({ map: makeAwningTex(), roughness: 0.78 })
+  );
+  awning.position.set(0, 2.55, 1.05);
+  awning.rotation.x = 0.34;
+  awning.castShadow = true;
+  cafe.add(awning);
+
+  // Glowing cafe/podcast window
+  const win = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.4, 1.55),
+    new THREE.MeshBasicMaterial({ map: makeWindowTex() })
+  );
+  win.position.set(-1.1, 1.48, 0.52);
+  cafe.add(win);
+
+  // Hinged swinging door (opens/closes gently)
+  const doorPivot = new THREE.Group();
+  doorPivot.position.set(1.38, 0, 0.52);
+  const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.15, 0.1), mat("#4b2e22", 0.65));
+  doorLeaf.position.set(0.58, 1.08, 0);
+  doorLeaf.castShadow = true;
+  doorPivot.add(doorLeaf);
+  cafe.add(doorPivot);
+
+  // Signage (studio + cafe)
+  const mainSign = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.4, 0.85),
+    new THREE.MeshBasicMaterial({ map: makeSignTex("spill. FM", "COFFEE & STUDIO · TOKYO", "#211c21", "#f4ecdf", "#d4ff00") })
+  );
+  mainSign.position.set(0, 3.16, 0.53);
+  mainSign.userData.interactive = "frequency";
+  cafe.add(mainSign);
+
+  const sideSign = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.5, 0.52),
+    new THREE.MeshBasicMaterial({ map: makeSignTex("FIT ARCHIVE", "LOOKBOOK", "#a75f42", "#f4ecdf", "#f4ecdf") })
+  );
+  sideSign.position.set(-2.55, 2.2, 0.54);
+  sideSign.userData.interactive = "studio";
+  cafe.add(sideSign);
+
+  // A-frame sidewalk board
+  const board = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.92, 0.12), mat("#24252b", 0.75));
+  board.position.set(2.85, 0.46, 1.85);
+  board.rotation.y = -0.35;
+  board.userData.interactive = "about";
+  world.add(board);
+
+  // Streetlamp post
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 4.4, 8), mat("#23242b", 0.6));
+  pole.position.set(-3.9, 2.2, 2.45);
+  world.add(pole);
+
+  const lampBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.16, 10, 10),
+    new THREE.MeshStandardMaterial({ color: "#e9ff7a", emissive: "#d4ff00", emissiveIntensity: 1.6 })
+  );
+  lampBulb.position.set(-3.55, 4.35, 2.45);
+  world.add(lampBulb);
+
+  const lampLight = new THREE.PointLight("#e7ff7a", 3.6, 10, 1.6);
+  lampLight.position.copy(lampBulb.position);
+  world.add(lampLight);
+
+  // Two 3D cats pacing the sidewalk & sleeping when idle
+  const blackCat = createCat("cat-black", "#181920", "#2f3342", "#d4ff00", false, "journal");
+  const grayCat  = createCat("cat-gray",  "#8f95a1", "#d7dce5", "#26211c", true,  "around");
+  world.add(blackCat.root, grayCat.root);
+
+  const catState = [
+    { cat: blackCat, x: -1.6, z: 2.35, dir: 1,  speed: 0.75, phase: 0 },
+    { cat: grayCat,  x: 1.9,  z: 2.75, dir: -1, speed: 0.55, phase: 1.7 }
+  ];
+
+  let lastInputTime = performance.now();
+  const wake = () => { lastInputTime = performance.now(); };
+  ["pointermove", "pointerdown", "keydown", "wheel"].forEach((ev) =>
+    window.addEventListener(ev, wake, { passive: true })
+  );
+
+  world.userData.update = (elapsed, dt) => {
+    // Gentle swinging café door
+    doorPivot.rotation.y = -0.62 + Math.sin(elapsed * 0.65) * 0.14;
+
+    const sleeping = performance.now() - lastInputTime > 8000;
+
+    for (const s of catState) {
+      if (!sleeping) {
+        s.x += s.dir * s.speed * dt;
+        if (s.x > 3.2) { s.x = 3.2; s.dir = -1; }
+        if (s.x < -3.2) { s.x = -3.2; s.dir = 1; }
+
+        const stride = Math.sin(elapsed * 7.5 + s.phase) * 0.42;
+        s.cat.legs[0].rotation.z = stride;
+        s.cat.legs[3].rotation.z = stride;
+        s.cat.legs[1].rotation.z = -stride;
+        s.cat.legs[2].rotation.z = -stride;
+        s.cat.bodyGroup.position.y = 0.32 + Math.abs(Math.cos(elapsed * 7.5 + s.phase)) * 0.025;
+        s.cat.bodyGroup.scale.set(1, 1, 1);
+        s.cat.tailPivot.rotation.z = Math.sin(elapsed * 3.2 + s.phase) * 0.25;
+      } else {
+        // Curled idle sleep breathing
+        const breathe = 1 + Math.sin(elapsed * 2.2 + s.phase) * 0.05;
+        s.cat.bodyGroup.position.y = 0.21;
+        s.cat.bodyGroup.scale.set(1.06, 0.72 * breathe, 1.12);
+        s.cat.legs.forEach((l) => (l.rotation.z = 0));
+        s.cat.tailPivot.rotation.z = 0.1;
+      }
+
+      s.cat.root.position.set(s.x, 0, s.z);
+      s.cat.root.rotation.y = s.dir > 0 ? 0 : Math.PI;
+    }
+
+    lampLight.intensity = 3.4 + Math.sin(elapsed * 3.1) * 0.35;
+  };
+
+  return world;
+}
